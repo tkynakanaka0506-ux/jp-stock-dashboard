@@ -1,12 +1,12 @@
 {
   "status": "PASS",
-  "generatedAt": "2026-11-21T04:26:48.082Z",
-  "gitSha": "da074f6",
+  "generatedAt": "2026-12-16T12:16:59.099Z",
+  "gitSha": "a046f06",
   "logicFingerprint": "ce9b145a78c81186",
-  "stocksChecked": 28,
+  "stocksChecked": 30,
   "creditQualityChecked": 0,
   "timelineChecked": 0,
-  "timelineMissing": 28,
+  "timelineMissing": 30,
   "pendingCount": 0,
   "closeMissingCount": 0,
   "invalidDateCount": 0,
@@ -19,10 +19,10 @@
     "安値更新＋買残増": 0
   },
   "coverage": {
-    "stocksChecked": 28,
+    "stocksChecked": 30,
     "creditQualityChecked": 0,
     "timelineChecked": 0,
-    "timelineMissing": 28,
+    "timelineMissing": 30,
     "pendingCount": 0,
     "closeMissingCount": 0,
     "tagCounts": {
