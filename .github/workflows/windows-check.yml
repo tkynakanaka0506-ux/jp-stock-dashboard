@@ -15,8 +15,8 @@ jobs:
     steps:
       # 利用者の環境と同じ、改行を自動変換する設定にしてから取り出す
       - run: git config --global core.autocrlf true
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: '24'
       - name: テスト

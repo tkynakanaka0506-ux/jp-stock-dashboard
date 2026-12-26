@@ -7,7 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { logDir, nodeScriptAlive, openCommand } from '../platform.mjs';
 import { acquire, childEnv, commitAndPush, createGit, isGenerated, isMarketTime, syncWithRemote } from '../auto_update.mjs';
-import { ageMinutes } from '../news_watchdog.mjs';
+import { ageMinutes, isBusy, plan } from '../news_watchdog.mjs';
 import { freshness } from '../page_design.mjs';
 
 const read = (f) => fs.readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
@@ -170,6 +170,39 @@ test('GitHub側の定期取得は止めてある（更新する場所をWindows�
 test('ニュースの更新時刻が読めないときは、正常とみなさない', () => {
   assert.equal(ageMinutes({ generated_iso: '2026-12-26T09:00:00+09:00' }, new Date('2026-12-26T12:00:30+09:00')), 180);
   assert.throws(() => ageMinutes({}));
+});
+
+// 実測バグ(2026-12-25): 基準が一律180分だったため、市場時間中に30分おきの予定が抜けても補えず、
+// 1日24回の予定に対し5回しか更新されなかった
+test('ニュースの見張り: 市場が開く日の日中は約30分おき、それ以外は約2時間おきに補う', () => {
+  const holidays = new Set(['2026-12-31']);
+  const at = (s) => plan(new Date(`${s}+09:00`), holidays);
+  const day = { staleMinutes: 25, mode: 'morning' };
+  const night = { staleMinutes: 110, mode: 'evening' };
+  assert.deepEqual(at('2026-12-25T08:00:00'), day);
+  assert.deepEqual(at('2026-12-25T15:30:00'), day);
+  assert.deepEqual(at('2026-12-25T07:30:00'), night);
+  assert.deepEqual(at('2026-12-25T16:00:00'), night);
+  assert.deepEqual(at('2026-12-26T10:00:00'), night, '土曜');
+  assert.deepEqual(at('2026-12-31T10:00:00'), night, '休場日');
+  assert.deepEqual(plan(new Date('2026-12-25T10:00:00+09:00')), day, '祝日の一覧が無くても動く');
+});
+
+test('ニュースの見張り: 更新が動いている間は重ねて起動しない', () => {
+  assert.equal(isBusy('in_progress'), true);
+  assert.equal(isBusy('queued'), true);
+  assert.equal(isBusy('completed'), false);
+  assert.equal(isBusy(''), false);
+});
+
+// Node 20で動く古い部品は、GitHub側で使えなくなる
+test('GitHub Actionsの部品はNode 24で動く版を使う', () => {
+  const dir = new URL('../.github/workflows/', import.meta.url);
+  for (const f of fs.readdirSync(dir)) {
+    for (const [, name, v] of fs.readFileSync(new URL(f, dir), 'utf8').matchAll(/uses: actions\/([\w-]+)@v(\d+)/g)) {
+      assert.ok(Number(v) >= 5, `${f}: ${name}@v${v}`);
+    }
+  }
 });
 
 test('表示する日付はパソコンの時刻設定に左右されない（日本時間以外だと決算日が1日ずれた）', () => {

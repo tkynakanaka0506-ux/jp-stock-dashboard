@@ -16,7 +16,7 @@ GitHub Actionsでの取得は、データ元の株探がGitHubのサーバーを
 | --- | --- | --- |
 | Daily | 平日7:00 | `auto_update.mjs --daily`（全銘柄。1〜2時間半） |
 | Market | 平日9:00〜15:50、10分おき | `auto_update.mjs --market`（場外・祝日はgitも呼ばずに終わる） |
-| NewsWatchdog | 30分おき | `news_watchdog.mjs`（ニュースサイトが180分以上止まっていたら起動し直す） |
+| NewsWatchdog | 30分おき | `news_watchdog.mjs`（ニュースサイトが予定より遅れていたら起動する。市場が開く日の8:00〜15:45は25分、それ以外は110分が目安） |
 
 - 設定・やり直し: `powershell -ExecutionPolicy Bypass -File windows\setup.ps1`（やめるときは `-Uninstall`）
 - 結果の確認: `node auto_update.mjs --status`、記録は `%LOCALAPPDATA%\stock-dashboard\logs`
