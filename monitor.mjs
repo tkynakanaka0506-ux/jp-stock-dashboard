@@ -33,9 +33,10 @@ import { readFileSync, statSync, writeFileSync, mkdirSync } from 'fs';
 import { execFileSync } from 'child_process';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { logDir } from './platform.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const LOG_DIR = path.join(process.env.HOME ?? '/Users/takuya', 'Library', 'Logs');
+const LOG_DIR = logDir();
 const DASHBOARD_LOG = path.join(LOG_DIR, 'stealth-dashboard.log');
 const DAILY_LOG = path.join(LOG_DIR, 'stealth-daily.log');
 // 「監視そのものが止まっていないか」(2026-09-21ユーザー要望)。「監視の

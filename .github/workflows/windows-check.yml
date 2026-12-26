@@ -1,0 +1,49 @@
+name: Windows check
+
+# 常駐先のWindowsで動くことを、実際のWindowsで確かめる。株探への取得と送信はしない。
+on:
+  pull_request:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      # 利用者の環境と同じ、改行を自動変換する設定にしてから取り出す
+      - run: git config --global core.autocrlf true
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: テスト
+        shell: bash
+        env:
+          TZ: Asia/Tokyo
+        run: node --test --test-reporter=dot test/*.test.mjs
+      - name: 定期実行の登録と、タスクスケジューラ経由の動作確認
+        shell: powershell
+        run: |
+          Set-TimeZone -Id 'Tokyo Standard Time'
+          powershell -NoProfile -ExecutionPolicy Bypass -File windows\setup.ps1 -NonInteractive -StockDir $PWD.Path
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Get-ScheduledTask -TaskPath '\StockDashboard\' | ForEach-Object {
+            $i = $_ | Get-ScheduledTaskInfo
+            "$($_.TaskName) | next=$($i.NextRunTime) | $($_.Actions[0].Execute) $($_.Actions[0].Arguments)"
+            $_.Triggers | ForEach-Object { "   repeat=$($_.Repetition.Interval) for=$($_.Repetition.Duration) days=$($_.DaysOfWeek)" }
+          }
+      - name: 見張り役(起動はしない)
+        shell: powershell
+        run: node news_watchdog.mjs --dry-run
+      - name: 登録の取り消し
+        shell: powershell
+        run: |
+          powershell -NoProfile -ExecutionPolicy Bypass -File windows\setup.ps1 -Uninstall
+          if (Get-ScheduledTask -TaskPath '\StockDashboard\' -ErrorAction SilentlyContinue) { throw '定期実行が残っています' }
+      - name: 記録
+        if: always()
+        shell: powershell
+        run: Get-ChildItem "$env:LOCALAPPDATA\stock-dashboard\logs" | ForEach-Object { "--- $($_.Name)"; Get-Content $_.FullName -Tail 15 -Encoding UTF8 }

@@ -1,0 +1,4 @@
+# Windowsでも改行をLFのまま取り出す。CRLFに変わると、logic_fingerprint.mjsが計算する
+# 指紋が変わって毎回フルスキャンになり、*_cache.jsonも全行差分になる。
+* text=auto eol=lf
+*.png binary

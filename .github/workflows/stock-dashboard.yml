@@ -1,12 +1,9 @@
 name: Stock Dashboard Sync (market hours)
 
+# 定期実行は2026-12-26にやめた。データ元の株探がGitHubのサーバーからの取得を
+# 断っており(HTTP 405)、11/22以降で画面を更新できたのは12/16の1回だけだった。
+# 更新はWindowsパソコンの定期実行(windows/setup.ps1)が行う。手動起動だけ残す。
 on:
-  schedule:
-    # 15分おき。00:00-06:50 UTC Mon-Fri = 09:00-15:50 JST Mon-Fri
-    # (元のMac launchdは5分おきだったが、GitHub Actionsのスケジュール実行は
-    # 混雑時に数分〜十数分遅延することが公式に明言されているため、
-    # その遅延に対して余裕を持たせる間隔に緩めてある)
-    - cron: '*/15 0-6 * * 1-5'
   workflow_dispatch: {}
 
 permissions:

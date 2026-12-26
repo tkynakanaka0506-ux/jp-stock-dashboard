@@ -1,9 +1,9 @@
 name: Stock Daily Sync
 
+# 定期実行は2026-12-26にやめた。データ元の株探がGitHubのサーバーからの取得を
+# 断っており(HTTP 405)、11/22以降で画面を更新できたのは12/16の1回だけだった。
+# 更新はWindowsパソコンの定期実行(windows/setup.ps1)が行う。手動起動だけ残す。
 on:
-  schedule:
-    # 22:00 UTC Sun-Thu = 07:00 JST Mon-Fri
-    - cron: '0 22 * * 0-4'
   workflow_dispatch: {}
 
 permissions:
