@@ -47,16 +47,17 @@ details[open]>summary::before{rotate:225deg;translate:0 1px}
 
 /* ---- 最初の画面 ---- */
 .hero{position:relative;overflow:hidden;background:#010204;isolation:isolate}
-.hero-stage{position:absolute;left:50%;top:var(--stage-top);width:var(--stage-w);aspect-ratio:var(--stage-ratio);transform:translate(-50%,calc(-50% + 14%*var(--walk,0))) scale(calc(1 + .55*var(--walk,0)))}
+.hero-stage{position:absolute;left:50%;top:var(--stage-top);width:var(--stage-w);aspect-ratio:var(--stage-ratio);transform:translate(calc(-50% - 12px*var(--px,0)),calc(-50% + 14%*var(--walk,0) - 7px*var(--py,0))) scale(calc(1 + .55*var(--walk,0) + .025*var(--near,0)))}
 .hero-stage img,.hero-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .hero::after{content:"";position:absolute;inset:auto 0 0;height:19%;z-index:1;pointer-events:none;background:linear-gradient(to bottom,transparent,rgba(1,2,4,.6) 55%,#010204)}
 .hero-door{position:absolute;z-index:2;left:var(--door-l);top:var(--door-t);width:var(--door-w);height:var(--door-h);container-type:size;display:grid;--tone:#e9edf0}
 .hero-door[data-tone="good"]{--tone:#2fd39a} .hero-door[data-tone="warn"]{--tone:#e7a838} .hero-door[data-tone="bad"]{--tone:#ff3b4b}
 .hero-door::before{opacity:var(--lit,1);content:"";position:absolute;inset:0;border:1.5px solid color-mix(in srgb,var(--tone) 82%,#fff);pointer-events:none;
-  box-shadow:0 0 22px color-mix(in srgb,var(--tone) 38%,transparent),inset 0 0 34px color-mix(in srgb,var(--tone) 13%,transparent)}
+  box-shadow:0 0 22px color-mix(in srgb,var(--tone) 38%,transparent),inset 0 0 34px color-mix(in srgb,var(--tone) 13%,transparent);animation:breathe 4.5s ease-in-out infinite alternate}
+@keyframes breathe{to{opacity:calc(var(--lit,1)*.55)}}
 .hero-door::after{opacity:var(--lit,1);content:"";position:absolute;left:-8%;right:-8%;top:103%;height:62%;pointer-events:none;mix-blend-mode:screen;filter:blur(6px);
   background:radial-gradient(50% 100% at 50% 0,color-mix(in srgb,var(--tone) 32%,transparent),color-mix(in srgb,var(--tone) 10%,transparent) 55%,transparent)}
-.hero-lead{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:4cqh;padding:5cqh 7cqw;text-decoration:none}
+.hero-lead{min-width:0;transform:translate(calc(18px*var(--px,0)),calc(10px*var(--py,0)));display:flex;flex-direction:column;justify-content:center;gap:4cqh;padding:5cqh 7cqw;text-decoration:none}
 .hero-title{font-weight:700;line-height:1.38;font-size:clamp(19px,10cqw,58px);text-wrap:balance;word-break:auto-phrase;text-shadow:0 0 28px rgba(1,2,4,.9)}
 .hero-title[data-size="m"]{font-size:clamp(17px,7.4cqw,44px)}
 /* 銘柄名は1語で改行できないことが多いので、文字数(--n)で割って1行に収める。それでも長い名前だけ折り返す */
@@ -89,6 +90,18 @@ h1{font-size:17px;font-weight:700;letter-spacing:.03em;margin-right:auto}
 .sec-nav a[aria-current]{color:var(--txt);border-color:var(--lamp);box-shadow:0 10px 12px -10px color-mix(in srgb,var(--lamp) 55%,transparent)}
 .sec-nav span{margin-left:.45em;font-size:12px;font-weight:400;color:var(--dim)}
 .sec-nav .is-zero{color:var(--faint);font-weight:400} .sec-nav .is-zero span{color:var(--faint)}
+/* 選んでいる項目の灯り。motion.jsが動くときだけ、項目ごとの線の代わりに1つの灯りが移動する */
+.lamp-mark{position:absolute;left:0;top:0;height:2px;opacity:0;pointer-events:none;background:var(--lamp);box-shadow:0 0 14px 1px color-mix(in srgb,var(--lamp) 55%,transparent)}
+.sec-nav.has-lamp a[aria-current]{border-color:transparent;box-shadow:none}
+/* 左右の壁の灯り。広い画面だけ */
+.aisle{display:none}
+@media(min-width:1380px){
+  .aisle{display:block;position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+  .aisle i{position:absolute;top:0;height:calc(100% + 640px);will-change:transform;
+    --strip:linear-gradient(transparent 18%,rgb(255 255 255/var(--a)) 34% 62%,transparent 78%);--halo:radial-gradient(closest-side,rgb(255 255 255/calc(var(--a)*.16)),transparent);
+    background:var(--strip) 45px 0/1.5px 640px repeat-y,var(--strip) calc(100% - 45px) 0/1.5px 640px repeat-y,var(--halo) 0 0/92px 640px repeat-y,var(--halo) 100% 0/92px 640px repeat-y}
+  .aisle i:first-child{--a:.28;inset-inline:calc((100vw - 1240px)/2 - 66px)} .aisle i:last-child{--a:.6;inset-inline:max(-34px,calc((100vw - 1240px)/2 - 230px))}
+}
 .credit-filter-bar{display:flex;flex-wrap:wrap;align-items:center;gap:0 20px;margin:6px 0 4px;font-size:13px;color:var(--dim)}
 .credit-filter-chip,.credit-filter-clear{background:none;border:0;border-bottom:2px solid transparent;padding:7px 0;color:var(--dim)}
 .credit-filter-chip:hover,.credit-filter-clear:hover{color:var(--txt)}
@@ -119,6 +132,10 @@ h1{font-size:17px;font-weight:700;letter-spacing:.03em;margin-right:auto}
   background:radial-gradient(70% 100% at 22% 0,color-mix(in srgb,var(--lamp) 14%,transparent),transparent 72%)}
 .card:has(.v-strong_buy),.card:has(.v-buy){box-shadow:inset 0 2px 0 var(--lamp),inset 0 14px 22px -14px color-mix(in srgb,var(--lamp) 40%,transparent)}
 .card:target{outline:1px solid var(--edge)}
+/* 縁を走る光(--pass)と、カーソルの光(--glow, --mx, --my)。値はmotion.jsが入れる。入らなければ何も見えない */
+.card::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,transparent,var(--lamp),transparent) var(--pass,-70%) 0/40% 2px no-repeat,
+    radial-gradient(300px circle at var(--mx,50%) var(--my,0),rgb(255 255 255/calc(.085*var(--glow,0))),transparent)}
 .card>*{position:relative}
 .c-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
 .ident{min-width:0} .rankpos,.code,.rank{font-size:12px;color:var(--dim);margin-right:.9em} .rankpos{color:var(--txt);font-weight:700}
@@ -202,7 +219,7 @@ h1{font-size:17px;font-weight:700;letter-spacing:.03em;margin-right:auto}
 :is(.m-market-cell,.m-stat){display:block;padding:12px 14px;background:var(--slab-2);border:0;text-align:left;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--edge) 55%,transparent)}
 :is(.m-k,.m-stat-l){display:block;font-size:12px;color:var(--dim)} :is(.m-v,.m-stat-n){display:block;font-size:21px;font-weight:700;line-height:1.35}
 .m-row{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;padding:13px 14px;margin-bottom:3px;text-decoration:none;background:linear-gradient(178deg,var(--slab-2),var(--slab) 60%);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--edge) 55%,transparent)}
-.m-row:active{background:var(--line)} .m-row-main{flex:1;min-width:0} .m-row-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 9px}
+.m-row:active{background:var(--line)} :is(.m-row,.m-stat,.m-cta):active{filter:brightness(1.5)} .m-row-main{flex:1;min-width:0} .m-row-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 9px}
 .m-rank{font-size:12px;color:var(--dim);min-width:1.1em} .m-rank:not([data-top="0"]){color:var(--txt);font-weight:700} .m-code{order:3;font-size:12px;color:var(--faint)} .m-name{text-wrap:balance;max-width:calc(100% - 2em);font-size:15px;font-weight:700;line-height:1.5;overflow-wrap:anywhere}
 .m-row-side{flex:none;text-align:right;display:grid} .m-price{font-weight:700;font-size:15px} .m-chg{font-size:13px;font-weight:700}
 .m-score-row{display:flex;align-items:center;gap:9px;margin-top:4px} .m-score-bar{flex:0 1 96px;height:3px;background:var(--line)} .m-score-fill{height:100%;background:var(--lamp);box-shadow:0 0 8px color-mix(in srgb,var(--lamp) 45%,transparent)} .m-score-n{font-size:12px;color:var(--dim)}
@@ -210,6 +227,7 @@ h1{font-size:17px;font-weight:700;letter-spacing:.03em;margin-right:auto}
 .m-cta{display:block;width:100%;margin-top:8px;padding:14px;background:var(--slab-2);border:1px solid var(--edge);border-radius:3px;font-weight:700}
 .m-search{width:100%;margin-bottom:12px;padding:12px 14px;font-size:16px;background:var(--slab-2);border:1px solid var(--edge);border-radius:3px} .m-search::placeholder{color:var(--faint);opacity:1}
 .m-settings-row{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--line)} .m-note{margin-top:16px;font-size:12px;line-height:1.8;color:var(--dim)}
+.m-tabbar.has-lamp .m-tab::before{display:none}
 .m-tabbar{position:fixed;z-index:20;inset:auto 0 0;display:grid;grid-template-columns:repeat(5,1fr);background:var(--bg);box-shadow:inset 0 1px 0 var(--line);padding-bottom:env(safe-area-inset-bottom)}
 .m-tab{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:0;padding:10px 0 9px;color:var(--faint);font-size:12px} .m-tab svg{width:21px;height:21px}
 .m-tab.is-active{color:var(--txt);font-weight:700} .m-tab.is-active::before{content:"";position:absolute;top:0;width:40px;height:2px;background:var(--lamp);box-shadow:0 0 12px 1px color-mix(in srgb,var(--lamp) 45%,transparent)}
@@ -234,7 +252,17 @@ h1{font-size:17px;font-weight:700;letter-spacing:.03em;margin-right:auto}
   .sec-nav{position:static}
   .hero-counts{gap:16px} .hero-counts b{font-size:21px}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* 開閉を滑らかにする。読み込み直後(.motion-readyが付く前)は動かさない。未対応のブラウザでは今までどおり一瞬で開く */
+@media(prefers-reduced-motion:no-preference){
+  .motion-ready{interpolate-size:allow-keywords;scroll-behavior:smooth}
+  .motion-ready :is(.more,.about,.guide)::details-content{height:0;overflow:clip;opacity:0;transition:height .35s cubic-bezier(.2,.7,.2,1),opacity .3s,content-visibility .35s allow-discrete}
+  .motion-ready :is(.more,.about,.guide)[open]::details-content{height:auto;opacity:1}
+  /* スマホの詳細は、閉じるときも下へ沈む */
+  .motion-ready #m-card-modal{transition:display .2s allow-discrete}
+  .motion-ready :is(.m-modal-scrim,.m-modal-sheet){transition:opacity .2s,transform .2s cubic-bezier(.4,0,1,1)}
+  .motion-ready #m-card-modal:not(.is-open) .m-modal-scrim{opacity:0} .motion-ready #m-card-modal:not(.is-open) .m-modal-sheet{opacity:0;transform:translateY(60px)}
+}
+@media(prefers-reduced-motion:reduce){:is(*,::before,::after){transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -2767,7 +2795,7 @@ h1{font-size:17px;font-weight:700;letter-spacing:.03em;margin-right:auto}
 (function () {
   var TAB_KEY = 'ambush.mobileTab';
 
-  window.mobileGoTo = function (screen) {
+  window.mobileGoTo = function (screen, keepScroll) {
     document.querySelectorAll('#mobile-app .m-screen').forEach(function (el) {
       el.classList.toggle('is-active', el.dataset.screen === screen);
     });
@@ -2775,15 +2803,15 @@ h1{font-size:17px;font-weight:700;letter-spacing:.03em;margin-right:auto}
       el.classList.toggle('is-active', el.dataset.tab === screen);
     });
     try { sessionStorage.setItem(TAB_KEY, screen); } catch (e) { }
-    var screensEl = document.querySelector('#mobile-app .m-screens');
-    if (screensEl) screensEl.scrollTop = 0;
+    // スクロールしているのは.m-screensではなくwindow。読み直しの復元では位置を保つ
+    if (!keepScroll) window.scrollTo({ top: 0, behavior: 'instant' });
   };
 
   // 60秒ごとの自動リロードのたびにHOMEへ戻されると使いづらいので、
   // 直前に見ていたタブを復元する（.guideや.sectionOpenと同じ理由）。
   try {
     var savedTab = sessionStorage.getItem(TAB_KEY);
-    if (savedTab) window.mobileGoTo(savedTab);
+    if (savedTab) window.mobileGoTo(savedTab, true);
   } catch (e) { /* file:// で sessionStorage が使えない環境では諦める */ }
 
   // 便利機能: 「上へ戻る」ボタン（ユーザー要望2026-09-19）。
@@ -3040,35 +3068,124 @@ function heroLights(t){
     });
   });
 })();
-// スクロールに合わせた動き(GSAP ScrollTrigger)。飾りではなく、4つの役目だけに使う。
-//   1. 最初の画面 … 進むほど回廊の奥へ近づく
-//   2. 見出しの線 … 一覧に差しかかったことを知らせる
-//   3. SCOREの灯り … 何段点くかで高さを見せる
-//   4. 上のメニュー … いま見ている一覧に印を付ける
-// GSAPが読めなくても、動きを減らす設定でも、完成した状態がそのまま見えるように書く
-// (先に隠しておいて後から出す、という作りにしない)。
+// ページ全体の動き(GSAP ScrollTrigger)。「灯りの並ぶ回廊を、奥へ歩いていく」という1つの見立てでそろえる。
+//   進む … 最初の画面で奥へ近づき、左右の壁の灯りが通り過ぎ、銘柄の石板が手前で起き上がる
+//   灯る … 見出しの線、石板の縁、SCOREの灯りと数字、株価の線が、差しかかったときに1回だけ点く
+//   応える … カーソルの光が石板を照らし、上のメニューや下のタブの灯りが選んだ所へ移る
+// 守ること:
+//   ・GSAPが読めなくても、動きを減らす設定でも、完成した状態がそのまま見える
+//   ・60秒ごとの再読み込みで、同じ動きをもう一度再生しない
+//   ・株価や騰落率の数字は動かさない(途中の値を本当の株価と見間違えるため)。数え上がるのは点数と件数だけ
 document.addEventListener('DOMContentLoaded', function(){
   if(!window.gsap || !window.ScrollTrigger){ return; }
   gsap.registerPlugin(ScrollTrigger);
+  var root = document.documentElement, PC = '#desktop-view ';
+  var T = {fast: 0.2, base: 0.45, slow: 0.9, step: 0.05, ease: 'power3.out'};   // 速さはここだけで決める
+  var firstVisit = root.classList.contains('lights-off');
+  function all(sel, el){ return gsap.utils.toArray((el || document).querySelectorAll(sel)); }
 
   // 60秒ごとの再読み込みで元の位置へ戻るときに、通り過ぎた分の動きをまとめて再生しない
   var quiet = true;
-  window.addEventListener('load', function(){ setTimeout(function(){ quiet = false; }, 400); });
+  window.addEventListener('load', function(){ setTimeout(function(){ quiet = false; root.classList.add('motion-ready'); }, 400); });
+  function once(targets, play){
+    ScrollTrigger.batch(targets, {start: 'top bottom', once: true, onEnter: function(els){ if(!quiet){ els.forEach(play); } }});
+  }
 
+  // ---- 進む ----
   function walk(hero){
     gsap.timeline({scrollTrigger: {trigger: hero, start: 'top top', end: 'bottom top', scrub: 0.4}})
       .fromTo(hero.querySelector('.hero-stage'), {'--walk': 0}, {'--walk': 1, duration: 1, ease: 'none'}, 0)
       .fromTo(hero.querySelector('.hero-lead'), {opacity: 1}, {opacity: 0, duration: 0.3, ease: 'none'}, 0.6);
   }
-  function once(targets, play){
-    ScrollTrigger.batch(targets, {start: 'top bottom', once: true, onEnter: function(els){ if(!quiet){ els.forEach(play); } }});
+  // 石板が起き上がる。時間ではなく画面内の位置で決まるので、再読み込みしても同じ姿になる。
+  // clamp()は、ページの一番下にある物が起き上がりきらず暗いまま残るのを防ぐ。
+  // 開いた時点で見えている物は、最初から起き上がった姿にしておく(暗いまま止まって読めないため)
+  function raise(el, late, deep){
+    if(el.getBoundingClientRect().top + scrollY < innerHeight){ return; }
+    gsap.fromTo(el, {y: deep, rotationX: -26, opacity: 0.2, transformPerspective: 1100, transformOrigin: '50% 0'},
+      {y: 0, rotationX: 0, opacity: 1, ease: 'power2.out', scrollTrigger: {trigger: el, scrub: true,
+        start: function(){ return 'top bottom-=' + late(); }, end: function(){ return 'clamp(top bottom-=' + (late() + innerHeight * 0.24) + ')'; }}});
+  }
+  function aisle(){
+    var box = document.createElement('div');
+    box.className = 'aisle'; box.setAttribute('aria-hidden', 'true'); box.innerHTML = '<i></i><i></i>';
+    document.getElementById('desktop-view').prepend(box);
+    var layers = [[box.children[0], 0.45], [box.children[1], 1.15]].map(function(p){ return [gsap.quickSetter(p[0], 'y', 'px'), p[1]]; });
+    function move(self){ layers.forEach(function(p){ p[0](-(self.scroll() * p[1] % 640)); }); }
+    ScrollTrigger.create({start: 0, end: 'max', onUpdate: move, onRefresh: move});
+    return box;
   }
 
-  var mm = gsap.matchMedia();
+  // ---- 灯る ----
+  function countUp(el, delay){
+    var end = Number(el.textContent);
+    if(!(end > 0)){ return; }
+    var n = {v: 0};
+    gsap.set(el, {display: 'inline-block', minWidth: el.offsetWidth});
+    el.textContent = 0;
+    gsap.to(n, {v: end, duration: T.slow, delay: delay, ease: 'power2.out',
+      onUpdate: function(){ el.textContent = Math.round(n.v); },
+      onComplete: function(){ el.textContent = end; gsap.set(el, {clearProps: 'display,minWidth'}); }});
+  }
+  function gauge(el){
+    var on = el.querySelectorAll('.gauge-lamp .on');
+    if(!on.length){ return; }
+    gsap.fromTo(on, {opacity: 0}, {opacity: 1, duration: T.fast, delay: 0.25, stagger: 0.12, clearProps: 'opacity'});
+    countUp(el.querySelector('.gauge-v'), 0.25);
+  }
+  function spark(svg){
+    var line = svg.querySelector('polyline'), len = line && line.getTotalLength();
+    if(!len){ return; }
+    gsap.timeline({delay: 0.3})
+      .fromTo(line, {strokeDasharray: len, strokeDashoffset: len}, {strokeDashoffset: 0, duration: 1.1, ease: 'power2.inOut', clearProps: 'strokeDasharray,strokeDashoffset'})
+      .fromTo(svg.querySelectorAll('polygon'), {opacity: 0}, {opacity: 1, duration: T.base, clearProps: 'opacity'}, 0.75)
+      .fromTo(svg.querySelectorAll('circle'), {scale: 0, transformOrigin: '50% 50%'}, {scale: 1, duration: T.base, ease: 'back.out(3)', clearProps: 'all'}, 1);
+  }
+  function edge(card){ gsap.fromTo(card, {'--pass': '-70%'}, {'--pass': '170%', duration: 1.3, delay: 0.2, ease: 'power1.inOut', clearProps: '--pass'}); }
+  function lightCard(card){ all('.gauge', card).forEach(gauge); all('.spark', card).forEach(spark); }
+  function scoreBar(row){
+    var fill = row.querySelector('.m-score-fill');
+    if(fill){ gsap.fromTo(fill, {scaleX: 0}, {scaleX: 1, transformOrigin: '0 50%', duration: 0.7, delay: 0.15, ease: T.ease, clearProps: 'transform,transformOrigin'}); }
+  }
+  // 右から出すと、スマホで画面の幅が一瞬広がって全体が縮む。左から出す
+  function cascade(els){ if(els.length){ gsap.fromTo(els, {x: -22, opacity: 0}, {x: 0, opacity: 1, duration: T.base, stagger: {each: T.step, amount: Math.min(0.4, els.length * T.step)}, ease: T.ease, clearProps: 'transform,opacity'}); } }
+
+  // ---- 応える ----
+  // 選んでいる項目の灯り。1つの灯りが、前の項目から次の項目へ移る
+  function movingLamp(box, place){
+    var lamp = document.createElement('i'), at = null;
+    lamp.className = 'lamp-mark'; lamp.setAttribute('aria-hidden', 'true');
+    box.appendChild(lamp); box.classList.add('has-lamp');
+    function to(el, now){
+      if(!el){ at = null; gsap.to(lamp, {opacity: 0, duration: T.fast}); return; }
+      var pos = Object.assign(place(el), {opacity: 1});
+      if(!at || now || quiet){ gsap.killTweensOf(lamp); gsap.set(lamp, pos); }
+      else{ gsap.to(lamp, Object.assign(pos, {duration: T.base, ease: T.ease, overwrite: true})); }
+      at = el;
+    }
+    return {to: to, again: function(){ if(at){ to(at, true); } }, remove: function(){ gsap.killTweensOf(lamp); lamp.remove(); box.classList.remove('has-lamp'); }};
+  }
+  function spotlight(card){
+    card.addEventListener('pointerenter', function(){ gsap.to(card, {'--glow': 1, duration: T.base, overwrite: 'auto'}); });
+    card.addEventListener('pointerleave', function(){ gsap.to(card, {'--glow': 0, duration: 0.6, overwrite: 'auto'}); });
+    card.addEventListener('pointermove', function(e){
+      var r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - r.left).toFixed(0) + 'px'); card.style.setProperty('--my', (e.clientY - r.top).toFixed(0) + 'px');
+    });
+  }
+  function lookAround(hero){
+    var stage = hero.querySelector('.hero-stage');
+    function lean(x, y, near){ gsap.to(stage, {'--px': x, '--py': y, '--near': near, duration: 1.1, ease: T.ease, overwrite: 'auto'}); }
+    hero.addEventListener('pointermove', function(e){ lean(e.clientX / innerWidth * 2 - 1, e.clientY / hero.offsetHeight * 2 - 1, 1); });
+    hero.addEventListener('pointerleave', function(){ lean(0, 0, 0); });
+  }
+
+  var mm = gsap.matchMedia(), nav = document.querySelector('.sec-nav'), navLamp = null;
   mm.add('(min-width: 521px)', function(){
     var links = document.querySelectorAll('.sec-nav a');
     function current(link){
       links.forEach(function(a){ if(a === link){ a.setAttribute('aria-current', 'true'); }else{ a.removeAttribute('aria-current'); } });
+      if(navLamp){ navLamp.to(link); }
     }
     links.forEach(function(link, i){
       var sec = document.querySelector(link.getAttribute('href'));
@@ -3080,27 +3197,53 @@ document.addEventListener('DOMContentLoaded', function(){
     return function(){ current(null); };
   });
   mm.add('(min-width: 521px) and (prefers-reduced-motion: no-preference)', function(){
-    walk(document.querySelector('.hero-pc'));
-    once('#desktop-view .sec-head', function(el){
-      gsap.fromTo(el, {'--run': 0}, {'--run': 1, duration: 0.9, delay: 0.1, ease: 'power3.out', clearProps: '--run'});
+    var hero = document.querySelector('.hero-pc'), box = aisle();
+    walk(hero);
+    navLamp = movingLamp(nav, function(a){ return {x: a.offsetLeft, y: a.offsetTop + a.offsetHeight - 2, width: a.offsetWidth}; });
+    if(matchMedia('(hover: hover)').matches){ lookAround(hero); all(PC + '.card').forEach(spotlight); }
+    if(firstVisit){ gsap.fromTo('.hero-counts', {opacity: 0}, {opacity: 1, duration: T.base, delay: 1.6, clearProps: 'opacity'}); all('.hero-counts b').forEach(function(el, i){ countUp(el, 1.7 + i * 0.12); }); }   // 門の灯りが点くのに合わせる
+    all(PC + '.card').forEach(function(card){
+      // 横に並ぶ石板は、左から順に少しずつ遅れて起き上がる
+      raise(card, function(){ return Math.round(card.offsetLeft / Math.max(card.offsetWidth, 1)) * 36; }, 70);
     });
-    once('#desktop-view .card', function(el){
-      var on = el.querySelectorAll('.gauge-lamp .on');
-      if(on.length){ gsap.fromTo(on, {opacity: 0}, {opacity: 1, duration: 0.2, delay: 0.25, stagger: 0.08, clearProps: 'opacity'}); }
+    once(PC + '.sec-head', function(el){
+      gsap.fromTo(el, {'--run': 0}, {'--run': 1, duration: T.slow, delay: 0.1, ease: T.ease, clearProps: '--run'});
+      gsap.fromTo(el.querySelectorAll('h2, .sec-badge'), {x: -22, opacity: 0}, {x: 0, opacity: 1, duration: 0.7, delay: 0.15, stagger: 0.12, ease: T.ease, clearProps: 'transform,opacity'});
     });
+    once(PC + '.card', edge);
+    once(PC + '.card .gauge', gauge);
+    once(PC + '.card .spark', spark);
+    return function(){ box.remove(); navLamp.remove(); navLamp = null; };
   });
   mm.add('(max-width: 520px) and (prefers-reduced-motion: no-preference)', function(){
+    var app = document.getElementById('mobile-app'), bar = app.querySelector('.m-tabbar'), sheet = document.getElementById('m-modal-body');
+    var tabLamp = movingLamp(bar, function(tab){ return {x: tab.offsetLeft + tab.offsetWidth / 2 - 20, y: 0, width: 40}; }), shown = app.querySelector('.m-screen.is-active');
     walk(document.querySelector('.hero-sp'));
-    once('[data-screen="home"] .m-row', function(el){
-      var fill = el.querySelector('.m-score-fill');
-      if(fill){ gsap.fromTo(fill, {scaleX: 0}, {scaleX: 1, transformOrigin: '0 50%', duration: 0.6, delay: 0.15, ease: 'power3.out', clearProps: 'transform,transformOrigin'}); }
+    tabLamp.to(bar.querySelector('.is-active'), true);
+    all('[data-screen="home"] :is(.m-row, .m-market, .m-stat-row, .m-cta)').forEach(function(el){ raise(el, function(){ return 60; }, 36); });
+    once('[data-screen="home"] .m-row', scoreBar);
+    once('[data-screen="home"] .m-stat-n', function(el){ countUp(el, 0.2); });
+    // 画面の切り替えと詳細の表示は、今あるmobileGoTo・mobileShowDesktopCardの結果を見て動かす
+    var tabs = new MutationObserver(function(){
+      var next = app.querySelector('.m-screen.is-active');
+      if(next === shown){ return; }
+      shown = next; tabLamp.to(bar.querySelector('.is-active')); remeasure();
+      if(next.dataset.screen !== 'home'){ cascade(all('.m-h2, .m-search, .m-row, .m-settings-row, .m-note', next).slice(0, 14)); all('.m-row', next).slice(0, 12).forEach(scoreBar); }
     });
+    tabs.observe(app, {subtree: true, attributes: true, attributeFilter: ['class']});
+    var cards = new MutationObserver(function(){
+      var card = sheet.querySelector('.card');
+      if(card){ lightCard(card); cascade(gsap.utils.toArray(card.children).slice(0, 8)); }
+    });
+    cards.observe(sheet, {childList: true});
+    return function(){ tabs.disconnect(); cards.disconnect(); tabLamp.remove(); };
   });
 
-  // 開閉や絞り込みで長さが変わったら、位置を測り直す
+  // 開閉や絞り込みで長さが変わったら、位置を測り直す(開く動きが終わってから)
   var timer;
-  function remeasure(){ clearTimeout(timer); timer = setTimeout(function(){ ScrollTrigger.refresh(); }, 120); }
+  function remeasure(){ clearTimeout(timer); timer = setTimeout(function(){ ScrollTrigger.refresh(); if(navLamp){ navLamp.again(); } }, 420); }
   document.addEventListener('toggle', remeasure, true);
+  window.addEventListener('resize', remeasure);
   document.querySelectorAll('.credit-filter-bar button').forEach(function(b){ b.addEventListener('click', remeasure); });
 });
 </script>

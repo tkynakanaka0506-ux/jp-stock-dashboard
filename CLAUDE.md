@@ -33,13 +33,14 @@ GitHub Actionsでの取得は、データ元の株探がGitHubのサーバーを
 | 配色・余白・文字 | `style.css`（生成時にページへ埋め込む） |
 | 最初の画面、カードの並び順、札の日本語 | `page_design.mjs` |
 | 照明が点く動き、「○日前に更新」、開いた詳細の記憶 | `page.js` |
-| スクロールの動き（GSAP ScrollTrigger。`assets/vendor/` に同梱） | `motion.js` |
+| ページ全体の動き（GSAP ScrollTrigger。`assets/vendor/` に同梱。速さは先頭の `T`） | `motion.js` |
 | 背景画像 | `assets/hero-*.webp`（作り方はjp-news-dashboardの `design/`） |
 
 - 色は緑=良い材料、黄=注意、赤=警戒だけに使う。それ以外は無彩色で、明るいほど重要
 - 各カードのHTMLは今までどおり `card()` 等が作り、`polishPage()` が最後に並べ替える。
   新しい欄は何もしなければ「根拠・リスク・手放す目安」の中に入る。最初から見せたいときは
   `page_design.mjs` の `FRONT` にclass名を足す
+- 株価・騰落率の数字は動かさない（途中の値を本当の株価と見間違えるため）。数え上がるのは点数と件数だけ
 - `index.html` は自動生成物。手で直さない
 
 ## 体制: 完全無人の自動push（ユーザー承認済み・2026-09-20）

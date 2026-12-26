@@ -22,16 +22,17 @@ details[open]>summary::before{rotate:225deg;translate:0 1px}
 
 /* ---- 最初の画面 ---- */
 .hero{position:relative;overflow:hidden;background:#010204;isolation:isolate}
-.hero-stage{position:absolute;left:50%;top:var(--stage-top);width:var(--stage-w);aspect-ratio:var(--stage-ratio);transform:translate(-50%,calc(-50% + 14%*var(--walk,0))) scale(calc(1 + .55*var(--walk,0)))}
+.hero-stage{position:absolute;left:50%;top:var(--stage-top);width:var(--stage-w);aspect-ratio:var(--stage-ratio);transform:translate(calc(-50% - 12px*var(--px,0)),calc(-50% + 14%*var(--walk,0) - 7px*var(--py,0))) scale(calc(1 + .55*var(--walk,0) + .025*var(--near,0)))}
 .hero-stage img,.hero-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .hero::after{content:"";position:absolute;inset:auto 0 0;height:19%;z-index:1;pointer-events:none;background:linear-gradient(to bottom,transparent,rgba(1,2,4,.6) 55%,#010204)}
 .hero-door{position:absolute;z-index:2;left:var(--door-l);top:var(--door-t);width:var(--door-w);height:var(--door-h);container-type:size;display:grid;--tone:#e9edf0}
 .hero-door[data-tone="good"]{--tone:#2fd39a} .hero-door[data-tone="warn"]{--tone:#e7a838} .hero-door[data-tone="bad"]{--tone:#ff3b4b}
 .hero-door::before{opacity:var(--lit,1);content:"";position:absolute;inset:0;border:1.5px solid color-mix(in srgb,var(--tone) 82%,#fff);pointer-events:none;
-  box-shadow:0 0 22px color-mix(in srgb,var(--tone) 38%,transparent),inset 0 0 34px color-mix(in srgb,var(--tone) 13%,transparent)}
+  box-shadow:0 0 22px color-mix(in srgb,var(--tone) 38%,transparent),inset 0 0 34px color-mix(in srgb,var(--tone) 13%,transparent);animation:breathe 4.5s ease-in-out infinite alternate}
+@keyframes breathe{to{opacity:calc(var(--lit,1)*.55)}}
 .hero-door::after{opacity:var(--lit,1);content:"";position:absolute;left:-8%;right:-8%;top:103%;height:62%;pointer-events:none;mix-blend-mode:screen;filter:blur(6px);
   background:radial-gradient(50% 100% at 50% 0,color-mix(in srgb,var(--tone) 32%,transparent),color-mix(in srgb,var(--tone) 10%,transparent) 55%,transparent)}
-.hero-lead{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:4cqh;padding:5cqh 7cqw;text-decoration:none}
+.hero-lead{min-width:0;transform:translate(calc(18px*var(--px,0)),calc(10px*var(--py,0)));display:flex;flex-direction:column;justify-content:center;gap:4cqh;padding:5cqh 7cqw;text-decoration:none}
 .hero-title{font-weight:700;line-height:1.38;font-size:clamp(19px,10cqw,58px);text-wrap:balance;word-break:auto-phrase;text-shadow:0 0 28px rgba(1,2,4,.9)}
 .hero-title[data-size="m"]{font-size:clamp(17px,7.4cqw,44px)}
 /* 銘柄名は1語で改行できないことが多いので、文字数(--n)で割って1行に収める。それでも長い名前だけ折り返す */
@@ -64,6 +65,18 @@ h1{font-size:17px;font-weight:700;letter-spacing:.03em;margin-right:auto}
 .sec-nav a[aria-current]{color:var(--txt);border-color:var(--lamp);box-shadow:0 10px 12px -10px color-mix(in srgb,var(--lamp) 55%,transparent)}
 .sec-nav span{margin-left:.45em;font-size:12px;font-weight:400;color:var(--dim)}
 .sec-nav .is-zero{color:var(--faint);font-weight:400} .sec-nav .is-zero span{color:var(--faint)}
+/* 選んでいる項目の灯り。motion.jsが動くときだけ、項目ごとの線の代わりに1つの灯りが移動する */
+.lamp-mark{position:absolute;left:0;top:0;height:2px;opacity:0;pointer-events:none;background:var(--lamp);box-shadow:0 0 14px 1px color-mix(in srgb,var(--lamp) 55%,transparent)}
+.sec-nav.has-lamp a[aria-current]{border-color:transparent;box-shadow:none}
+/* 左右の壁の灯り。広い画面だけ */
+.aisle{display:none}
+@media(min-width:1380px){
+  .aisle{display:block;position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+  .aisle i{position:absolute;top:0;height:calc(100% + 640px);will-change:transform;
+    --strip:linear-gradient(transparent 18%,rgb(255 255 255/var(--a)) 34% 62%,transparent 78%);--halo:radial-gradient(closest-side,rgb(255 255 255/calc(var(--a)*.16)),transparent);
+    background:var(--strip) 45px 0/1.5px 640px repeat-y,var(--strip) calc(100% - 45px) 0/1.5px 640px repeat-y,var(--halo) 0 0/92px 640px repeat-y,var(--halo) 100% 0/92px 640px repeat-y}
+  .aisle i:first-child{--a:.28;inset-inline:calc((100vw - 1240px)/2 - 66px)} .aisle i:last-child{--a:.6;inset-inline:max(-34px,calc((100vw - 1240px)/2 - 230px))}
+}
 .credit-filter-bar{display:flex;flex-wrap:wrap;align-items:center;gap:0 20px;margin:6px 0 4px;font-size:13px;color:var(--dim)}
 .credit-filter-chip,.credit-filter-clear{background:none;border:0;border-bottom:2px solid transparent;padding:7px 0;color:var(--dim)}
 .credit-filter-chip:hover,.credit-filter-clear:hover{color:var(--txt)}
@@ -94,6 +107,10 @@ h1{font-size:17px;font-weight:700;letter-spacing:.03em;margin-right:auto}
   background:radial-gradient(70% 100% at 22% 0,color-mix(in srgb,var(--lamp) 14%,transparent),transparent 72%)}
 .card:has(.v-strong_buy),.card:has(.v-buy){box-shadow:inset 0 2px 0 var(--lamp),inset 0 14px 22px -14px color-mix(in srgb,var(--lamp) 40%,transparent)}
 .card:target{outline:1px solid var(--edge)}
+/* 縁を走る光(--pass)と、カーソルの光(--glow, --mx, --my)。値はmotion.jsが入れる。入らなければ何も見えない */
+.card::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,transparent,var(--lamp),transparent) var(--pass,-70%) 0/40% 2px no-repeat,
+    radial-gradient(300px circle at var(--mx,50%) var(--my,0),rgb(255 255 255/calc(.085*var(--glow,0))),transparent)}
 .card>*{position:relative}
 .c-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
 .ident{min-width:0} .rankpos,.code,.rank{font-size:12px;color:var(--dim);margin-right:.9em} .rankpos{color:var(--txt);font-weight:700}
@@ -177,7 +194,7 @@ h1{font-size:17px;font-weight:700;letter-spacing:.03em;margin-right:auto}
 :is(.m-market-cell,.m-stat){display:block;padding:12px 14px;background:var(--slab-2);border:0;text-align:left;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--edge) 55%,transparent)}
 :is(.m-k,.m-stat-l){display:block;font-size:12px;color:var(--dim)} :is(.m-v,.m-stat-n){display:block;font-size:21px;font-weight:700;line-height:1.35}
 .m-row{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;padding:13px 14px;margin-bottom:3px;text-decoration:none;background:linear-gradient(178deg,var(--slab-2),var(--slab) 60%);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--edge) 55%,transparent)}
-.m-row:active{background:var(--line)} .m-row-main{flex:1;min-width:0} .m-row-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 9px}
+.m-row:active{background:var(--line)} :is(.m-row,.m-stat,.m-cta):active{filter:brightness(1.5)} .m-row-main{flex:1;min-width:0} .m-row-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 9px}
 .m-rank{font-size:12px;color:var(--dim);min-width:1.1em} .m-rank:not([data-top="0"]){color:var(--txt);font-weight:700} .m-code{order:3;font-size:12px;color:var(--faint)} .m-name{text-wrap:balance;max-width:calc(100% - 2em);font-size:15px;font-weight:700;line-height:1.5;overflow-wrap:anywhere}
 .m-row-side{flex:none;text-align:right;display:grid} .m-price{font-weight:700;font-size:15px} .m-chg{font-size:13px;font-weight:700}
 .m-score-row{display:flex;align-items:center;gap:9px;margin-top:4px} .m-score-bar{flex:0 1 96px;height:3px;background:var(--line)} .m-score-fill{height:100%;background:var(--lamp);box-shadow:0 0 8px color-mix(in srgb,var(--lamp) 45%,transparent)} .m-score-n{font-size:12px;color:var(--dim)}
@@ -185,6 +202,7 @@ h1{font-size:17px;font-weight:700;letter-spacing:.03em;margin-right:auto}
 .m-cta{display:block;width:100%;margin-top:8px;padding:14px;background:var(--slab-2);border:1px solid var(--edge);border-radius:3px;font-weight:700}
 .m-search{width:100%;margin-bottom:12px;padding:12px 14px;font-size:16px;background:var(--slab-2);border:1px solid var(--edge);border-radius:3px} .m-search::placeholder{color:var(--faint);opacity:1}
 .m-settings-row{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--line)} .m-note{margin-top:16px;font-size:12px;line-height:1.8;color:var(--dim)}
+.m-tabbar.has-lamp .m-tab::before{display:none}
 .m-tabbar{position:fixed;z-index:20;inset:auto 0 0;display:grid;grid-template-columns:repeat(5,1fr);background:var(--bg);box-shadow:inset 0 1px 0 var(--line);padding-bottom:env(safe-area-inset-bottom)}
 .m-tab{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:0;padding:10px 0 9px;color:var(--faint);font-size:12px} .m-tab svg{width:21px;height:21px}
 .m-tab.is-active{color:var(--txt);font-weight:700} .m-tab.is-active::before{content:"";position:absolute;top:0;width:40px;height:2px;background:var(--lamp);box-shadow:0 0 12px 1px color-mix(in srgb,var(--lamp) 45%,transparent)}
@@ -209,4 +227,14 @@ h1{font-size:17px;font-weight:700;letter-spacing:.03em;margin-right:auto}
   .sec-nav{position:static}
   .hero-counts{gap:16px} .hero-counts b{font-size:21px}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* 開閉を滑らかにする。読み込み直後(.motion-readyが付く前)は動かさない。未対応のブラウザでは今までどおり一瞬で開く */
+@media(prefers-reduced-motion:no-preference){
+  .motion-ready{interpolate-size:allow-keywords;scroll-behavior:smooth}
+  .motion-ready :is(.more,.about,.guide)::details-content{height:0;overflow:clip;opacity:0;transition:height .35s cubic-bezier(.2,.7,.2,1),opacity .3s,content-visibility .35s allow-discrete}
+  .motion-ready :is(.more,.about,.guide)[open]::details-content{height:auto;opacity:1}
+  /* スマホの詳細は、閉じるときも下へ沈む */
+  .motion-ready #m-card-modal{transition:display .2s allow-discrete}
+  .motion-ready :is(.m-modal-scrim,.m-modal-sheet){transition:opacity .2s,transform .2s cubic-bezier(.4,0,1,1)}
+  .motion-ready #m-card-modal:not(.is-open) .m-modal-scrim{opacity:0} .motion-ready #m-card-modal:not(.is-open) .m-modal-sheet{opacity:0;transform:translateY(60px)}
+}
+@media(prefers-reduced-motion:reduce){:is(*,::before,::after){transition:none!important;animation:none!important}}
