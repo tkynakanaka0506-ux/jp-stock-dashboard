@@ -44,6 +44,10 @@ const ROUTES = {
   '/icon-192.png': 'icon-192.png',
   '/icon-512.png': 'icon-512.png',
   '/apple-touch-icon.png': 'apple-touch-icon.png',
+  '/assets/hero-pc.webp': 'assets/hero-pc.webp',
+  '/assets/hero-pc-lights.webp': 'assets/hero-pc-lights.webp',
+  '/assets/hero-sp.webp': 'assets/hero-sp.webp',
+  '/assets/hero-sp-lights.webp': 'assets/hero-sp-lights.webp',
 };
 
 const CONTENT_TYPES = {
@@ -52,6 +56,10 @@ const CONTENT_TYPES = {
   'icon-192.png': 'image/png',
   'icon-512.png': 'image/png',
   'apple-touch-icon.png': 'image/png',
+  'assets/hero-pc.webp': 'image/webp',
+  'assets/hero-pc-lights.webp': 'image/webp',
+  'assets/hero-sp.webp': 'image/webp',
+  'assets/hero-sp-lights.webp': 'image/webp',
 };
 
 const nowJst = () => new Date().toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo' });

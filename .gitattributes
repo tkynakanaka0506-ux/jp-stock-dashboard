@@ -2,3 +2,4 @@
 # 指紋が変わって毎回フルスキャンになり、*_cache.jsonも全行差分になる。
 * text=auto eol=lf
 *.png binary
+*.webp binary
