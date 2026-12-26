@@ -2,17 +2,30 @@
 // news_watchdog.mjs — ニュースサイトの更新が止まっていたら、手動で動かし直す
 //
 // GitHub Actionsの定期実行は混雑時に抜けることがある（jp-news-dashboardのCLAUDE.md参照）。
-// 30分おきに公開ページの更新時刻を見て、180分以上古ければ更新を1回起動する。
-// 自宅Macの watchdog_check.sh と同じ基準。2026-12-26にWindowsへ移した。
+// 30分おきに公開ページの更新時刻を見て、予定の間隔より古ければ更新を1回起動する。
+// 予定は、市場が開く日の8:00〜15:45が30分おき、それ以外が2時間おき(update.ymlと同じ)。
+// 以前の基準は一律180分で、1日24回の予定に対し約5回しか更新されない状態を補えなかった。
 import { execFileSync } from 'child_process';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { isMarketHoliday } from './holidays.mjs';
 import { logDir } from './platform.mjs';
 
 const NEWS_URL = 'https://tkynakanaka0506-ux.github.io/jp-news-dashboard/news.json';
 const REPO = 'tkynakanaka0506-ux/jp-news-dashboard';
-export const STALE_MINUTES = 180;
+const HOLIDAYS = new URL('./holiday_cache.json', import.meta.url);
+
+// 見張りは30分おき。更新には約3分かかるので、予定の間隔より少し短くしないと1回ずつ飛ばしてしまう
+export function plan(now, holidays) {
+  const jst = new Date(now.getTime() + 9 * 3600 * 1000);
+  const mins = jst.getUTCHours() * 60 + jst.getUTCMinutes();
+  const daytime = !isMarketHoliday(jst.toISOString().slice(0, 10), holidays) && mins >= 8 * 60 && mins <= 15 * 60 + 45;
+  return daytime ? { staleMinutes: 25, mode: 'morning' } : { staleMinutes: 110, mode: 'evening' };
+}
+
+// 実行中・順番待ちなら重ねて起動しない
+export const isBusy = (status) => Boolean(status) && status !== 'completed';
 
 // 更新時刻を読めないときは例外（「新しい」とも「古い」とも決めつけない）
 export function ageMinutes(news, now = new Date()) {
@@ -38,12 +51,19 @@ async function main() {
     log(`⚠️ 更新時刻を確認できません(次回に見直す): ${e.message}`);
     return 1;
   }
-  if (age < STALE_MINUTES) { log(`✅ 最終更新から${age}分。正常`); return 0; }
+  // 祝日の一覧は読むだけ(取得と保存は株の更新が行う)。読めなければ土日だけで判断する
+  let holidays;
+  try { holidays = new Set(JSON.parse(fs.readFileSync(HOLIDAYS, 'utf8')).dates); } catch { log('⚠️ 祝日の一覧を読めません(土日だけで判断)'); }
+  const { staleMinutes, mode } = plan(new Date(), holidays);
+  const gh = (...args) => execFileSync('gh', args, {
+    windowsHide: true, timeout: 60000, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, GH_PROMPT_DISABLED: '1' },
+  }).trim();
+  if (age < staleMinutes) { log(`✅ 最終更新から${age}分。正常`); return 0; }
   if (process.argv.includes('--dry-run')) { log(`⏰ 最終更新から${age}分(確認だけのため起動しない)`); return 0; }
   try {
-    execFileSync('gh', ['workflow', 'run', 'update.yml', '-R', REPO, '-f', 'mode=evening'], {
-      windowsHide: true, timeout: 60000, stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, GH_PROMPT_DISABLED: '1' },
-    });
+    const status = gh('api', `repos/${REPO}/actions/workflows/update.yml/runs?per_page=1`, '--jq', '.workflow_runs[0].status');
+    if (isBusy(status)) { log(`⏳ 最終更新から${age}分。更新が動いているので待ちます(${status})`); return 0; }
+    gh('workflow', 'run', 'update.yml', '-R', REPO, '-f', `mode=${mode}`);
     log(`⏰ 最終更新から${age}分 → 更新を起動しました`);
     return 0;
   } catch (e) {
