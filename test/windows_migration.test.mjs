@@ -8,6 +8,7 @@ import path from 'node:path';
 import { logDir, nodeScriptAlive, openCommand } from '../platform.mjs';
 import { acquire, childEnv, commitAndPush, createGit, isGenerated, isMarketTime, syncWithRemote } from '../auto_update.mjs';
 import { ageMinutes } from '../news_watchdog.mjs';
+import { freshness } from '../page_design.mjs';
 
 const read = (f) => fs.readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
 
@@ -140,8 +141,10 @@ test('公開ページ(/jp-stock-dashboard/)でもアイコン等が読める', (
 });
 
 test('最終更新に日付が出る（10日前のデータが今日のものに見えた不具合の再発防止）', () => {
-  const line = read('scraper.mjs').split('\n').find((l) => l.includes("readout('LAST SYNC'"));
-  assert.match(line, /month: 'numeric', day: 'numeric'/);
+  const html = freshness(new Date('2026-12-16T12:16:59Z'));
+  assert.match(html, /12\/16 21:16時点のデータ/);
+  assert.match(html, /更新が止まっている可能性があります/);
+  assert.ok(read('scraper.mjs').includes('${freshness(updatedAt)}'));
 });
 
 // ---- 配置と設定 ----

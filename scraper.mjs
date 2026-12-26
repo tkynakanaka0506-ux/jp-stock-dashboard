@@ -71,6 +71,7 @@ import { groupPolicyCatalystByTheme, AXIS_LABEL } from './policy_catalyst_compar
 import { loadAiCapexCatalystByCode } from './ai_capex_catalyst.mjs';
 import { recordAiCapexCatalystSnapshot, aiCapexCatalystBacktestStatus } from './ai_capex_catalyst_backtest.mjs';
 import { nodeScriptAlive, openCommand } from './platform.mjs';
+import { freshness, heroHtml, pageHead, pageScript, pageStyle, polishPage, sectionNav } from './page_design.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const OUT_FILE = path.join(__dirname, 'index.html');
@@ -244,7 +245,7 @@ function generateSparkline(closes, id) {
   ]);
   const pts = xy.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
   const up = closes.at(-1) >= closes[0];
-  const color = up ? '#22ffc4' : '#ff3d71';
+  const color = up ? '#46d3a0' : '#ff5f6b';
   const [lx, ly] = xy.at(-1);
   return `<svg class="spark" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
     <defs>
@@ -255,38 +256,22 @@ function generateSparkline(closes, id) {
     </defs>
     <polygon points="0,${h} ${pts} ${w},${h}" fill="url(#g${id})"/>
     <polyline points="${pts}" fill="none" stroke="${color}" stroke-width="1.8"
-              stroke-linejoin="round" stroke-linecap="round" filter="drop-shadow(0 0 4px ${color})"/>
-    <circle cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="2.6" fill="${color}">
-      <animate attributeName="r" values="2.6;4.6;2.6" dur="2s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="1;.35;1" dur="2s" repeatCount="indefinite"/>
-    </circle>
+              stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="2.6" fill="${color}"/>
   </svg>`;
 }
 
-function scoreGauge(prob) {
-  if (prob === null) {
-    return `<svg class="gauge" width="68" height="68" viewBox="0 0 68 68">
-      <circle cx="34" cy="34" r="26" fill="none" stroke="#1d2735" stroke-width="4"/>
-      <text x="34" y="33" text-anchor="middle" class="gauge-v" fill="#c3d2ec">N/A</text>
-      <text x="34" y="45" text-anchor="middle" class="gauge-u">NO DATA</text>
-    </svg>`;
+// ユーザー指摘: メインのSCORE（技術・財務の総合力）とカード下部の
+// 「妙味スコア」（今から買うタイミング/織り込み度）が別軸なのに説明が
+// 無く、どちらを信じればいいか分からなかった（実測: APLDでSCORE70・
+// 妙味スコア44.5と乖離）。ホバー説明で軸の違いを明記する。
+// 光っている段の数（20点ごとに1段）でも高さが分かるようにする。
+export function scoreGauge(prob) {
+  if (prob === null || prob === undefined) {
+    return '<div class="gauge"><span class="gauge-v">--</span><span class="gauge-u">SCORE（データなし）</span></div>';
   }
-  const r = 26, c = 2 * Math.PI * r;
-  const hue = prob >= 80 ? '#22ffc4' : prob >= 70 ? '#31e0ff' : prob >= 60 ? '#4d9fff' : prob >= 50 ? '#ffb43d' : '#ff3d71';
-  // ユーザー指摘: メインのSCORE（技術・財務の総合力）とカード下部の
-  // 「妙味スコア」（今から買うタイミング/織り込み度）が別軸なのに説明が
-  // 無く、どちらを信じればいいか分からなかった（実測: APLDでSCORE70・
-  // 妙味スコア44.5と乖離）。SVGタイトル（ホバー説明）で軸の違いを明記する。
-  return `<svg class="gauge" width="68" height="68" viewBox="0 0 68 68">
-      <title>SCORE＝技術・財務の総合力（素点）。実際の順位はBUY SCORE（期待リターン・未織り込み度・サプライズ期待・タイミング・企業クオリティを合成した値にCONFIDENCEで補正したEffective Score）で決まります。カード下部の「妙味スコア」はBUY SCOREの「未織り込み度」要素と同じ値です</title>
-      <circle cx="34" cy="34" r="${r}" fill="none" stroke="#1d2735" stroke-width="4"/>
-      <circle cx="34" cy="34" r="${r}" fill="none" stroke="${hue}" stroke-width="4"
-              stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}"
-              stroke-dashoffset="${(c * (1 - prob / 100)).toFixed(1)}"
-              transform="rotate(-90 34 34)" filter="drop-shadow(0 0 5px ${hue})"/>
-      <text x="34" y="33" text-anchor="middle" class="gauge-v" fill="${hue}">${prob}</text>
-      <text x="34" y="45" text-anchor="middle" class="gauge-u">SCORE</text>
-  </svg>`;
+  const lit = Math.max(0, Math.min(5, Math.floor(prob / 20)));
+  return `<div class="gauge" data-high="${prob >= 70 ? 1 : 0}" title="SCORE＝技術・財務の総合力（素点）。実際の順位はBUY SCORE（期待リターン・未織り込み度・サプライズ期待・タイミング・企業クオリティを合成した値にCONFIDENCEで補正したEffective Score）で決まります。カード下部の「妙味スコア」はBUY SCOREの「未織り込み度」要素と同じ値です"><span class="gauge-v">${prob}</span><span class="gauge-u">SCORE</span><span class="gauge-lamp">${[1, 2, 3, 4, 5].map((n) => `<i${n <= lit ? ' class="on"' : ''}></i>`).join('')}</span></div>`;
 }
 
 // 決算日の確度をそのままバッジにする（推測で「確定」と言わない）
@@ -1014,6 +999,7 @@ export function creditFilterBar() {
     <span class="credit-filter-label">信用需給で絞り込み</span>
     ${chips}
     <button type="button" class="credit-filter-clear" onclick="clearCreditFilter()">クリア</button>
+    <span class="credit-filter-note" role="status"></span>
   </div>`;
 }
 
@@ -1062,7 +1048,7 @@ function timelineBuyBars(points, w, h) {
     const barH = Math.max((v / max) * (h - 3), 1);
     const x = i * gap + (gap - barW) / 2;
     const y = h - barH;
-    return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${barH.toFixed(1)}" rx="1.5" fill="#22ffc4" fill-opacity="0.85"><title>${esc(timelinePointTooltip(p))}</title></rect>`;
+    return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${barH.toFixed(1)}" rx="1.5" fill="#46d3a0" fill-opacity="0.85"><title>${esc(timelinePointTooltip(p))}</title></rect>`;
   }).join('');
   return `<svg class="ctl-svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${bars}</svg>`;
 }
@@ -1103,7 +1089,7 @@ function timelineLine(points, values, w, h, color, { pad = 2, dot = false, markL
     : '')).join('');
   const lastXy = xy.at(-1);
   const marker = (markLastIndex && lastXy)
-    ? `<circle class="ctl-marker" cx="${lastXy[0].toFixed(1)}" cy="${lastXy[1].toFixed(1)}" r="4" fill="none" stroke="var(--amber,#ffb43d)" stroke-width="1.6"/>`
+    ? `<circle class="ctl-marker" cx="${lastXy[0].toFixed(1)}" cy="${lastXy[1].toFixed(1)}" r="4" fill="none" stroke="var(--amber,#e7b04a)" stroke-width="1.6"/>`
     : '';
   return `<svg class="ctl-svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${polylines}${dots}${marker}${hitTargets}</svg>`;
 }
@@ -1124,8 +1110,8 @@ export function creditSupplyTimelineBlock(r) {
   const lowBreakOnLatest = tl.tags.includes('安値更新＋買残増');
 
   const buyBars = timelineBuyBars(pts, CTL_W, CTL_BAR_H);
-  const sellLine = timelineLine(pts, pts.map((p) => p.sellBalance), CTL_W, CTL_LINE_H, '#8aa0c0');
-  const priceLine = timelineLine(pts, pts.map((p) => p.close), CTL_W, CTL_LINE_H, priceUp ? '#22ffc4' : '#ff3d71', { dot: true, markLastIndex: lowBreakOnLatest });
+  const sellLine = timelineLine(pts, pts.map((p) => p.sellBalance), CTL_W, CTL_LINE_H, '#a4abb1');
+  const priceLine = timelineLine(pts, pts.map((p) => p.close), CTL_W, CTL_LINE_H, priceUp ? '#46d3a0' : '#ff5f6b', { dot: true, markLastIndex: lowBreakOnLatest });
 
   // 再発防止（棚卸しで発覚した抜け: 項目6は「画面幅が狭ければ始点・
   // 終点中心」という表示幅に応じた切り替えだったが、表示点数を基準に
@@ -2430,16 +2416,16 @@ function growthAnomalyCautionBadge(growthAnomalyCaution) {
 // ガイドを追加する。<details>はJS無しで開閉でき、初回は開いた状態にして
 // 存在に気づきやすくする（voidなdisabledは無いのでopen属性で対応）。
 export function beginnerGuide() {
-  return `<details class="guide" open>
-    <summary>🔰 初心者ガイド — 色・記号・用語の見方（タップで折りたたみ）</summary>
+  return `<details class="guide">
+    <summary>初心者ガイド（色・記号・用語の見方）</summary>
     <div class="guide-body">
       <div class="guide-col">
         <div class="guide-h">色・記号の意味</div>
         <ul class="guide-list">
-          <li><span class="chip mint">緑（mint）</span>プラス材料・条件クリア</li>
-          <li><span class="chip amber">黄（amber）</span>中立〜軽い注意</li>
-          <li><span class="chip red">赤（red）</span>明確な警戒サイン</li>
-          <li><span class="chip gray">灰色（gray）</span>データ不足で未確認。「悪い」という意味ではありません</li>
+          <li><span class="chip mint">緑</span>プラス材料・条件クリア</li>
+          <li><span class="chip amber">黄</span>中立〜軽い注意</li>
+          <li><span class="chip red">赤</span>明確な警戒サイン</li>
+          <li><span class="chip gray">灰色</span>データ不足で未確認。「悪い」という意味ではありません</li>
           <li>「自分ルール」の <b>✓</b>＝条件クリア　<b>✗</b>＝条件を満たさない　<b>？</b>＝判定に必要なデータが無い（不合格ではありません）。右上の「n/5」の分母は常に5項目固定で、？の項目があっても分母を減らして表示することはありません</li>
           <li>信号🟢🟡🔴⚪も同じ考え方（🔴＝そのパターンには明確に該当しない、⚪＝判定材料が無い）</li>
         </ul>
@@ -2689,19 +2675,6 @@ const MOBILE_TAB_ICONS = {
   settings: '<svg class="m-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.5v2.4M12 18.1v2.4M20.5 12h-2.4M5.9 12H3.5M17.7 6.3l-1.7 1.7M8 16l-1.7 1.7M17.7 17.7 16 16M8 8 6.3 6.3" stroke-linecap="round"/></svg>',
 };
 
-// セクション見出しのアイコン（絵文字廃止・ユーザー要望2026-09-19）。
-// h2直前に置くライン画SVGで、色はCSS側でセクションごとに塗り分ける
-// （.m-h2.accent-amber等、下の彩色ルール参照）。
-const MOBILE_H2_ICONS = {
-  brand: '<svg class="m-h2-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 16 9 10l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 5h6v6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-  market: '<svg class="m-h2-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="12" width="4" height="8" rx="1"/><rect x="10" y="7" width="4" height="13" rx="1"/><rect x="16.5" y="3.5" width="4" height="16.5" rx="1"/></svg>',
-  focus: '<svg class="m-h2-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg>',
-  catalyst: '<svg class="m-h2-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2c2.5 3 4 6.5 4 10a4 4 0 0 1-8 0c0-3.5 1.5-7 4-10Z" stroke-linejoin="round"/><path d="M9.5 17c-2 1-3 2.7-3 4.5M14.5 17c2 1 3 2.7 3 4.5" stroke-linecap="round"/></svg>',
-  star: '<svg class="m-h2-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3.5 14.6 9.2 21 10l-4.7 4.3L17.5 21 12 17.7 6.5 21l1.2-6.7L3 10l6.4-.8Z" stroke-linejoin="round"/></svg>',
-  settings: MOBILE_TAB_ICONS.settings.replace('m-tab-icon', 'm-h2-icon'),
-  monitor: '<svg class="m-cta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4.5" width="18" height="12" rx="1.6"/><path d="M8.5 20h7M12 16.5V20" stroke-linecap="round"/></svg>',
-};
-
 // 順位・SCOREを一目で分かるようにする（ユーザー要望2026-09-19）。
 // Figmaプロトタイプで検証したスコアバー（グラデーション塗り）をそのまま
 // モバイル本番に移植。新規計算はせず既存フィールドをそのまま可視化する。
@@ -2762,6 +2735,15 @@ function mobileStealthRow(r, i) {
   </a>`;
 }
 
+// 最初の画面に出す1銘柄。スマホの「今日の注目」と同じ選び方（AMBUSH NOWの1位、
+// 無ければSMART ENTRYの1位）。どちらも無ければnull。
+export function heroPick(now, smartResults) {
+  const r = now[0] ?? smartResults[0];
+  if (!r) return null;
+  const verdict = now[0] ? ambushVerdict(r) : smartEntryVerdict(r, overheatSignal(r.kairi), growthSurgeSignal(r.market, r.closes));
+  return { code: r.code, name: r.name, price: r.price, changePct: r.changePct, daysLeft: r.daysLeft, verdict, place: `${now[0] ? 'AMBUSH NOW' : 'SMART ENTRY'}の1位` };
+}
+
 export function buildMobileApp({ now, later, smart, tenbaggerCandidates, macro, amb }) {
   // 「今日の注目」はAMBUSH NOW（決算確定日・SCORE70以上・未織込条件クリア）
   // を最優先にする。無ければSMART ENTRY（需給・乖離ベースの機械的仕込み
@@ -2778,74 +2760,74 @@ export function buildMobileApp({ now, later, smart, tenbaggerCandidates, macro, 
   const policyCount = [...searchIndex.values()].filter((r) => (r.policyCatalyst?.events?.length ?? 0) > 0).length;
   const aiCapexCount = [...searchIndex.values()].filter((r) => (r.aiCapexCatalyst?.events?.length ?? 0) > 0).length;
   const earningsCount = amb.universe ?? 0;
-  const nowLabel = new Date().toLocaleTimeString('ja-JP', { timeZone: 'Asia/Tokyo', hour: '2-digit', minute: '2-digit' });
+  const updated = freshness(new Date());
 
   return `
 <div id="mobile-app">
-  <header class="m-topbar">
-    <div class="m-brand">${MOBILE_H2_ICONS.brand}日本株 Dashboard</div>
-    <div class="m-updated">${nowLabel} 更新</div>
-  </header>
-
   <main class="m-screens">
     <section class="m-screen is-active" data-screen="home">
-      <h2 class="m-h2 accent-cyan">${MOBILE_H2_ICONS.market}市場状況</h2>
+      ${heroHtml('sp', {
+        pick: heroPick(now, smart.results),
+        watchCount: later.length,
+        header: `<header class="m-topbar"><div class="m-brand">日本株 仕込み候補</div>${updated}</header>`,
+      })}
+      ${updated}
       <div class="m-market">
-        <div class="m-market-cell"><span class="m-k">NIKKEI 225</span><span class="m-v">${macro.nikkei?.toLocaleString() ?? '--'}</span></div>
-        <div class="m-market-cell"><span class="m-k">USD/JPY</span><span class="m-v">${macro.usdjpy ?? '--'}</span></div>
+        <div class="m-market-cell"><span class="m-k">日経平均</span><span class="m-v">${macro.nikkei?.toLocaleString() ?? '--'}</span></div>
+        <div class="m-market-cell"><span class="m-k">ドル円</span><span class="m-v">${macro.usdjpy ?? '--'}</span></div>
       </div>
 
-      <h2 class="m-h2 accent-amber">${MOBILE_H2_ICONS.focus}今日の注目</h2>
+      <h2 class="m-h2">${topPicks.length || !later.length ? '今日の注目' : '監視中の銘柄'}</h2>
       <div class="m-list">
-        ${topPicks.length ? topPicks.map((r, i) => mobileStockRow(r, i)).join('') : '<p class="m-empty">本日の該当銘柄はありません</p>'}
+        ${topPicks.length ? topPicks.map((r, i) => mobileStockRow(r, i)).join('') : later.length ? later.slice(0, 5).map((r, i) => mobileStockRow(r, i)).join('') : '<p class="m-empty">本日の該当銘柄はありません</p>'}
       </div>
 
-      <h2 class="m-h2 accent-violet">${MOBILE_H2_ICONS.catalyst}Catalyst</h2>
+      <h2 class="m-h2">材料のある銘柄</h2>
       <div class="m-stat-row">
-        <button class="m-stat" onclick="mobileGoTo('signal')"><span class="m-stat-n">${earningsCount}</span><span class="m-stat-l">決算接近</span></button>
+        <button class="m-stat" onclick="mobileGoTo('signal')"><span class="m-stat-n">${earningsCount}</span><span class="m-stat-l">決算が近い</span></button>
         <button class="m-stat" onclick="mobileGoTo('signal')"><span class="m-stat-n">${policyCount}</span><span class="m-stat-l">政策</span></button>
-        <button class="m-stat" onclick="mobileGoTo('signal')"><span class="m-stat-n">${aiCapexCount}</span><span class="m-stat-l">AI</span></button>
+        <button class="m-stat" onclick="mobileGoTo('signal')"><span class="m-stat-n">${aiCapexCount}</span><span class="m-stat-l">AI投資</span></button>
       </div>
 
-      <h2 class="m-h2 accent-magenta">${MOBILE_H2_ICONS.star}STEALTH</h2>
-      <button class="m-cta" onclick="mobileGoTo('stealth')">仕込み候補 ${stealthList.length}銘柄を見る →</button>
+      <h2 class="m-h2">中長期の成長株</h2>
+      <button class="m-cta" onclick="mobileGoTo('stealth')">テンバガー候補の${stealthList.length}銘柄を見る</button>
     </section>
 
     <section class="m-screen" data-screen="signal">
-      <h2 class="m-h2 accent-amber">${MOBILE_H2_ICONS.focus}SIGNAL — 今日動きそうな銘柄</h2>
+      <h2 class="m-h2">注目・監視中の銘柄</h2>
       <div class="m-list">
         ${signalList.length ? signalList.map((r, i) => mobileStockRow(r, i)).join('') : '<p class="m-empty">該当銘柄はありません</p>'}
       </div>
     </section>
 
     <section class="m-screen" data-screen="stealth">
-      <h2 class="m-h2 accent-magenta">${MOBILE_H2_ICONS.star}STEALTH — 中長期の仕込み候補</h2>
+      <h2 class="m-h2">中長期の成長株</h2>
       <div class="m-list">
         ${stealthList.length ? stealthList.map((r, i) => mobileStealthRow(r, i)).join('') : '<p class="m-empty">該当銘柄はありません</p>'}
       </div>
     </section>
 
     <section class="m-screen" data-screen="stock">
-      <h2 class="m-h2 accent-cyan">${MOBILE_H2_ICONS.market}STOCK — 銘柄検索</h2>
+      <h2 class="m-h2">銘柄を探す</h2>
       <input type="search" id="m-search-input" class="m-search" placeholder="コードまたは銘柄名で検索" inputmode="search" autocomplete="off">
       <div class="m-list" id="m-search-result"></div>
     </section>
 
     <section class="m-screen" data-screen="settings">
-      <h2 class="m-h2">${MOBILE_H2_ICONS.settings}SETTINGS</h2>
-      <div class="m-settings-row"><span>最終更新</span><span>${nowLabel}</span></div>
+      <h2 class="m-h2">設定</h2>
+      <div class="m-settings-row"><span>最終更新</span>${updated}</div>
       <div class="m-settings-row"><span>スキャン対象</span><span>${(amb.universe ?? 0) + (smart.universe ?? 0)}銘柄</span></div>
-      <button class="m-cta" onclick="mobileShowDesktop()">${MOBILE_H2_ICONS.monitor}PC版を表示</button>
+      <button class="m-cta" onclick="mobileShowDesktop()">PC版を表示</button>
       <p class="m-note">このモバイル画面はβ版です。詳細な判定根拠・全項目はPC版でご確認ください。</p>
     </section>
   </main>
 
   <nav class="m-tabbar">
-    <button class="m-tab is-active" data-tab="home" onclick="mobileGoTo('home')">${MOBILE_TAB_ICONS.home}<i>HOME</i></button>
-    <button class="m-tab" data-tab="signal" onclick="mobileGoTo('signal')">${MOBILE_TAB_ICONS.signal}<i>SIGNAL</i></button>
-    <button class="m-tab" data-tab="stealth" onclick="mobileGoTo('stealth')">${MOBILE_TAB_ICONS.stealth}<i>STEALTH</i></button>
-    <button class="m-tab" data-tab="stock" onclick="mobileGoTo('stock')">${MOBILE_TAB_ICONS.stock}<i>STOCK</i></button>
-    <button class="m-tab" data-tab="settings" onclick="mobileGoTo('settings')">${MOBILE_TAB_ICONS.settings}<i>SET</i></button>
+    <button class="m-tab is-active" data-tab="home" onclick="mobileGoTo('home')">${MOBILE_TAB_ICONS.home}<i>ホーム</i></button>
+    <button class="m-tab" data-tab="signal" onclick="mobileGoTo('signal')">${MOBILE_TAB_ICONS.signal}<i>注目</i></button>
+    <button class="m-tab" data-tab="stealth" onclick="mobileGoTo('stealth')">${MOBILE_TAB_ICONS.stealth}<i>成長株</i></button>
+    <button class="m-tab" data-tab="stock" onclick="mobileGoTo('stock')">${MOBILE_TAB_ICONS.stock}<i>検索</i></button>
+    <button class="m-tab" data-tab="settings" onclick="mobileGoTo('settings')">${MOBILE_TAB_ICONS.settings}<i>設定</i></button>
   </nav>
 </div>
 <button id="m-back-btn" onclick="mobileShowMobile()">${MOBILE_TAB_ICONS.home}モバイル表示に戻る</button>
@@ -3343,10 +3325,10 @@ async function main() {
   }
 
   const caution = macro.usdjpy !== null && macro.usdjpy < 145;
-  const readout = (label, value, unit = '', cls = '') =>
-    `<div class="ro"><span class="ro-k">${label}</span><span class="ro-v ${cls}">${value}<i>${unit}</i></span></div>`;
+  const updatedAt = new Date();
 
-  const html = `<!DOCTYPE html>
+  // カードの並べ替えと説明文の折りたたみ（文と数字は変えない）
+  const html = polishPage(`<!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
@@ -3355,7 +3337,7 @@ async function main() {
      user-scalable は制限しない（拡大したい場面があるため）。 -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#05070d">
+<meta name="theme-color" content="#010204">
 <!-- ホーム画面に追加したときに全画面で開く -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -3363,731 +3345,33 @@ async function main() {
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.json">
-<title>STEALTH v7.3 AMBUSH + SMART ENTRY</title>
-<style>
-  :root{
-    --bg:#05070d; --panel:rgba(17,24,38,.62); --line:rgba(90,130,190,.20);
-    --txt:#ffffff; --dim:#e3eeff; --cyan:#31e0ff; --mint:#22ffc4;
-    --rose:#ff3d71; --amber:#ffb43d; --blue:#4d9fff; --violet:#a78bfa;
-    --mono:"SF Mono",'JetBrains Mono',Menlo,Consolas,monospace;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-
-  body{
-    background:var(--bg); color:var(--txt); min-height:100vh; padding:32px 28px 48px;
-    font-family:"Helvetica Neue","Hiragino Sans","Noto Sans JP",sans-serif;
-    -webkit-font-smoothing:antialiased; position:relative; overflow-x:hidden;
-  }
-  body::before{
-    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
-    background:
-      radial-gradient(900px 600px at 12% -10%, rgba(49,224,255,.13), transparent 60%),
-      radial-gradient(800px 520px at 92% 4%, rgba(124,77,255,.13), transparent 62%),
-      radial-gradient(700px 700px at 50% 115%, rgba(34,255,196,.07), transparent 60%);
-  }
-  body::after{
-    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
-    background-image:linear-gradient(rgba(90,140,200,.055) 1px,transparent 1px),
-                     linear-gradient(90deg,rgba(90,140,200,.055) 1px,transparent 1px);
-    background-size:46px 46px;
-    mask-image:radial-gradient(circle at 50% 30%,#000 30%,transparent 82%);
-  }
-  .wrap{position:relative;z-index:1;max-width:1560px;margin:0 auto}
-
-  .top{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:22px}
-  .brand{display:flex;align-items:center;gap:14px}
-  .logo{width:38px;height:38px;border:1px solid rgba(49,224,255,.5);border-radius:9px;
-        display:grid;place-items:center;background:rgba(49,224,255,.07);
-        box-shadow:0 0 22px rgba(49,224,255,.28) inset,0 0 18px rgba(49,224,255,.14)}
-  .logo span{font:700 20px/1 var(--mono);color:var(--cyan)}
-  h1{font-size:27px;font-weight:600;letter-spacing:.16em}
-  h1 b{color:var(--cyan);font-weight:600}
-  .sub{font:400 14px/1 var(--mono);color:var(--dim);letter-spacing:.24em;margin-top:6px}
-  .live{display:flex;align-items:center;gap:7px;font:500 14px/1 var(--mono);
-        color:var(--mint);letter-spacing:.18em}
-  .dot{width:7px;height:7px;border-radius:50%;background:var(--mint);
-       box-shadow:0 0 9px var(--mint);animation:blink 1.9s ease-in-out infinite}
-  @keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.8)}}
-
-  .hud{display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--line);border-radius:13px;
-       background:linear-gradient(180deg,rgba(20,29,46,.8),rgba(11,17,29,.62));
-       backdrop-filter:blur(9px);overflow:hidden;margin-bottom:26px;
-       border-left:2px solid ${caution ? 'var(--rose)' : 'var(--mint)'}}
-  .ro{flex:1;min-width:150px;padding:14px 20px;border-right:1px solid var(--line)}
-  .ro:last-child{border-right:0}
-  .ro-k{display:block;font:500 13px/1 var(--mono);color:var(--dim);letter-spacing:.2em;margin-bottom:7px}
-  .ro-v{font:600 27px/1 var(--mono);color:var(--txt);letter-spacing:.01em}
-  .ro-v i{font-style:normal;font-size:14.5px;color:var(--dim);margin-left:3px}
-
-  /* ── 初心者ガイド ── */
-  .guide{border:1px solid var(--line);border-radius:13px;
-         background:linear-gradient(180deg,rgba(20,29,46,.8),rgba(11,17,29,.62));
-         backdrop-filter:blur(9px);margin-bottom:26px;padding:0 20px}
-  .guide summary{list-style:none;cursor:pointer;padding:14px 0;
-                 font:600 15px/1 var(--mono);color:var(--cyan);letter-spacing:.06em;
-                 display:flex;align-items:center;gap:8px;user-select:none}
-  .guide summary::-webkit-details-marker{display:none}
-  .guide summary::after{content:"▾";margin-left:auto;color:var(--dim);transition:transform .2s}
-  .guide[open] summary::after{transform:rotate(180deg)}
-  .guide-body{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
-              gap:22px;padding-bottom:18px;border-top:1px solid var(--line);padding-top:16px}
-  .guide-h{font:700 13px/1 var(--mono);color:var(--dim);letter-spacing:.1em;margin-bottom:10px}
-  .guide-list{list-style:none;display:flex;flex-direction:column;gap:9px}
-  .guide-list li{font:400 14.5px/1.6 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;
-                 color:var(--dim)}
-  .guide-list li b{color:var(--txt);font-weight:600}
-  .guide-list .chip{margin-right:6px;pointer-events:none}
-  @media(max-width:520px){
-    .guide{padding:0 15px}
-    .guide-body{grid-template-columns:1fr;gap:16px}
-  }
-
-  /* ── セクション（<details>化して折りたたみ可能に） ── */
-  .sec{margin-bottom:34px}
-  .sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:15px;
-            padding-bottom:11px;border-bottom:1px solid var(--line);
-            cursor:pointer;list-style:none}
-  .sec-head::-webkit-details-marker{display:none}
-  .sec-head h2{font-size:20px;font-weight:600;letter-spacing:.13em;display:flex;align-items:center;gap:9px}
-  .ico{font-size:20px}
-  /* ユーザー要望「セクションをカテゴリの右上に書いて。ワク作って」:
-     SECTION A/B/Cは内部コード用語でUI上に一切表示されておらず、
-     ユーザーが見つけられなかった（前回のやり取り参照）。見出しの右上
-     （h2の直後・pより前）に枠付きバッジとして明示する。margin-left:auto
-     で右へ寄せ、pにflex-basis:100%を付けて必ず次の行へ折り返させる
-     ことで、既存の▾開閉アイコン（同じflexコンテナのafter擬似要素で
-     margin-left:autoを使っている）と衝突せず両立させる。 */
-  .sec-badge{margin-left:auto;font:600 13px/1 var(--mono);letter-spacing:.08em;color:var(--dim);
-             border:1px solid var(--line);border-radius:5px;padding:4px 9px;white-space:nowrap;flex-shrink:0}
-  .sec-head p{font:400 14px/1.6 var(--mono);color:var(--dim);letter-spacing:.06em;flex-basis:100%}
-  .sec-head::after{content:"▾";margin-left:auto;color:var(--dim);transition:transform .2s;flex-shrink:0}
-  .sec:not([open]) .sec-head{margin-bottom:0;border-bottom:none}
-  .sec:not([open]) .sec-head::after{transform:rotate(-90deg)}
-  .empty{padding:26px 22px;border:1px dashed var(--line);border-radius:12px;
-         font:400 15px/1.8 var(--mono);color:var(--dim);background:rgba(12,18,30,.4)}
-
-  /* ── ③ POLICY CATALYST 競合比較 ── */
-  .pcc-theme{margin:0 0 24px}
-  .pcc-theme-head{font:700 14px/1 var(--mono);color:var(--violet);margin-bottom:10px}
-  .pcc-count{color:var(--dim);font-weight:400;font-size:12px}
-  .pcc-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
-  .pcc-table{width:100%;border-collapse:collapse;font:400 13px/1.5 var(--mono);white-space:nowrap}
-  .pcc-table th,.pcc-table td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--line)}
-  .pcc-table th{color:var(--dim);font-weight:700;font-size:11.5px;letter-spacing:.05em}
-  .pcc-table tr:last-child td{border-bottom:none}
-  .pcc-table tr.pcc-top td{background:rgba(167,139,250,.08)}
-  .pcc-rank{color:var(--violet);font-weight:700}
-  .pcc-name .code{color:var(--dim);margin-right:4px}
-
-  /* ── AMBUSH WATCHのサブグループ見出し（仕込み候補 / 参考） ── */
-  .subhead{font:700 13.5px/1 var(--mono);letter-spacing:.1em;margin:22px 0 13px;
-           padding-bottom:8px;border-bottom:1px dashed var(--line)}
-  .sec .grid + .subhead{margin-top:26px}
-  .subhead.sub-good{color:var(--mint)}
-  .subhead.sub-ref{color:var(--dim)}
-
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:19px}
-  .card{position:relative;padding:19px 21px 15px;border-radius:15px;
-        background:var(--panel);backdrop-filter:blur(13px);
-        border:1px solid var(--line);
-        box-shadow:0 12px 34px rgba(0,0,0,.46);
-        animation:rise .5s cubic-bezier(.2,.8,.3,1) backwards;
-        animation-delay:calc(var(--i) * 55ms);transition:transform .3s,box-shadow .3s,border-color .3s}
-  @keyframes rise{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
-  .card:hover{transform:translateY(-4px);border-color:rgba(49,224,255,.42);
-              box-shadow:0 18px 44px rgba(0,0,0,.55),0 0 26px rgba(49,224,255,.14)}
-  .card::before{content:"";position:absolute;top:0;left:16px;right:16px;height:1px;
-    background:linear-gradient(90deg,transparent,rgba(49,224,255,.55),transparent)}
-  .s-rank{border-color:rgba(34,255,196,.44);box-shadow:0 12px 34px rgba(0,0,0,.46),0 0 30px rgba(34,255,196,.14)}
-  .s-rank::before{background:linear-gradient(90deg,transparent,var(--mint),transparent)}
-  .a-rank{border-color:rgba(49,224,255,.36)}
-
-  .br{position:absolute;width:9px;height:9px;border:1px solid rgba(49,224,255,.42);opacity:.8}
-  .tl{top:8px;left:8px;border-right:0;border-bottom:0}
-  .tr{top:8px;right:8px;border-left:0;border-bottom:0}
-  .bl{bottom:8px;left:8px;border-right:0;border-top:0}
-  .br2{bottom:8px;right:8px;border-left:0;border-top:0}
-
-  .c-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-  .code{font:600 13.5px/1 var(--mono);color:var(--cyan);letter-spacing:.22em;
-        padding:4px 8px;border:1px solid rgba(49,224,255,.3);border-radius:5px;
-        background:rgba(49,224,255,.07);display:inline-block}
-  .rank{font:700 13.5px/1 var(--mono);letter-spacing:.1em;padding:4px 7px;border-radius:5px;
-        margin-left:5px;display:inline-block;border:1px solid}
-  .r-S{color:#05070d;background:var(--mint);border-color:var(--mint)}
-  .r-A{color:var(--cyan);background:rgba(49,224,255,.14);border-color:rgba(49,224,255,.5)}
-  .r-B{color:var(--blue);background:rgba(77,159,255,.12);border-color:rgba(77,159,255,.4)}
-  .r-C{color:var(--amber);background:rgba(255,180,61,.1);border-color:rgba(255,180,61,.35)}
-  .r-D{color:var(--dim);background:rgba(125,144,173,.08);border-color:var(--line)}
-
-  /* ── セクション内の順位バッジ ── */
-  .rankpos{font:700 13px/1 var(--mono);letter-spacing:.06em;padding:4px 8px;border-radius:5px;
-           display:inline-block;border:1px solid var(--line);color:var(--dim);margin-right:2px}
-  .rankpos.r1{color:#05070d;background:var(--mint);border-color:var(--mint)}
-  .rankpos.r2{color:var(--cyan);background:rgba(49,224,255,.14);border-color:rgba(49,224,255,.5)}
-  .rankpos.r3{color:var(--amber);background:rgba(255,180,61,.12);border-color:rgba(255,180,61,.4)}
-  .name{font-size:22.5px;font-weight:600;margin-top:9px;letter-spacing:.03em}
-  .gauge{flex:none;margin:-2px -3px 0 0}
-  .gauge-v{font:600 22.5px/1 var(--mono)}
-  .gauge-u{font:500 10px/1 var(--mono);fill:var(--dim);letter-spacing:.16em}
-  .score-col{display:flex;flex-direction:column;align-items:center;gap:2px}
-  .conviction-note{font:700 12px/1 var(--mono);color:var(--mint);letter-spacing:.04em;cursor:default}
-  .conviction-note.neg{color:var(--rose)}
-
-  /* ── SMART ENTRYの総合スコア（AMBUSHのリング型scoreGaugeとは
-     スケールが違うため、シンプルな数値表示にしている） ── */
-  .smart-score{flex:none;text-align:right;cursor:default}
-  .smart-score-v{display:block;font:600 22.5px/1 var(--mono);color:var(--cyan)}
-  .smart-score-u{font:500 10px/1 var(--mono);color:var(--dim);letter-spacing:.16em}
-
-  /* ── ステータスランプ（買い推奨/様子見/見送り） ── */
-  .score-trio{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}
-  .score-trio i{font-style:normal;color:var(--dim);font-size:13px}
-  .reason-block{margin-top:8px;padding:8px 10px;border-radius:8px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
-  .reason-group{margin-bottom:4px}
-  .reason-group:last-child{margin-bottom:0}
-  .reason-title{font:700 13px/1.4 var(--mono);color:var(--dim);letter-spacing:.03em}
-  .reason-group ul{margin:2px 0 0;padding-left:18px;font:500 13.5px/1.5 var(--mono);color:var(--txt)}
-  .exit-plan{margin-top:8px;padding:8px 10px;border-radius:8px;background:rgba(77,159,255,.06);border:1px solid rgba(77,159,255,.25)}
-  .exit-plan-h{font:700 13px/1.4 var(--mono);color:var(--blue);letter-spacing:.03em}
-  .exit-plan-deadline{margin-top:2px;font:600 13.5px/1.4 var(--mono);color:var(--txt)}
-  .exit-plan ul{margin:4px 0 0;padding-left:18px;font:500 13px/1.5 var(--mono);color:var(--dim)}
-  .verdict{display:flex;flex-wrap:wrap;align-items:center;gap:6px 9px;
-           margin-top:12px;padding:8px 12px;border-radius:9px;border:1px solid}
-  .verdict-lamp{width:9px;height:9px;border-radius:50%;flex:none}
-  .verdict-label{font:700 16px/1 var(--mono);letter-spacing:.06em}
-  .verdict-reason{flex-basis:100%;font:500 13.5px/1.4 var(--mono);color:var(--dim);letter-spacing:.02em}
-  .v-buy{border-color:rgba(49,224,255,.4);background:rgba(49,224,255,.08)}
-  .v-buy .verdict-lamp{background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
-  .v-buy .verdict-label{color:var(--cyan)}
-  .v-hold{border-color:rgba(255,180,61,.4);background:rgba(255,180,61,.08)}
-  .v-hold .verdict-lamp{background:var(--amber);box-shadow:0 0 8px var(--amber)}
-  .v-hold .verdict-label{color:var(--amber)}
-  .v-avoid{border-color:rgba(255,61,113,.4);background:rgba(255,61,113,.08)}
-  .v-avoid .verdict-lamp{background:var(--rose);box-shadow:0 0 8px var(--rose)}
-  .v-avoid .verdict-label{color:var(--rose)}
-  .v-strong_buy{border-color:rgba(34,255,196,.5);background:rgba(34,255,196,.1)}
-  .v-strong_buy .verdict-lamp{background:var(--mint);box-shadow:0 0 8px var(--mint)}
-  .v-strong_buy .verdict-label{color:var(--mint)}
-  .v-priced_in_caution{border-color:rgba(255,140,61,.4);background:rgba(255,140,61,.08)}
-  .v-priced_in_caution .verdict-lamp{background:#ff8c3d;box-shadow:0 0 8px #ff8c3d}
-  .v-priced_in_caution .verdict-label{color:#ff8c3d}
-
-  .price-row{display:flex;align-items:flex-end;gap:11px;margin:15px 0 4px;position:relative}
-  .price{font:600 36px/1 var(--mono);letter-spacing:-.01em}
-  .chg{font:600 16.5px/1 var(--mono);padding-bottom:4px}
-  .chg .arrow{font-size:11px;margin-right:2px;vertical-align:1px}
-  .spark{margin-left:auto;margin-bottom:-2px}
-
-  .stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin-top:15px;
-         background:var(--line);border:1px solid var(--line);border-radius:9px;overflow:hidden}
-  .cell{background:rgba(9,14,24,.72);padding:10px 12px;display:flex;
-        justify-content:space-between;align-items:baseline;gap:8px}
-  .k{font:500 13px/1.35 var(--mono);color:var(--dim);letter-spacing:.11em}
-  .k i{font-style:normal;opacity:.6;font-size:12px;display:block;margin-top:2px}
-  .v{font:600 19px/1 var(--mono)}
-
-  .signals{display:flex;flex-direction:column;gap:8px;margin-top:15px}
-  .sig{background:rgba(9,14,24,.72);border:1px solid var(--line);border-radius:9px;padding:9px 12px}
-  .sig-head{display:flex;align-items:center;gap:7px}
-  .sig-e{font-size:17.5px;line-height:1}
-  .sig-t{font:500 13px/1.2 var(--mono);color:var(--dim);letter-spacing:.08em;flex:1}
-  .sig-n{margin-top:5px;font:500 13px/1.4 var(--mono);color:var(--dim);letter-spacing:.02em}
-
-  /* ── 自分ルール（1日30分ルーティンの自動チェック） ── */
-  .rulebox{margin-top:13px;padding:9px 12px;border:1px solid var(--line);border-radius:9px;
-           background:rgba(9,14,24,.72)}
-  .rulebox-head{font:700 12px/1 var(--mono);color:var(--dim);letter-spacing:.1em;margin-bottom:7px}
-  .rulebox-score{color:var(--txt);font-weight:700}
-  .rulebox-rows{display:flex;flex-wrap:wrap;gap:6px}
-  .rule{font:600 12px/1 var(--mono);letter-spacing:.04em;padding:4px 8px;border-radius:14px;
-        border:1px solid;cursor:default}
-  .rule.mint{color:var(--mint);border-color:rgba(34,255,196,.38);background:rgba(34,255,196,.1)}
-  .rule.red{color:var(--rose);border-color:rgba(255,61,113,.4);background:rgba(255,61,113,.1)}
-  .rule.gray{color:var(--dim);border-color:var(--line);background:rgba(125,144,173,.08)}
-
-  /* ── 同業他社比較（AMBUSHのみ） ── */
-  .peerbox{margin-top:13px;padding:9px 12px;border:1px solid var(--line);border-radius:9px;
-           background:rgba(9,14,24,.72)}
-  .peerbox-head{font:700 12px/1 var(--mono);color:var(--dim);letter-spacing:.1em;margin-bottom:7px}
-  .peerbox-sub{color:var(--txt);font-weight:700;margin-left:4px}
-  .peer-table{width:100%;border-collapse:collapse;font:500 13px/1.6 var(--mono)}
-  .peer-table th{color:var(--dim);font-weight:500;text-align:right;letter-spacing:.06em;font-size:11.5px}
-  .peer-table th:first-child,.peer-table td:first-child{text-align:left;color:var(--dim)}
-  .peer-table td{text-align:right;color:var(--txt)}
-  .peerbox-note{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);
-                font:500 12.5px/1.5 var(--mono);color:var(--amber);letter-spacing:.01em}
-
-  /* ── いつまでに仕込むべきかの目安（AMBUSH専用） ── */
-  .timing-note{margin-top:8px;padding:7px 12px;border:1px solid rgba(49,224,255,.25);
-               border-radius:9px;background:rgba(49,224,255,.05);
-               font:500 13px/1.5 var(--mono);color:var(--dim);letter-spacing:.01em}
-
-  /* ── カタリスト予兆セクション ── */
-  .precursor-card{border-color:rgba(124,77,255,.4)}
-  .precursor-list{margin-top:13px;display:flex;flex-direction:column;gap:9px}
-  .precursor-item{padding:9px 12px;border:1px solid rgba(124,77,255,.3);border-radius:9px;
-                  background:rgba(124,77,255,.07)}
-  .precursor-item-head{font:700 13.5px/1 var(--mono);color:#b39cff;letter-spacing:.04em;margin-bottom:6px}
-  .precursor-item-note{font:500 13px/1.6 var(--mono);color:var(--dim);letter-spacing:.01em}
-  .precursor-item.precursor-caution{background:rgba(255,180,61,.08);border-color:rgba(255,180,61,.35)}
-  .precursor-item.precursor-caution .precursor-item-head{color:var(--amber)}
-  .precursor-item.precursor-caution.is-bad{background:rgba(255,61,113,.08);border-color:rgba(255,61,113,.35)}
-  .precursor-item.precursor-caution.is-bad .precursor-item-head{color:var(--rose)}
-  /* 需給ワンポイントバッジ */
-  .precursor-supply-badge{flex-shrink:0;padding:4px 9px;border-radius:7px;border:1px solid;
-                           font:700 12.5px/1 var(--mono);letter-spacing:.02em;white-space:nowrap}
-  .precursor-supply-badge.is-good{color:var(--mint);border-color:rgba(61,255,166,.4);background:rgba(61,255,166,.08)}
-  .precursor-supply-badge.is-bad{color:var(--rose);border-color:rgba(255,61,113,.4);background:rgba(255,61,113,.08)}
-  .precursor-supply-badge.is-mid{color:var(--amber);border-color:rgba(255,180,61,.4);background:rgba(255,180,61,.08)}
-  /* 利益の質チェック（売掛金急増）でカード全体の枠を色付け */
-  .precursor-card.flag-warn{border-color:rgba(255,180,61,.6)}
-  .precursor-card.flag-bad{border-color:rgba(255,61,113,.65)}
-
-  /* ── 「今なぜ仕込むのか」ブロック（whyNowBlock/inflectionWhyNowBlock、
-     A指示 項目40/41）。card/usCard/precursorCard/inflectionCardが
-     共通で使うのに、これまでCSSが一切定義されておらずスタイルの
-     当たっていない素のdiv/p/ulのまま表示されていた（ユーザー指摘
-     2026-09-13で発覚）。他ブロックと同じ「濃色パネル＋mono見出し」に
-     揃える。 ── */
-  .why-now-block{display:flex;flex-direction:column;gap:9px;margin-top:13px}
-  .why-now-item{background:rgba(9,14,24,.72);border:1px solid var(--line);border-radius:9px;padding:9px 12px}
-  .why-now-h{display:block;font:700 12px/1 var(--mono);color:var(--cyan);letter-spacing:.1em;margin-bottom:6px}
-  .why-now-item p{font:500 13.5px/1.6 var(--mono);color:var(--txt);letter-spacing:.01em}
-  .why-now-item ul{list-style:none;display:flex;flex-direction:column;gap:4px}
-  .why-now-item li{font:500 13px/1.5 var(--mono);color:var(--dim);letter-spacing:.01em}
-  .why-now-item li::before{content:"▸ ";color:var(--cyan)}
-
-  /* ── 業績屈折(SECTION D)カード（ユーザー要望「もっと分かりやすく
-     未来チックなレイアウトに」2026-09-13）。他セクションの.sig/
-     .precursor-item/.repricingと同じ「濃色パネル＋mono見出し」の
-     語彙に揃えつつ、キラー指標だけは3分割のミニ計器盤（.infl-killers）
-     にして一目で該当数が分かるようにする。 ── */
-  .inflection-card{border-color:rgba(255,180,61,.4)}
-  .inflection-card::before{background:linear-gradient(90deg,transparent,var(--amber),transparent)}
-  .infl-type{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:20px;
-             font:700 13.5px/1 var(--mono);letter-spacing:.06em;border:1px solid;margin:10px 0 2px}
-  .infl-type.v-turnaround{color:var(--cyan);border-color:rgba(49,224,255,.42);background:rgba(49,224,255,.09);
-                           box-shadow:0 0 14px rgba(49,224,255,.16)}
-  .infl-type.guidance-conservative{color:var(--mint);border-color:rgba(34,255,196,.42);background:rgba(34,255,196,.09);
-                                    box-shadow:0 0 14px rgba(34,255,196,.16)}
-  .inflection-lines{display:flex;flex-direction:column;gap:9px;margin-top:13px}
-  .infl-line{background:rgba(9,14,24,.72);border:1px solid var(--line);border-radius:9px;padding:9px 12px}
-  .infl-line b{display:block;font:700 12px/1 var(--mono);color:var(--dim);letter-spacing:.1em;
-               margin-bottom:6px;text-transform:uppercase}
-  .infl-line div{font:500 13.5px/1.6 var(--mono);color:var(--txt);letter-spacing:.01em}
-  .infl-killers{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
-  .infl-killer-cell{background:rgba(9,14,24,.6);border:1px solid var(--line);border-radius:7px;
-                     padding:7px 6px;text-align:center}
-  .infl-killer-cell.hit{border-color:rgba(34,255,196,.45);background:rgba(34,255,196,.08)}
-  .infl-killer-cell .kv{font:700 16px/1.25 var(--mono);color:var(--txt);white-space:nowrap}
-  .infl-killer-cell.hit .kv{color:var(--mint)}
-  .infl-killer-cell .kl{font:500 10.5px/1.3 var(--mono);color:var(--dim);letter-spacing:.03em;margin-top:3px}
-  @media(max-width:420px){.infl-killers{grid-template-columns:1fr 1fr}}
-
-  .divtrend{margin-top:8px;padding:7px 12px;border:1px solid var(--line);border-radius:9px;
-            background:rgba(9,14,24,.72);display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;
-            font:500 13px/1.5 var(--mono)}
-  .divtrend-head{color:var(--dim);letter-spacing:.06em;font-size:11.5px}
-  .divtrend-row{color:var(--txt)}
-  .divtrend-note{color:var(--mint);font-weight:700}
-
-  /* ── コンセンサス非公開銘柄の代わりの根拠（ホバー任せにせず常時表示） ── */
-  .altbox{margin-top:13px;padding:9px 12px;border:1px solid rgba(34,255,196,.3);border-radius:9px;
-          background:rgba(34,255,196,.05)}
-  .altbox-head{font:700 12px/1 var(--mono);color:var(--mint);letter-spacing:.08em;margin-bottom:7px}
-  .altbox-list{list-style:none;display:flex;flex-direction:column;gap:6px}
-  .altbox-list li{font:500 13px/1.5 var(--mono);color:var(--dim);letter-spacing:.01em}
-  .altbox-list li b{color:var(--txt);font-weight:700}
-
-  /* ── 仕込み妙味スコア（Repricing Lag） ── */
-  .repricing{margin-top:13px;padding:9px 12px;border:1px solid var(--line);border-radius:9px;
-             background:rgba(9,14,24,.72)}
-  .repricing-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
-  .repricing-score{font:700 12.5px/1 var(--mono);color:var(--dim);letter-spacing:.04em}
-  .repricing-fields{list-style:none;display:flex;flex-direction:column;gap:4px;margin-bottom:8px}
-  .repricing-fields li{font:500 12.5px/1.5 var(--mono);color:var(--dim);letter-spacing:.01em}
-  .repricing-why{font:500 13px/1.6 var(--mono);color:var(--txt);letter-spacing:.01em}
-  .repricing-caveat{margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);
-                     font:500 12px/1.5 var(--mono);color:var(--amber);letter-spacing:.01em}
-
-  /* ── 第9優先改修 Phase6: 信用需給（creditSupplyQualitySignal） ── */
-  .credit-supply{margin-top:13px;padding:9px 12px;border:1px solid var(--line);border-radius:9px;
-                  background:rgba(9,14,24,.72);font:500 13px/1.5 var(--mono)}
-  .csq-head{color:var(--dim);letter-spacing:.06em;font-size:11.5px;margin-bottom:6px}
-  .csq-row{display:flex;align-items:baseline;gap:8px;margin-bottom:3px}
-  .csq-k{color:var(--dim);min-width:5.2em}
-  .csq-v{color:var(--txt);font-weight:700}
-  .csq-chg{margin-left:auto}
-  .csq-tag{color:var(--amber);font-size:11.5px}
-  .csq-sub{margin-top:7px;padding-top:7px;border-top:1px dashed var(--line)}
-  .csq-sub-head{color:var(--dim);letter-spacing:.04em;font-size:11.5px;margin-bottom:3px}
-  .csq-sub-arrow{color:var(--txt)}
-  .csq-sub-result{color:var(--mint);font-weight:700;margin-top:2px}
-  .csq-foot{margin-top:7px;padding-top:6px;border-top:1px dashed var(--line);
-             color:var(--dim);font-size:11.5px}
-
-  /* ── 第9優先改修 Phase6: 信用需給タグの絞り込みバー ── */
-  .credit-filter-bar{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:10px 0}
-  .credit-filter-label{color:var(--dim);font:500 12px/1 var(--mono);letter-spacing:.04em}
-  .credit-filter-chip{font:600 12px/1 var(--mono);color:var(--dim);letter-spacing:.02em;
-                       background:rgba(9,14,24,.72);border:1px solid var(--line);border-radius:999px;
-                       padding:6px 12px;cursor:pointer;transition:all .15s}
-  .credit-filter-chip:hover{border-color:var(--mint)}
-  .credit-filter-chip.is-active{color:#04140f;background:var(--mint);border-color:var(--mint);font-weight:700}
-  .credit-filter-clear{font:500 12px/1 var(--mono);color:var(--dim);background:transparent;
-                        border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer}
-  .credit-filter-clear:hover{color:var(--txt);border-color:var(--txt)}
-
-  /* ── 第9優先改修 Phase6 ④: 需給タイムライン ── */
-  .credit-timeline{margin-top:13px;padding:9px 12px;border:1px solid var(--line);border-radius:9px;
-                    background:rgba(9,14,24,.72)}
-  .credit-timeline.is-empty{padding:9px 12px}
-  .ctl-head{display:flex;align-items:center;justify-content:space-between;
-             color:var(--dim);letter-spacing:.06em;font:700 11.5px/1 var(--mono);margin-bottom:6px}
-  .ctl-empty{color:var(--dim);font:500 12.5px/1.4 var(--mono)}
-  .ctl-pending{color:#04140f;background:var(--amber);border-radius:999px;
-               font:700 10px/1 var(--mono);padding:3px 8px;letter-spacing:.04em}
-  .ctl-row{display:flex;align-items:center;gap:8px;margin-bottom:2px}
-  .ctl-label{color:var(--dim);font:600 11px/1 var(--mono);min-width:2.6em;letter-spacing:.02em}
-  .ctl-svg{display:block;flex:1}
-  .ctl-dates{display:flex;justify-content:space-between;margin-top:4px;padding-left:2.6em;
-             color:var(--dim);font:500 10px/1 var(--mono);letter-spacing:.01em}
-  .ctl-date-edge{color:var(--dim)}
-  /* 項目6再発防止: 表示点数ではなく画面幅で切り替える。広い画面では
-     中間の日付ラベル（.ctl-date-mid）も見せ、狭いスマホ幅では始点・
-     終点（.ctl-date-edge）だけに絞る。 */
-  @media(max-width:420px){.ctl-date-mid{display:none}}
-  .ctl-tags{margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);
-            display:flex;flex-wrap:wrap;gap:4px 10px}
-  .ctl-tag{color:var(--mint);font:600 11px/1.4 var(--mono)}
-  .ctl-foot{margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);
-            color:var(--dim);font-size:11px}
-
-  .meta{display:flex;flex-wrap:wrap;gap:11px;margin-top:11px;
-        font:500 13px/1 var(--mono);color:var(--dim);letter-spacing:.08em}
-  .meta b{font-weight:600}
-  .conf{margin-left:auto}
-
-  .up{color:var(--mint)} .down{color:var(--rose)} .warn{color:var(--amber)}
-
-  .c-foot{display:flex;flex-wrap:wrap;gap:6px;margin-top:13px;padding-top:12px;
-          border-top:1px solid var(--line)}
-  .chip{font:500 13px/1 var(--mono);letter-spacing:.1em;padding:5px 9px;border-radius:20px;border:1px solid;cursor:default}
-  .cyan{color:var(--cyan);border-color:rgba(49,224,255,.34);background:rgba(49,224,255,.08)}
-  .mint{color:var(--mint);border-color:rgba(34,255,196,.38);background:rgba(34,255,196,.1)}
-  .amber{color:var(--amber);border-color:rgba(255,180,61,.36);background:rgba(255,180,61,.09)}
-  .red{color:var(--rose);border-color:rgba(255,61,113,.4);background:rgba(255,61,113,.1)}
-  .gray{color:var(--dim);border-color:var(--line);background:rgba(125,144,173,.08)}
-  .flat{color:var(--dim);border-color:transparent;background:rgba(125,144,173,.07)}
-  .violet{color:var(--violet);border-color:rgba(167,139,250,.4);background:rgba(167,139,250,.1)}
-  /* v7.5改修: テーマ性×小型×高成長×未織り込みが揃った希少な組み合わせ
-     （diamondSignal）。通常のmint/amberチップと見分けやすいよう、
-     グラデーション+わずかな光彩を付ける。 */
-  .diamond{color:#fff;border-color:rgba(180,210,255,.6);
-           background:linear-gradient(135deg,#7dd3fc,#a78bfa,#f472b6);
-           box-shadow:0 0 8px rgba(167,139,250,.45);font-weight:700}
-  /* A指示 項目1-2/32「仕込み優先度」: 「ユーザーが最も見たい実戦用
-     スコア」。SCORE/実質SCOREより優先して見てほしい値なので、他の
-     フラットなチップより目立つ専用色にする。 */
-  .priority{color:#fff;border-color:rgba(125,211,252,.6);
-           background:linear-gradient(135deg,#22d3ee,#3b82f6);
-           box-shadow:0 0 8px rgba(59,130,246,.4);font-weight:700}
-
-  .stamp{margin-top:26px;font:400 13.5px/1.7 var(--mono);color:var(--dim);letter-spacing:.13em}
-  /* ── スマホ ────────────────────────────────────────────────
-     viewportメタタグを入れたのでここが初めて実際に効くようになった。
-     iPhoneの幅390pxを基準に、横スクロールが出ないことを条件に詰める。 */
-  @media(max-width:520px){
-    /* 左右パディング28px×2は390px幅では大きすぎる。カードの実効幅を稼ぐ */
-    body{padding:16px 13px 34px}
-    body::after{background-size:32px 32px}
-    .top{gap:12px;margin-bottom:16px}
-    .grid{grid-template-columns:1fr;gap:13px}
-    .card{padding:16px 15px 13px}
-    .price{font-size:31px}
-    /* HUDは min-width:150px + padding40px = 190px で2列に収まらない。
-       flexの2列に固定して、右列の縦罫線を消す */
-    .ro{min-width:0;flex:1 1 calc(50% - 1px);padding:11px 13px}
-    .ro:nth-child(2n){border-right:none}
-    /* スパークラインは150px固定だと株価と衝突する */
-    .spark{width:96px;height:30px}
-    .sec-head{margin-bottom:12px}
-    .name{font-size:21.5px}
-    .chip{font-size:12.5px;padding:5px 8px}
-  }
-  /* 特に狭い端末（iPhone SE = 375px, mini = 360px）では2列の数値も窮屈 */
-  @media(max-width:380px){
-    .stats{grid-template-columns:1fr}
-    .ro{flex:1 1 100%;border-right:none}
-  }
-
-  /* ================================================================
-     モバイル専用UI（PWA・5画面構成、ユーザー方針2026-09-19）
-     PC版をそのまま縮小するのではなく、520px以下では別レイアウト
-     （#mobile-app）に完全に切り替える。#desktop-viewはCSSでの非表示
-     だけでDOMからは消さない（「詳細を見る」タップ時にJSで強制的に
-     表示してその銘柄までスクロールするため）。
-     ================================================================ */
-  #mobile-app{display:none}
-  @media(max-width:520px){
-    #desktop-view{display:none}
-    #mobile-app{display:block}
-  }
-  /* 「詳細を見る」タップでPC版を強制表示している間は、520px以下でも
-     desktop-viewを表示する（JSがdisplay:blockをインラインstyleで
-     上書きする。インラインstyleはmedia query内の指定より優先される）。 */
-
-  /* スモークガラス・トークン(Figmaで検証した配色を移植、2026-09-19)。
-     中立白ではなく青紫がかったティント(--glass-tint)にすることで
-     「未来的な冷たいガラス」の質感を出す。背景も暗めのAurora Meshに。 */
-  #mobile-app{
-    --glass-tint:168,184,255;
-    --glass-bg:rgba(var(--glass-tint),.06); --glass-border:rgba(var(--glass-tint),.24);
-    --glass-highlight:inset 0 1px 0 rgba(255,255,255,.08);
-    min-height:100vh; padding-bottom:80px; /* 下部タブバーの高さぶん */
-    font-family:"Helvetica Neue","Hiragino Sans","Noto Sans JP",sans-serif;
-    /* 黒×多色の融合を強める（ユーザー要望2026-09-19）: 漆黒ベースの面積を
-       広く保ちつつ、彩度の高い色帯を増やして黒との対比でカラフルに見せる。 */
-    background:
-      radial-gradient(46% 26% at 16% 2%, rgba(157,143,255,.30), transparent 66%),
-      radial-gradient(50% 28% at 86% 10%, rgba(63,224,245,.26), transparent 66%),
-      radial-gradient(46% 28% at 90% 78%, rgba(240,138,212,.22), transparent 64%),
-      radial-gradient(40% 24% at 6% 86%, rgba(255,203,112,.14), transparent 60%),
-      radial-gradient(34% 20% at 50% 46%, rgba(180,237,74,.08), transparent 58%),
-      radial-gradient(38% 22% at 62% 68%, rgba(255,133,149,.08), transparent 58%),
-      linear-gradient(180deg,#020309 0%,#050814 34%,#0a0e24 62%,#111a3d 100%);
-  }
-  .m-topbar{
-    position:sticky; top:0; z-index:20; display:flex; justify-content:space-between; align-items:center;
-    padding:14px 16px; background:rgba(2,3,9,.6); backdrop-filter:blur(22px) saturate(180%);
-    -webkit-backdrop-filter:blur(22px) saturate(180%);
-    border-bottom:1px solid var(--glass-border); box-shadow:var(--glass-highlight);
-  }
-  .m-brand{font-weight:800; font-size:16px; letter-spacing:.01em; display:flex; align-items:center; gap:8px}
-  .m-updated{font-size:11px; color:var(--dim); font-family:var(--mono); opacity:.85}
-  .m-screens{padding:16px 14px 8px}
-  .m-screen{display:none}
-  .m-screen.is-active{display:block}
-  .m-h2{font-size:12.5px; margin:22px 0 10px; color:#7f93b0; letter-spacing:.09em; text-transform:uppercase;
-    font-family:var(--mono); display:flex; align-items:center; gap:7px}
-  .m-h2:first-child{margin-top:4px}
-  .m-h2-icon, .m-cta-icon{width:15px; height:15px; flex-shrink:0; stroke:currentColor}
-  .m-brand .m-h2-icon{width:19px; height:19px; color:var(--cyan)}
-  .m-cta-icon{width:16px; height:16px; margin-right:6px; vertical-align:-3px}
-  /* セクション見出しの彩色（単色一辺倒を避け、意味の近い色に塗り分ける） */
-  .m-h2.accent-cyan{color:var(--cyan)}
-  .m-h2.accent-amber{color:#ffcb70}
-  .m-h2.accent-violet{color:#b9aeff}
-  .m-h2.accent-magenta{color:#f0a8dd}
-
-  /* ガラス板上端のsheen(反射ライン)。全ガラスカード共通(Figmaで検証)。 */
-  .m-market-cell::before, .m-row::before, .m-stat::before, .m-cta::before{
-    content:""; position:absolute; top:0; left:8%; right:8%; height:1.5px; pointer-events:none;
-    background:linear-gradient(90deg, transparent, rgba(255,255,255,.55), transparent);
-  }
-
-  .m-market{display:grid; grid-template-columns:1fr 1fr; gap:10px}
-  .m-market-cell{
-    position:relative;
-    background:var(--glass-bg); backdrop-filter:blur(20px) saturate(200%); -webkit-backdrop-filter:blur(20px) saturate(200%);
-    border:1px solid var(--glass-border); box-shadow:var(--glass-highlight), 0 12px 32px -12px rgba(0,0,0,.55);
-    border-radius:14px; padding:14px; display:flex; flex-direction:column; gap:4px;
-  }
-  .m-k{font-size:10.5px; color:var(--dim); letter-spacing:.04em}
-  .m-v{font-size:22px; font-weight:800; font-family:var(--mono)}
-
-  .m-list{display:flex; flex-direction:column; gap:8px}
-  /* 枠デザイン改良（ユーザー要望2026-09-19）: 左端にカラーアクセントバーを
-     入れて騰落を一目で分かるようにし、角の一つだけ深く落として単調な
-     角丸カードに変化を付ける（チケット風のシェイプ）。 */
-  .m-row{
-    position:relative;
-    display:flex; justify-content:space-between; align-items:center; gap:10px;
-    background:var(--glass-bg); backdrop-filter:blur(20px) saturate(200%); -webkit-backdrop-filter:blur(20px) saturate(200%);
-    border:1px solid var(--glass-border); box-shadow:var(--glass-highlight), 0 12px 32px -12px rgba(0,0,0,.55);
-    border-radius:14px 14px 14px 4px; padding:13px 14px 13px 16px; text-decoration:none; color:var(--txt); min-height:44px;
-    transition:border-color .15s ease, background .15s ease, transform .1s ease;
-    overflow:hidden;
-  }
-  .m-row::after{
-    content:""; position:absolute; top:10px; bottom:10px; left:0; width:3px; border-radius:0 3px 3px 0;
-    background:var(--dim); opacity:.5;
-  }
-  .m-row:has(.m-chg.up)::after{background:var(--mint); box-shadow:0 0 8px rgba(34,255,196,.6); opacity:1}
-  .m-row:has(.m-chg.down)::after{background:var(--rose); box-shadow:0 0 8px rgba(255,133,149,.6); opacity:1}
-  .m-row:active{background:rgba(49,224,255,.08); border-color:rgba(49,224,255,.35); transform:scale(.985)}
-  .m-row-main{display:flex; flex-direction:column; gap:6px; min-width:0; flex:1}
-  .m-row-top{display:flex; align-items:baseline; gap:8px; min-width:0}
-  .m-row-side{display:flex; flex-direction:column; align-items:flex-end; gap:4px; flex-shrink:0}
-  .m-code{font-family:var(--mono); font-size:11px; color:var(--dim)}
-  .m-name{font-size:15.5px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:44vw}
-  .m-price{font-family:var(--mono); font-size:15px; font-weight:700}
-  .m-chg{font-family:var(--mono); font-size:13px; font-weight:700}
-  .m-chg.up{color:var(--mint); text-shadow:0 0 10px rgba(34,255,196,.35)} .m-chg.down{color:var(--rose)}
-  /* 順位は円形グローバッジにして数字が沈まないようにする（視認性改善要望） */
-  .m-rank{
-    flex-shrink:0; width:20px; height:20px; display:inline-flex; align-items:center; justify-content:center;
-    font-family:var(--mono); font-size:11px; font-weight:800; color:var(--cyan); border-radius:50%;
-    background:rgba(49,224,255,.14); border:1px solid rgba(49,224,255,.4); box-shadow:0 0 8px rgba(49,224,255,.35);
-  }
-  /* 順位1〜3は特別に金銀銅トーンでハイライト（一目で上位と分かるように） */
-  .m-rank[data-top="1"]{color:#ffd76b; background:rgba(255,215,107,.16); border-color:rgba(255,215,107,.5); box-shadow:0 0 10px rgba(255,215,107,.5)}
-  .m-rank[data-top="2"]{color:#d9e2f2; background:rgba(217,226,242,.14); border-color:rgba(217,226,242,.4); box-shadow:0 0 8px rgba(217,226,242,.35)}
-  .m-rank[data-top="3"]{color:#e3a875; background:rgba(227,168,117,.14); border-color:rgba(227,168,117,.4); box-shadow:0 0 8px rgba(227,168,117,.35)}
-  /* SCOREバー（Figmaプロトタイプで検証した表現を本番に移植） */
-  .m-score-row{display:flex; align-items:center; gap:8px}
-  .m-score-bar{flex:1; max-width:120px; height:4px; border-radius:2px; background:rgba(255,255,255,.08); overflow:hidden}
-  .m-score-fill{height:100%; border-radius:2px; background:linear-gradient(90deg,var(--violet,#9d8fff),var(--cyan))}
-  .m-score-n{font-family:var(--mono); font-size:10.5px; color:var(--dim); flex-shrink:0}
-  .m-tier-badge{font-family:var(--mono); font-size:10px; font-weight:800; letter-spacing:.03em; padding:3px 8px; border-radius:999px}
-  .m-tier-a{color:#ffd48a; background:rgba(251,191,90,.15); border:1px solid rgba(251,191,90,.35)}
-  .m-tier-b{color:#c3b8ff; background:rgba(139,123,255,.16); border:1px solid rgba(139,123,255,.35)}
-  .m-tier-c{color:#c3cbdb; background:rgba(148,163,184,.14); border:1px solid rgba(148,163,184,.3)}
-  .m-growth{font-size:11px; color:var(--dim)}
-  .m-empty{color:var(--dim); font-size:13px; padding:20px 4px; text-align:center}
-
-  /* 便利機能: モバイル画面の「上へ戻る」ボタン（リストが長くなりやすい
-     SIGNAL/STEALTH/STOCK画面向け、ユーザー要望2026-09-19） */
-  #m-top-btn{
-    display:none; position:fixed; right:16px; bottom:96px; z-index:35;
-    width:42px; height:42px; border-radius:50%; align-items:center; justify-content:center;
-    background:rgba(20,26,42,.7); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
-    border:1px solid var(--glass-border); color:var(--cyan); box-shadow:var(--glass-highlight), 0 10px 24px -8px rgba(0,0,0,.6);
-  }
-  #m-top-btn.is-visible{display:flex}
-  #m-top-btn svg{width:18px; height:18px}
-
-  .m-stat-row{display:grid; grid-template-columns:repeat(3,1fr); gap:8px}
-  .m-stat{
-    position:relative;
-    background:var(--glass-bg); backdrop-filter:blur(20px) saturate(200%); -webkit-backdrop-filter:blur(20px) saturate(200%);
-    border:1px solid var(--glass-border); box-shadow:var(--glass-highlight), 0 12px 32px -12px rgba(0,0,0,.55);
-    border-radius:14px; padding:14px 8px; display:flex; flex-direction:column; align-items:center; gap:4px; color:var(--txt);
-  }
-  .m-stat-n{font-size:22px; font-weight:800; font-family:var(--mono); color:var(--cyan); text-shadow:0 0 10px rgba(49,224,255,.4)}
-  .m-stat-l{font-size:11px; color:var(--dim)}
-
-  .m-cta{
-    position:relative;
-    display:block; width:100%; background:linear-gradient(135deg,rgba(157,143,255,.18),rgba(240,138,212,.16));
-    backdrop-filter:blur(20px) saturate(200%); -webkit-backdrop-filter:blur(20px) saturate(200%);
-    border:1px solid rgba(157,143,255,.4); box-shadow:var(--glass-highlight), 0 0 24px -6px rgba(157,143,255,.35);
-    color:var(--cyan); font-weight:800; font-size:15px; border-radius:14px;
-    padding:16px; margin-top:4px;
-  }
-  .m-cta:active{opacity:.85}
-
-  .m-search{
-    width:100%; padding:13px 14px; border-radius:14px; border:1px solid var(--glass-border);
-    background:var(--glass-bg); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
-    box-shadow:var(--glass-highlight); color:var(--txt); font-size:15px; margin-bottom:12px;
-  }
-  .m-search:focus{outline:none; border-color:rgba(49,224,255,.5); box-shadow:var(--glass-highlight), 0 0 0 3px rgba(49,224,255,.12)}
-  .m-settings-row{
-    display:flex; justify-content:space-between; padding:13px 4px; border-bottom:1px solid var(--glass-border); font-size:14px;
-  }
-  .m-note{font-size:12px; color:var(--dim); margin-top:16px; line-height:1.6}
-
-  /* サイバーネオン×ミニマルガラス（ユーザー選定2026-09-19）。
-     ガラスパネル(半透明+強めのblur+内側ハイライト)の上に、選択中タブだけ
-     ネオングローを乗せる。彩度・発光は最小限に絞り「ミニマル」を保つ。 */
-  .m-tabbar{
-    position:fixed; left:0; right:0; bottom:0; z-index:30; display:flex;
-    background:rgba(8,12,22,.62); backdrop-filter:blur(22px) saturate(160%);
-    -webkit-backdrop-filter:blur(22px) saturate(160%);
-    border-top:1px solid rgba(255,255,255,.08);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.06), 0 -12px 30px -14px rgba(49,224,255,.18);
-    padding:9px 4px calc(6px + env(safe-area-inset-bottom));
-  }
-  .m-tab{
-    flex:1; display:flex; flex-direction:column; align-items:center; gap:4px;
-    background:none; border:none; color:#5c7290; padding:6px 0 5px; border-radius:12px;
-    position:relative; transition:color .2s ease;
-  }
-  .m-tab-icon{width:22px; height:22px; display:block}
-  .m-tab i{font-style:normal; font-size:9.5px; letter-spacing:.06em; font-family:var(--mono)}
-  .m-tab.is-active{color:var(--cyan)}
-  .m-tab.is-active .m-tab-icon{filter:drop-shadow(0 0 6px rgba(49,224,255,.85))}
-  .m-tab.is-active::before{
-    content:""; position:absolute; top:-9px; left:50%; transform:translateX(-50%);
-    width:22px; height:2px; border-radius:2px;
-    background:linear-gradient(90deg,transparent,var(--cyan),transparent);
-    box-shadow:0 0 8px 1px rgba(49,224,255,.9);
-  }
-
-  #m-back-btn{
-    display:none; align-items:center; gap:7px; position:fixed; left:50%; transform:translateX(-50%); bottom:16px; z-index:40;
-    background:rgba(20,26,42,.6); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
-    color:var(--cyan); font-weight:800; font-size:13px; border:1px solid rgba(49,224,255,.4);
-    border-radius:999px; padding:10px 18px;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.08), 0 0 20px -4px rgba(49,224,255,.4);
-  }
-  #m-back-btn .m-tab-icon{width:15px; height:15px}
-
-  /* 銘柄詳細ボトムシート: タップした銘柄の全項目をモバイル画面内その場に
-     出す（ユーザー要望2026-09-19「影響が出る株がPCのサイトに飛ぶ」対策）。
-     PC版の該当カードをそのままクローンして流し込む＝判定ロジックも
-     カード組み立てロジックも二重に作らない（既存のPC版と一言一句同じ内容）。 */
-  #m-card-modal{position:fixed; inset:0; z-index:60; display:none}
-  #m-card-modal.is-open{display:block}
-  .m-modal-scrim{position:absolute; inset:0; background:rgba(2,4,10,.72); backdrop-filter:blur(2px)}
-  .m-modal-sheet{
-    position:absolute; left:0; right:0; bottom:0; max-height:88vh; overflow-y:auto;
-    background:linear-gradient(180deg,#0a0e1c,#05070d);
-    border-top:1px solid var(--glass-border); border-radius:20px 20px 0 0;
-    box-shadow:0 -20px 50px -10px rgba(0,0,0,.7);
-    padding:18px 16px calc(24px + env(safe-area-inset-bottom));
-    animation:mModalUp .22s ease-out;
-  }
-  @keyframes mModalUp{from{transform:translateY(24px); opacity:.4} to{transform:translateY(0); opacity:1}}
-  .m-modal-close{
-    position:sticky; top:0; margin-left:auto; display:flex; width:34px; height:34px; border-radius:50%;
-    align-items:center; justify-content:center; background:rgba(255,255,255,.06); border:1px solid var(--glass-border);
-    color:var(--dim); z-index:2;
-  }
-  .m-modal-close svg{width:16px; height:16px}
-  .m-modal-body{margin-top:-34px}
-  .m-modal-body .card{width:100%; margin:0}
-</style>
+<title>日本株 仕込み候補ダッシュボード</title>
+${pageHead()}
+${pageStyle()}
 </head>
 <body>
 ${buildMobileApp({ now, later, smart, tenbaggerCandidates, macro, amb })}
 <div id="desktop-view">
+${heroHtml('pc', {
+    pick: heroPick(now, smart.results),
+    watchCount: later.length,
+    header: `<header class="site-head"><h1>日本株 仕込み候補</h1><span class="ticker">日経平均<b>${macro.nikkei?.toLocaleString() ?? '--'}</b></span><span class="ticker">ドル円<b class="${caution ? 'down' : ''}">${fmt(macro.usdjpy)}</b></span></header>`,
+    foot: `<div class="hero-foot">${freshness(updatedAt)}<div class="hero-counts"><a href="#a"><b>${Math.min(now.length, RANK_TOP_N)}</b>仕込み時</a><a href="#c"><b>${later.length}</b>監視中</a><a href="#t"><b>${tenbaggerCandidates.length}</b>テンバガー候補</a></div></div>`,
+  })}
 <div class="wrap">
-  <div class="top">
-    <div class="brand">
-      <div class="logo"><span>S7</span></div>
-      <div>
-        <h1>STEALTH <b>v7.3</b> AMBUSH + SMART ENTRY</h1>
-        <div class="sub">SBI EARNINGS CALENDAR × TDNET × KABUTAN</div>
-      </div>
-    </div>
-    <div class="live"><span class="dot"></span>LIVE · ${live.length + smartLive.length} SYMBOLS LIVE / ${amb.results.length + smart.results.length} SCREENED</div>
-  </div>
-
-  <div class="hud">
-    ${readout('NIKKEI 225', macro.nikkei?.toLocaleString() ?? '--', ' 円')}
-    ${readout('USD / JPY', fmt(macro.usdjpy), '', caution ? 'down' : '')}
-    <!-- 実測バグ: 米国株AMBUSHで「該当48/126」とHUDに出ていたのに、
-         セクション本文はRANK_TOP_N(10)件しかカードを出しておらず、
-         48件見つかると期待してクリックすると10件しか無い、という
-         見出し件数とカード枚数の不一致があった（テンバガー候補の
-         Tier小見出しで見つかった同種バグと同じ原因）。AMBUSH NOW・
-         SMART ENTRY・米国株AMBUSHのHUDは、Math.min(実件数, RANK_TOP_N)
-         でカード枚数の上限と揃える（AMBUSH WATCH/テンバガー候補は
-         既にconst定義時点でスライス済みなので対応不要）。 -->
-    ${readout('AMBUSH NOW', String(Math.min(now.length, RANK_TOP_N)), ' 件', now.length ? 'up' : '')}
-    ${readout('AMBUSH WATCH', String(later.length), ' 件')}
-    <a href="#n" style="text-decoration:none;color:inherit" title="業績屈折(INFLECTION)セクションへジャンプ">${readout('📉 業績屈折', String((smart.inflectionCandidates ?? []).length), ' 候補', (smart.inflectionCandidates ?? []).length ? 'up' : '')}</a>
-    <a href="#q" style="text-decoration:none;color:inherit" title="PRE-AMBUSHセクションへジャンプ">${readout('PRE-AMBUSH', String(pre.length), ' 件')}</a>
-    ${readout('SMART ENTRY', `${Math.min(smart.matched, RANK_TOP_N)}/${smart.universe}`, ' 該当', smart.matched ? 'up' : '')}
-    <a href="#u" style="text-decoration:none;color:inherit" title="米国株AMBUSHセクションへジャンプ">${readout('🇺🇸 米国株', `${Math.min(us.results?.length ?? 0, RANK_TOP_N)}/${us.universe ?? 0}`, ' 該当', us.results?.length ? 'up' : '')}</a>
-    <a href="#t" style="text-decoration:none;color:inherit" title="テンバガー候補セクションへジャンプ">${readout('💎 テンバガー', String(tenbaggerCandidates.length), ' 候補', tenbaggerCandidates.length ? 'up' : '')}</a>
-    ${readout('先行材料あり', String(amb.results.filter((r) => r.evidence).length), ' 件')}
-    ${readout('UNIVERSE', `${amb.passed}/${amb.universe}`, ' 通過')}
-    ${readout('LAST SYNC', new Date().toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }), ' JST')}
-  </div>
+  <!-- 実測バグ: 米国株AMBUSHで「該当48/126」と出ていたのに、セクション
+       本文はRANK_TOP_N(10)件しかカードを出しておらず、見出しの件数と
+       カード枚数が合わなかった。件数は必ずカードの枚数に揃える。 -->
+  ${sectionNav([
+    { id: 'a', label: 'AMBUSH NOW', count: Math.min(now.length, RANK_TOP_N) },
+    { id: 'b', label: 'SMART ENTRY', count: Math.min(smart.results.length, RANK_TOP_N) },
+    { id: 'c', label: 'AMBUSH WATCH', count: later.length },
+    { id: 'n', label: '業績屈折', count: Math.min(smart.inflectionCandidates?.length ?? 0, RANK_TOP_N) },
+    { id: 'p', label: 'カタリスト予兆', count: Math.min(precursors.length, RANK_TOP_N) },
+    { id: 'q', label: 'PRE-AMBUSH', count: pre.length },
+    { id: 'u', label: '米国株', count: Math.min(us.results?.length ?? 0, RANK_TOP_N) },
+    { id: 't', label: 'テンバガー', count: tenbaggerCandidates.length },
+  ])}
 
   ${creditFilterBar()}
 
@@ -4172,10 +3456,13 @@ ${buildMobileApp({ now, later, smart, tenbaggerCandidates, macro, amb })}
   ${policyThemeComparisonSection(policyThemeComparisons)}
 
   <div class="stamp">
-    UPDATED ${new Date().toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo' })} ·
+    更新 ${updatedAt.toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo' })} ·
+    決算予定${amb.universe}銘柄のうち一次条件の通過${amb.passed}銘柄・先行材料あり${amb.results.filter((r) => r.evidence).length}銘柄 ·
+    需給の調査対象${smart.universe}銘柄 · 米国株${us.universe ?? 0}銘柄 ·
+    直近の株価で見直した銘柄${live.length + smartLive.length} ·
     決算日 SBI証券(${sbi.retrievedAt?.slice(0, 16).replace('T', ' ') ?? '--'}) ·
     開示 TDnet ${td.days}営業日/${td.total}件 ·
-    株価 kabutan(20分ディレイ) · AUTO-REFRESH 60s<br>
+    株価 kabutan(20分ディレイ) · 60秒ごとに自動で読み直します<br>
     SCOREは取得できた項目のみで100点換算しています。DATA%が分母（情報量）です。
     低位株(300円未満)・薄商い(5日平均売買代金1億円未満)・赤字/債務超過の銘柄は全セクションで非表示にしています。
   </div>
@@ -4202,25 +3489,30 @@ ${buildMobileApp({ now, later, smart, tenbaggerCandidates, macro, amb })}
       btn.classList.toggle('is-active', active.has(btn.dataset.tag));
     });
     var activeList = Array.from(active);
+    var shown = 0;
     document.querySelectorAll('#desktop-view .card').forEach(function (card) {
       if (!activeList.length) { card.style.display = ''; return; }
       var tags = (card.dataset.creditTags || '').split(',').filter(Boolean);
       var matches = activeList.every(function (t) { return tags.indexOf(t) !== -1; });
       card.style.display = matches ? '' : 'none';
+      if (matches) shown++;
     });
+    // 1件も無いとき、無言で画面が空になると故障に見える
+    var note = document.querySelector('.credit-filter-note');
+    if (note) note.textContent = !activeList.length ? '' : shown ? shown + '枚に絞り込み中' : 'この条件に当てはまる銘柄は、いまのデータにはありません';
   }
 })();
 
 // 初心者ガイドの開閉状態を覚えておく。60秒ごとの自動リロードのたびに
-// サーバー側では常にopen属性付きで生成しているため、これが無いと
-// 一度読んで畳んだユーザーでも1分後に強制的に再展開されてしまう。
+// サーバー側は閉じた状態で生成するため、これが無いと、読んでいる途中でも
+// 1分後に閉じてしまう。
 (function () {
   var KEY = 'ambush.guideOpen';
   var el = document.querySelector('.guide');
   if (!el) return;
   try {
     var saved = sessionStorage.getItem(KEY);
-    if (saved === '0') el.removeAttribute('open');
+    if (saved === '1') el.setAttribute('open', '');
   } catch (e) { /* file:// で sessionStorage が使えない環境では諦める */ }
   el.addEventListener('toggle', function () {
     try { sessionStorage.setItem(KEY, el.open ? '1' : '0'); } catch (e) { }
@@ -4399,8 +3691,9 @@ ${buildMobileApp({ now, later, smart, tenbaggerCandidates, macro, amb })}
   }
 })();
 </script>
+${pageScript()}
 </body>
-</html>`;
+</html>`);
 
   auditGeneratedHtml(html);
 

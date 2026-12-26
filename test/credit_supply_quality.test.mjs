@@ -646,7 +646,7 @@ test('項目6 再発防止: 日付ラベルは表示点数に関わらず全点�
 });
 
 test('項目6 再発防止: .ctl-date-midを狭い画面（max-width:420px）でだけ隠すCSSが存在する', () => {
-  const src = fs.readFileSync(path.join(root, 'scraper.mjs'), 'utf-8');
+  const src = fs.readFileSync(path.join(root, 'style.css'), 'utf-8');
   assert.ok(/@media\(max-width:420px\)\{\.ctl-date-mid\{display:none\}\}/.test(src), '.ctl-date-midを狭い画面で隠すmedia queryが見つかりません');
 });
 

@@ -1,0 +1,135 @@
+// 画面のデザイン変更(2026-12-26、ニュースサイトと同じ「光の回廊」)の回帰テスト
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { auditGeneratedHtml, beginnerGuide, buildMobileApp, creditFilterBar, heroPick, scoreGauge, smartEntryCard } from '../scraper.mjs';
+import { foldCard, heroHtml, pageHead, plainWords, polishPage, splitChildren, stripIcon } from '../page_design.mjs';
+
+const read = (f) => fs.readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
+const words = (html) => html.replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<[^>]*>/g, ' ').split(/\s+/).filter(Boolean).sort();
+const cardHtml = `<article class="card s-rank" id="card-1" style="--i:0" data-credit-tags="">
+  <span class="br tl"></span>
+  <header class="c-head"><span class="code">1</span><h2 class="name">テスト</h2></header>
+  <div class="verdict v-hold"><span class="verdict-label">様子見</span></div>
+  <div class="exit-plan"><ul><li>手放す目安 a > b</li></ul></div>
+  <div class="price-row"><div class="price">¥100</div></div>
+  <div class="peerbox" title="1 > 0"><table><tr><td>PER</td></tr></table></div>
+  <footer class="c-foot"><span class="chip red">注意</span></footer>
+</article>`;
+
+test('カードは結論・株価・注意を先に出し、残りを畳む（1枚2,600pxで株価が埋もれていた）', () => {
+  const out = foldCard(cardHtml);
+  const [front, more] = out.split('<details class="more"');
+  for (const s of ['様子見', '¥100', '注意']) assert.ok(front.includes(s), s);
+  for (const s of ['手放す目安 a > b', 'PER']) assert.ok(more.includes(s), s);
+  assert.match(more, /data-key="1"/);
+  assert.match(out, /^<article class="card s-rank" id="card-1"/); // スマホの詳細表示がidで探す
+});
+
+test('畳んでも、カードの中身は1つも失われない', () => {
+  const kept = words(foldCard(cardHtml)).filter((w) => w !== '根拠・リスク・手放す目安');
+  assert.deepEqual(kept, words(cardHtml));
+});
+
+test('タグの対応が崩れたカードは、並べ替えずにそのまま出す', () => {
+  const broken = '<article class="card"><div class="verdict"><span></div></article>';
+  assert.equal(splitChildren('<div><span></div>'), null);
+  assert.equal(foldCard(broken), broken);
+});
+
+test('買い判定なのに警戒の札がある矛盾の検査は、組み替えたあとのカードでも働く', () => {
+  const bad = polishPage(cardHtml.replace('v-hold', 'v-buy'));
+  const err = console.error; console.error = () => {};
+  try { assert.equal(auditGeneratedHtml(bad).issues.length, 1); } finally { console.error = err; }
+});
+
+test('一覧の長い説明は、文を変えずに見出しの下へ畳む', () => {
+  const out = polishPage('<summary class="sec-head">\n<h2>A</h2>\n<p>説明<b>1</b></p>\n</summary>');
+  assert.match(out, /<h2>A<\/h2><\/summary>\s*<details class="about">[\s\S]*<p>説明<b>1<\/b><\/p><\/details>/);
+});
+
+test('飾りの絵文字は外すが、注意の印と、印だけの要素は残す', () => {
+  assert.equal(stripIcon('🟡 様子見'), '様子見');
+  assert.equal(stripIcon('🇯🇵 日本株'), '日本株');
+  assert.equal(stripIcon('⚠️ 財務リスクあり'), '⚠️ 財務リスクあり');
+  assert.equal(stripIcon('🔴'), '🔴');
+  assert.equal(stripIcon('3位'), '3位');
+});
+
+test('札の英語を日本語にする。文の途中や項目名の英字は変えない', () => {
+  assert.equal(plainWords('RISK LOW'), 'リスク 低い');
+  assert.equal(plainWords('BUY --'), '買い評価 --');
+  assert.equal(plainWords('BUY SCOREで決まります'), 'BUY SCOREで決まります');
+  assert.equal(plainWords('AMBUSH WATCH'), 'AMBUSH WATCH');
+});
+
+test('SCOREは20点ごとに1段光る。データが無いときに0点と見せない', () => {
+  const lit = (n) => (scoreGauge(n).match(/class="on"/g) ?? []).length;
+  assert.deepEqual([0, 19, 20, 52, 100].map(lit), [0, 0, 1, 2, 5]);
+  assert.match(scoreGauge(null), /データなし/);
+  assert.match(scoreGauge(undefined), /データなし/);
+});
+
+const stock = { code: '7203', name: 'テスト<自動車>', price: 1234, changePct: -1.5, closes: [1, 2], daysLeft: 12, score: 80, rank: 'A' };
+
+test('最初の画面は、候補があれば1位を、無ければ「無い」と正直に出す', () => {
+  assert.equal(heroPick([], []), null);
+  assert.match(heroHtml('pc', { pick: null, watchCount: 10 }), /条件を満たす銘柄はありません[\s\S]*監視中の10銘柄を見る/);
+  const pick = heroPick([stock], []);
+  assert.equal(pick.place, 'AMBUSH NOWの1位');
+  const html = heroHtml('sp', { pick, watchCount: 0 });
+  assert.match(html, /テスト&lt;自動車&gt;/);
+  assert.match(html, /mobileShowDesktopCard\('7203'\)/);
+  assert.match(html, /決算まであと12日/);
+});
+
+// 実測バグ（2026-12-26、公開前の確認で発見）: 「ブックオフグループホールディングス」の
+// ような改行できない長い銘柄名が、最初の画面の枠を突き抜けた → 再発防止テスト
+test('最初の画面の銘柄名は、長さに合わせて文字を小さくし、枠からはみ出さない', () => {
+  const name = 'ブックオフグループホールディングス';
+  const html = heroHtml('pc', { pick: heroPick([{ ...stock, name }], []), watchCount: 0 });
+  assert.match(html, new RegExp(`--n:${name.length}"`));
+  const css = read('style.css');
+  assert.match(css, /\.hero-lead\{min-width:0;/);
+  assert.match(css, /\.hero-title\[data-size="name"\]\{font-size:clamp\([^;]*var\(--n\)[^;]*;overflow-wrap:anywhere\}/);
+});
+
+test('スマホ: 今日の候補が無い日は、監視中の銘柄を出す', () => {
+  const base = { smart: { results: [], universe: 1 }, tenbaggerCandidates: [], macro: {}, amb: { results: [], universe: 1 } };
+  assert.match(buildMobileApp({ ...base, now: [], later: [stock] }), /<h2 class="m-h2">監視中の銘柄<\/h2>/);
+  assert.match(buildMobileApp({ ...base, now: [stock], later: [] }), /<h2 class="m-h2">今日の注目<\/h2>/);
+  assert.match(buildMobileApp({ ...base, now: [], later: [] }), /本日の該当銘柄はありません/);
+});
+
+test('SMART ENTRYのカードも組み替えられる', () => {
+  const s = { level: 'good', label: '該当', note: 'n', emoji: '🟢' };
+  const out = polishPage(smartEntryCard({ ...stock, sig1: s, sig2: s, sig3: s }, 0));
+  assert.match(out, /class="signals"[\s\S]*<details class="more"/);
+});
+
+test('点灯の動きは最初の1回だけで、60秒ごとの読み直しでは再生しない', () => {
+  assert.match(pageHead(), /ambush\.heroSeen/);
+  assert.match(pageHead(), /prefers-reduced-motion: no-preference/);
+  assert.doesNotThrow(() => new Function(read('page.js')));
+});
+
+test('背景画像がそろっていて、相対パスで読む（公開先はサブフォルダ）', () => {
+  for (const kind of ['pc', 'sp']) {
+    const html = heroHtml(kind, { pick: null, watchCount: 0 });
+    const files = html.match(/assets\/[\w-]+\.webp/g);
+    assert.equal(files.length, 2);
+    for (const f of files) assert.ok(read('server.mjs').includes(`'/${f}': '${f}'`), `server.mjsが配らない: ${f}`);
+    for (const f of files) assert.ok(fs.statSync(new URL(`../${f}`, import.meta.url)).size > 10000, f);
+    assert.doesNotMatch(html, /["']\/assets/);
+  }
+});
+
+test('絞り込みで1件も残らないとき、無言で空にせず理由を出す', () => {
+  assert.match(creditFilterBar(), /class="credit-filter-note" role="status"/);
+  assert.match(read('scraper.mjs'), /当てはまる銘柄は、いまのデータにはありません/);
+});
+
+test('初心者ガイドは閉じて始まり、開いたら読み直しても開いたまま', () => {
+  assert.match(beginnerGuide(), /^<details class="guide">/);
+  assert.match(read('scraper.mjs'), /if \(saved === '1'\) el\.setAttribute\('open', ''\)/);
+});

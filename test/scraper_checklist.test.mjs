@@ -1324,7 +1324,7 @@ test('セクションの表示順がA(AMBUSH NOW)→B(SMART ENTRY)→C(AMBUSH WA
   const __dirname = path.dirname(fileURLToPath(import.meta.url));
   const src = fs.readFileSync(path.join(__dirname, '..', 'scraper.mjs'), 'utf-8');
 
-  const htmlStart = src.indexOf('const html = `<!DOCTYPE html>');
+  const htmlStart = src.indexOf('const html = polishPage(`<!DOCTYPE html>');
   const body = src.slice(htmlStart);
   const order = [];
   for (const m of body.matchAll(/section\('([a-z])'|<details class="sec" id="([a-z])"/g)) {
