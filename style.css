@@ -237,4 +237,4 @@ h1{font-size:17px;font-weight:700;letter-spacing:.03em;margin-right:auto}
   .motion-ready :is(.m-modal-scrim,.m-modal-sheet){transition:opacity .2s,transform .2s cubic-bezier(.4,0,1,1)}
   .motion-ready #m-card-modal:not(.is-open) .m-modal-scrim{opacity:0} .motion-ready #m-card-modal:not(.is-open) .m-modal-sheet{opacity:0;transform:translateY(60px)}
 }
-@media(prefers-reduced-motion:reduce){:is(*,::before,::after){transition:none!important;animation:none!important}}
+@media(prefers-reduced-motion:reduce){*,::before,::after{transition:none!important;animation:none!important}}
