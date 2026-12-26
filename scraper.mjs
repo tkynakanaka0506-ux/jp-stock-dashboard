@@ -3563,7 +3563,7 @@ ${heroHtml('pc', {
 (function () {
   var TAB_KEY = 'ambush.mobileTab';
 
-  window.mobileGoTo = function (screen) {
+  window.mobileGoTo = function (screen, keepScroll) {
     document.querySelectorAll('#mobile-app .m-screen').forEach(function (el) {
       el.classList.toggle('is-active', el.dataset.screen === screen);
     });
@@ -3571,15 +3571,15 @@ ${heroHtml('pc', {
       el.classList.toggle('is-active', el.dataset.tab === screen);
     });
     try { sessionStorage.setItem(TAB_KEY, screen); } catch (e) { }
-    var screensEl = document.querySelector('#mobile-app .m-screens');
-    if (screensEl) screensEl.scrollTop = 0;
+    // スクロールしているのは.m-screensではなくwindow。読み直しの復元では位置を保つ
+    if (!keepScroll) window.scrollTo({ top: 0, behavior: 'instant' });
   };
 
   // 60秒ごとの自動リロードのたびにHOMEへ戻されると使いづらいので、
   // 直前に見ていたタブを復元する（.guideや.sectionOpenと同じ理由）。
   try {
     var savedTab = sessionStorage.getItem(TAB_KEY);
-    if (savedTab) window.mobileGoTo(savedTab);
+    if (savedTab) window.mobileGoTo(savedTab, true);
   } catch (e) { /* file:// で sessionStorage が使えない環境では諦める */ }
 
   // 便利機能: 「上へ戻る」ボタン（ユーザー要望2026-09-19）。

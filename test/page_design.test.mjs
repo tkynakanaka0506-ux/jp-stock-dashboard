@@ -155,11 +155,55 @@ test('動きの部品が読めなくても、動きを減らす設定でも、�
   // 動く前の状態をCSSに書かない（書くと、JSが動かないとき消えたままになる）
   assert.match(read('style.css'), /scaleX\(var\(--run,1\)\)/);
   assert.match(read('style.css'), /var\(--walk,0\)/);
+  assert.match(read('style.css'), /var\(--pass,-70%\)/);
+  assert.match(read('style.css'), /var\(--glow,0\)/);
+  // 「*」は::beforeや::afterに効かないので、灯りの明滅だけ止まらずに残っていた
+  assert.match(read('style.css'), /prefers-reduced-motion:reduce\)\{:is\(\*,::before,::after\)\{transition:none!important;animation:none!important\}/);
 });
 
 test('60秒ごとの再読み込みで、通り過ぎた分の動きを再生しない', () => {
   assert.match(read('motion.js'), /var quiet = true;/);
   assert.match(read('motion.js'), /if\(!quiet\)\{ els\.forEach\(play\); \}/);
+});
+
+test('株価と騰落率の数字は動かさない（途中の値を本当の株価と見間違えないように）', () => {
+  const js = read('motion.js');
+  const counted = [...js.matchAll(/countUp\(([^,]+),|once\('([^']+)', function\(el\)\{ countUp|all\('([^']+)'\)\.forEach\(function\(el, i\)\{ countUp/g)].map((m) => m[2] ?? m[3] ?? m[1]);
+  assert.ok(counted.length >= 3);
+  for (const target of counted) assert.doesNotMatch(target, /price|chg|m-v|ticker/);
+});
+
+test('開閉の動きは読み込み直後には出さない（開いていた詳細が60秒ごとに動いて見えないように）', () => {
+  const rules = read('style.css').match(/[^\n]*::details-content\{/g);
+  assert.ok(rules.length >= 2);
+  for (const r of rules) assert.match(r, /\.motion-ready /);
+  assert.match(read('motion.js'), /quiet = false; root\.classList\.add\('motion-ready'\)/);
+});
+
+// 実測バグ（スマホの一番下にある行が、起き上がりきらず半透明のまま残った）→再発防止テスト
+test('ページの一番下にある物も、最後まで起き上がる', () => {
+  const js = read('motion.js');
+  const raise = js.slice(js.indexOf('function raise('), js.indexOf('function aisle('));
+  assert.equal(raise.match(/return 'clamp\(top bottom-=/g).length, 1);
+});
+
+// 実測バグ（スマホの最初の画面で、日経平均とドル円が半透明のまま止まって読めなかった）→再発防止テスト
+test('開いた時点で見えている物は、暗いまま止めない', () => {
+  assert.match(read('motion.js'), /function raise\(el, late, deep\)\{\s*if\(el\.getBoundingClientRect\(\)\.top \+ scrollY < innerHeight\)\{ return; \}/);
+});
+
+// 実測バグ（スマホでタブを切り替えると行が右へはみ出し、画面全体が一瞬縮んだ）→再発防止テスト
+test('横から出す動きは、右へはみ出させない', () => {
+  for (const [, x] of read('motion.js').matchAll(/\{x: (-?\d+), opacity: 0\}/g)) assert.ok(Number(x) < 0, x);
+});
+
+// 実測バグ（スマホで下の方を見てタブを切り替えると、次の画面も途中から始まった。
+// スクロールしない.m-screensを先頭へ戻していたため）→再発防止テスト
+test('スマホ: タブを切り替えたら先頭から見せ、読み直しでは位置を保つ', () => {
+  const src = read('scraper.mjs');
+  assert.match(src, /if \(!keepScroll\) window\.scrollTo\(\{ top: 0, behavior: 'instant' \}\)/);
+  assert.match(src, /mobileGoTo\(savedTab, true\)/);
+  assert.doesNotMatch(src, /screensEl\.scrollTop/);
 });
 
 // 実測の見づらさ: 「中立」「中立」とだけ並び、何が中立なのか読めなかった → 再発防止テスト
