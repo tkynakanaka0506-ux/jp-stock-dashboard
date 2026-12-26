@@ -1,12 +1,34 @@
 # STEALTH v7.3 (AMBUSH + SMART ENTRY) 株ダッシュボード
 
 日本株・米国株のシグナルを自動収集し、`index.html`（デスクトップ表＋モバイル専用UI）を
-生成する。GitHub Pagesではなく、自宅Mac上の`server.mjs`（LAN配信）と launchd の
-定期ジョブで完結する、常駐型のダッシュボード。
+生成する。Windowsパソコンの定期実行がデータを取得してGitHubへ送り、GitHub Pagesで公開する。
+
+公開URL: https://tkynakanaka0506-ux.github.io/jp-stock-dashboard/
+
+**2026-12-26に、常駐先を自宅MacからWindowsへ移した（ユーザー判断。Macには戻さない）。**
+GitHub Actionsでの取得は、データ元の株探がGitHubのサーバーを断る（HTTP 405）ため使えない。
+この制限を回避する細工はしないこと。以下の説明や各ファイルのコメントに出てくる
+「Mac」「launchd」は、移行前の経緯の記録。
+
+## Windowsでの運用
+
+| タスク（`\StockDashboard\`） | 頻度 | 内容 |
+| --- | --- | --- |
+| Daily | 平日7:00 | `auto_update.mjs --daily`（全銘柄。1〜2時間半） |
+| Market | 平日9:00〜15:50、10分おき | `auto_update.mjs --market`（場外・祝日はgitも呼ばずに終わる） |
+| NewsWatchdog | 30分おき | `news_watchdog.mjs`（ニュースサイトが180分以上止まっていたら起動し直す） |
+
+- 設定・やり直し: `powershell -ExecutionPolicy Bypass -File windows\setup.ps1`（やめるときは `-Uninstall`）
+- 結果の確認: `node auto_update.mjs --status`、記録は `%LOCALAPPDATA%\stock-dashboard\logs`
+- 場中は10分おき。GitHub Pagesの公開回数の目安（1時間10回）に収めるため
+- `auto_update.mjs` は更新前にGitHubの最新版を取り込む。`main` に入れたコードは次の回から動く
+- 通知や入力画面を出さない設計を崩さないこと（Macでは、gitが消えたあと5分おきに
+  インストールを促す通知が出続けた）
+- OSごとの違いは `platform.mjs` に集める。変更時は `windows-check.yml` が実際のWindowsで試験する
 
 ## 体制: 完全無人の自動push（ユーザー承認済み・2026-09-20）
 
-`sync_and_push.sh` が5分おきに launchd (`com.takuya.stock-dashboard`) から起動され、
+`auto_update.mjs`（移行前は `sync_and_push.sh`）が定期的に起動され、
 以下の順でチェックしてから**人の確認無しで直接 `git push`** する。
 
 1. `node --check` で対象.mjs全部の構文チェック（数百ms、失敗したら即スキップ）
@@ -30,7 +52,7 @@
   含まれる/含まれないことを正規表現で確認する形になる（jsdom等の新規依存は
   入れない方針のため）。
 
-### 取得スケジュール(launchd)
+### 移行前の取得スケジュール(Macのlaunchd。2026-12-26に廃止)
 
 | ジョブ(Label) | 頻度 | 内容 |
 | --- | --- | --- |
@@ -83,10 +105,11 @@ node monitor.mjs          # 稼働監視レポート(実行時間・watchdog強�
 
 ## 配信経路
 
+- 公開ページ: GitHub Pages（上記URL）。`index.html` をpushすると反映される
+- 以下は移行前のMacでの配信:
 - ローカル: `node server.mjs`（launchd: `com.takuya.stock-server`）が0.0.0.0:8765で
   `Cache-Control: no-store`付きでLAN配信。スマホは同じWi-Fi内から
   `http://<Macのローカルip>:8765/`で開く。
 - iCloud Drive (`~/Library/Mobile Documents/com~apple~CloudDocs/AMBUSH/AMBUSH.html`)
   にも配信するが、これはFilesアプリでの確認用の副経路（Safariの通常タブとしては
   開けないためPWA機能が働かない）。実運用の入口はLAN URLの方。
-- GitHub (`origin/main`) へのpushは記録・バックアップ目的。GitHub Pagesは使っていない。

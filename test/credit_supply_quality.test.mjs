@@ -12,7 +12,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const root = path.dirname(fileURLToPath(import.meta.url)).replace(/\/test$/, '');
+const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 const makeSeries = (n, startClose, vol) => {
   const closes = Array.from({ length: n }, (_, i) => startClose + i);

@@ -70,6 +70,7 @@ import { recordAmbushTimingSnapshot, ambushTimingBacktestStatus } from './ambush
 import { groupPolicyCatalystByTheme, AXIS_LABEL } from './policy_catalyst_compare.mjs';
 import { loadAiCapexCatalystByCode } from './ai_capex_catalyst.mjs';
 import { recordAiCapexCatalystSnapshot, aiCapexCatalystBacktestStatus } from './ai_capex_catalyst_backtest.mjs';
+import { nodeScriptAlive, openCommand } from './platform.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const OUT_FILE = path.join(__dirname, 'index.html');
@@ -185,20 +186,7 @@ function readLock() {
 //  持ち主と誤認する。実測: `node scraper.mjs` を含むシェルのPIDを書いたら
 //  ロックが有効と判定されてしまった。
 function lockOwnerAlive(pid) {
-  if (!Number.isInteger(pid) || pid <= 1) return false;
-  try {
-    process.kill(pid, 0); // シグナル0＝存在確認のみ。送信はしない
-  } catch (e) {
-    if (e.code !== 'EPERM') return false; // EPERM＝居るが他人のもの
-  }
-  try {
-    const out = execFileSync('ps', ['-p', String(pid), '-o', 'comm=,args='], { encoding: 'utf-8' }).trim();
-    if (!out) return false;
-    const [comm, ...rest] = out.split(/\s+/);
-    return /(^|\/)node(js)?$/.test(comm) && rest.join(' ').includes('scraper.mjs');
-  } catch {
-    return false; // ps に出てこない＝もう居ない
-  }
+  return nodeScriptAlive(pid, 'scraper.mjs'); // OSごとの調べ方はplatform.mjs
 }
 
 let lockHolder = null; // 取れなかったときに持ち主を表示するため
@@ -699,7 +687,7 @@ export function ceilingPriceNote(r) {
 // entryTimingNote/exitPlanBlock（v7.4）共通の決算日ラベル算出。
 function earningsDateLabel(r) {
   if (r.earningsDate) {
-    return new Date(`${r.earningsDate}T00:00:00+09:00`).toLocaleDateString('ja-JP', { month: 'long', day: 'numeric' });
+    return new Date(`${r.earningsDate}T00:00:00+09:00`).toLocaleDateString('ja-JP', { timeZone: 'Asia/Tokyo', month: 'long', day: 'numeric' });
   }
   if (r.earningsDateRaw) {
     return `${r.earningsDateRaw}ごろ（前年同期からの参考値・未確定）`;
@@ -3372,9 +3360,9 @@ async function main() {
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="STEALTH">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="icon" href="/icon-192.png">
-<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
 <title>STEALTH v7.3 AMBUSH + SMART ENTRY</title>
 <style>
   :root{
@@ -4098,7 +4086,7 @@ ${buildMobileApp({ now, later, smart, tenbaggerCandidates, macro, amb })}
     <a href="#t" style="text-decoration:none;color:inherit" title="テンバガー候補セクションへジャンプ">${readout('💎 テンバガー', String(tenbaggerCandidates.length), ' 候補', tenbaggerCandidates.length ? 'up' : '')}</a>
     ${readout('先行材料あり', String(amb.results.filter((r) => r.evidence).length), ' 件')}
     ${readout('UNIVERSE', `${amb.passed}/${amb.universe}`, ' 通過')}
-    ${readout('LAST SYNC', new Date().toLocaleTimeString('ja-JP', { timeZone: 'Asia/Tokyo', hour: '2-digit', minute: '2-digit' }), ' JST')}
+    ${readout('LAST SYNC', new Date().toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }), ' JST')}
   </div>
 
   ${creditFilterBar()}
@@ -4407,7 +4395,7 @@ ${buildMobileApp({ now, later, smart, tenbaggerCandidates, macro, amb })}
   // HTTPS/localhost以外（今回のLAN内HTTP配信）では登録自体が失敗するが、
   // その場合も他の機能には一切影響しないよう例外を握りつぶすだけにする。
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('/sw.js').catch(function () { });
+    navigator.serviceWorker.register('sw.js').catch(function () { });
   }
 })();
 </script>
@@ -4457,7 +4445,7 @@ ${buildMobileApp({ now, later, smart, tenbaggerCandidates, macro, amb })}
 
   fs.writeFileSync(OUT_FILE, html);
   publishToICloud(html);
-  if (!NO_OPEN) exec(`open ${JSON.stringify(OUT_FILE)}`);
+  if (!NO_OPEN) exec(openCommand(OUT_FILE));
   console.log(
     `✅ 完了 / SMART ENTRY ${smart.results.length}件 · AMBUSH NOW ${now.length}件 · WATCH ${later.length}件 / ${((Date.now() - t0) / 1000).toFixed(1)}秒`
   );
@@ -4496,6 +4484,7 @@ const ICLOUD_DIR = path.join(
 );
 
 function publishToICloud(html) {
+  if (process.platform !== 'darwin') return; // iCloud DriveはMacだけ
   const root = path.dirname(ICLOUD_DIR);
   if (!fs.existsSync(root)) return; // iCloud Drive 未使用
   try {
