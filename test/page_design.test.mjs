@@ -58,6 +58,9 @@ test('飾りの絵文字は外すが、注意の印と、印だけの要素は�
 
 test('札の英語を日本語にする。文の途中や項目名の英字は変えない', () => {
   assert.equal(plainWords('RISK LOW'), 'リスク 低い');
+  // 実測バグ: MEDIUMだけ英語のまま「情報の確かさ MEDIUM」と出ていた → 再発防止テスト
+  assert.equal(plainWords('CONFIDENCE MEDIUM'), '情報の確かさ 中くらい');
+  assert.equal(plainWords('RISK MED'), 'リスク 中くらい');
   assert.equal(plainWords('BUY --'), '買い評価 --');
   assert.equal(plainWords('BUY SCOREで決まります'), 'BUY SCOREで決まります');
   assert.equal(plainWords('AMBUSH WATCH'), 'AMBUSH WATCH');

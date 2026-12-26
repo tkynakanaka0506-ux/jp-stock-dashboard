@@ -127,7 +127,7 @@ export function foldCard(article) {
 export const stripIcon = (s) => s.replace(/^(\s*)(?!⚠)(?:\p{Regional_Indicator}{2}|\p{Extended_Pictographic}\uFE0F?)\s*(?=\S)/u, '$1');
 
 // 札の英語を日本語にする。英字だけの札が8つ並び、何の数字か読めなかった
-const LEVEL = { LOW: '低い', MED: '中くらい', HIGH: '高い', UNKNOWN: '不明' };
+const LEVEL = { LOW: '低い', MED: '中くらい', MEDIUM: '中くらい', HIGH: '高い', UNKNOWN: '不明' };
 const WORDS = [
   [/^BUY (?=[\d-])/, '買い評価 '], [/^EXPECTATION /, '期待 '], [/^SURPRISE /, 'サプライズ '], [/^UNPRICED /, '未織り込み '], [/^TIMING /, 'タイミング '],
   [/^RISK (\w+)$/, (_, v) => `リスク ${LEVEL[v] ?? v}`], [/^CONFIDENCE (\w+)$/, (_, v) => `情報の確かさ ${LEVEL[v] ?? v}`],
