@@ -33,6 +33,7 @@ GitHub Actionsでの取得は、データ元の株探がGitHubのサーバーを
 | 配色・余白・文字 | `style.css`（生成時にページへ埋め込む） |
 | 最初の画面、カードの並び順、札の日本語 | `page_design.mjs` |
 | 照明が点く動き、「○日前に更新」、開いた詳細の記憶 | `page.js` |
+| スクロールの動き（GSAP ScrollTrigger。`assets/vendor/` に同梱） | `motion.js` |
 | 背景画像 | `assets/hero-*.webp`（作り方はjp-news-dashboardの `design/`） |
 
 - 色は緑=良い材料、黄=注意、赤=警戒だけに使う。それ以外は無彩色で、明るいほど重要

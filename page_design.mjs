@@ -1,6 +1,6 @@
 // page_design.mjs — index.htmlの見せ方（判定・点数の計算はしない）
 //
-// 見た目はstyle.css、最初の画面の動きはpage.js、背景画像はassets/。
+// 見た目はstyle.css、最初の画面の点灯はpage.js、スクロールの動きはmotion.js、背景画像はassets/。
 // 色の意味: 緑=良い材料 / 黄=注意 / 赤=警戒。それ以外は無彩色で、明るいほど重要。
 import fs from 'fs';
 import { fileURLToPath } from 'url';
@@ -9,10 +9,14 @@ const read = (f) => fs.readFileSync(fileURLToPath(new URL(f, import.meta.url)), 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 export const pageStyle = () => `<style>\n${read('style.css')}\n</style>`;
-export const pageScript = () => `<script>\n${read('page.js')}\n</script>`;
+export const pageScript = () => `<script>\n${read('page.js')}\n${read('motion.js')}\n</script>`;
+
+// スクロールの動きに使うGSAP。外部の配信元に頼らず、サイト内のファイルを読む
+export const LIBRARIES = ['assets/vendor/gsap.min.js', 'assets/vendor/ScrollTrigger.min.js'];
 
 // 点灯の動きは、開いた最初の1回だけ。60秒ごとの再読み込みでは再生しない
-export const pageHead = () => `<link rel="preconnect" href="https://fonts.googleapis.com">
+export const pageHead = () => `${LIBRARIES.map((f) => `<script src="${f}" defer></script>`).join('\n')}
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700;800&display=swap" rel="stylesheet">
 <script>try{if(!sessionStorage.getItem('ambush.heroSeen')&&matchMedia('(prefers-reduced-motion: no-preference)').matches){document.documentElement.classList.add('lights-off');}sessionStorage.setItem('ambush.heroSeen','1');}catch(e){}</script>`;
@@ -123,7 +127,7 @@ export function foldCard(article) {
 export const stripIcon = (s) => s.replace(/^(\s*)(?!⚠)(?:\p{Regional_Indicator}{2}|\p{Extended_Pictographic}\uFE0F?)\s*(?=\S)/u, '$1');
 
 // 札の英語を日本語にする。英字だけの札が8つ並び、何の数字か読めなかった
-const LEVEL = { LOW: '低い', MED: '中くらい', HIGH: '高い', UNKNOWN: '不明' };
+const LEVEL = { LOW: '低い', MED: '中くらい', MEDIUM: '中くらい', HIGH: '高い', UNKNOWN: '不明' };
 const WORDS = [
   [/^BUY (?=[\d-])/, '買い評価 '], [/^EXPECTATION /, '期待 '], [/^SURPRISE /, 'サプライズ '], [/^UNPRICED /, '未織り込み '], [/^TIMING /, 'タイミング '],
   [/^RISK (\w+)$/, (_, v) => `リスク ${LEVEL[v] ?? v}`], [/^CONFIDENCE (\w+)$/, (_, v) => `情報の確かさ ${LEVEL[v] ?? v}`],
@@ -134,6 +138,8 @@ export const plainWords = (s) => WORDS.reduce((t, [from, to]) => t.replace(from,
 
 export function polishPage(html) {
   return html
+    // 「中立」だけが2つ並び、何が中立なのか分からなかった
+    .replace(/(<span class="chip[^"]*" title="(業種|コンセンサス比)[^"]*">)中立</g, (_, tag, what) => `${tag}${what === '業種' ? '業種の動き' : '市場予想比'} 中立<`)
     // 一覧ごとの長い説明は、見出しの下に畳む
     .replace(/(<summary class="sec-head">(?:(?!<\/summary>)[\s\S])*?)\s*<p>((?:(?!<\/p>)[\s\S])*)<\/p>\s*<\/summary>/g,
       (_, head, text) => `${head}</summary>\n    <details class="about"><summary>選び方と注意点</summary><p>${text}</p></details>`)

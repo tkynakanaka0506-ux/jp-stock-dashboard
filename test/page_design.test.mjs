@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { auditGeneratedHtml, beginnerGuide, buildMobileApp, creditFilterBar, heroPick, scoreGauge, smartEntryCard } from '../scraper.mjs';
-import { foldCard, heroHtml, pageHead, plainWords, polishPage, splitChildren, stripIcon } from '../page_design.mjs';
+import { LIBRARIES, foldCard, heroHtml, pageHead, plainWords, polishPage, splitChildren, stripIcon } from '../page_design.mjs';
 
 const read = (f) => fs.readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
 const words = (html) => html.replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<[^>]*>/g, ' ').split(/\s+/).filter(Boolean).sort();
@@ -58,6 +58,9 @@ test('飾りの絵文字は外すが、注意の印と、印だけの要素は�
 
 test('札の英語を日本語にする。文の途中や項目名の英字は変えない', () => {
   assert.equal(plainWords('RISK LOW'), 'リスク 低い');
+  // 実測バグ: MEDIUMだけ英語のまま「情報の確かさ MEDIUM」と出ていた → 再発防止テスト
+  assert.equal(plainWords('CONFIDENCE MEDIUM'), '情報の確かさ 中くらい');
+  assert.equal(plainWords('RISK MED'), 'リスク 中くらい');
   assert.equal(plainWords('BUY --'), '買い評価 --');
   assert.equal(plainWords('BUY SCOREで決まります'), 'BUY SCOREで決まります');
   assert.equal(plainWords('AMBUSH WATCH'), 'AMBUSH WATCH');
@@ -132,4 +135,37 @@ test('絞り込みで1件も残らないとき、無言で空にせず理由を�
 test('初心者ガイドは閉じて始まり、開いたら読み直しても開いたまま', () => {
   assert.match(beginnerGuide(), /^<details class="guide">/);
   assert.match(read('scraper.mjs'), /if \(saved === '1'\) el\.setAttribute\('open', ''\)/);
+});
+
+// ---- スクロールの動き(2026-12-26、GSAP ScrollTrigger) ----
+test('GSAPはサイト内のファイルを読み、家庭内配信でも配る（配信元が止まっても動くように）', () => {
+  for (const f of LIBRARIES) {
+    assert.ok(pageHead().includes(`<script src="${f}" defer></script>`), f);
+    assert.ok(read('server.mjs').includes(`'/${f}': '${f}'`), `server.mjsが配らない: ${f}`);
+    assert.match(read(f).slice(0, 300), /3\.15\.\d+[\s\S]*GreenSock/); // 著作権表示は消さない
+  }
+  assert.ok(LIBRARIES[0].endsWith('/gsap.min.js')); // ScrollTriggerより先に読む
+});
+
+test('動きの部品が読めなくても、動きを減らす設定でも、内容は隠れない', () => {
+  const js = read('motion.js');
+  assert.doesNotThrow(() => new Function(js));
+  assert.match(js, /if\(!window\.gsap \|\| !window\.ScrollTrigger\)\{ return; \}/);
+  for (const m of js.match(/mm\.add\('[^']*'/g).slice(1)) assert.match(m, /prefers-reduced-motion: no-preference/);
+  // 動く前の状態をCSSに書かない（書くと、JSが動かないとき消えたままになる）
+  assert.match(read('style.css'), /scaleX\(var\(--run,1\)\)/);
+  assert.match(read('style.css'), /var\(--walk,0\)/);
+});
+
+test('60秒ごとの再読み込みで、通り過ぎた分の動きを再生しない', () => {
+  assert.match(read('motion.js'), /var quiet = true;/);
+  assert.match(read('motion.js'), /if\(!quiet\)\{ els\.forEach\(play\); \}/);
+});
+
+// 実測の見づらさ: 「中立」「中立」とだけ並び、何が中立なのか読めなかった → 再発防止テスト
+test('「中立」の札には、何が中立なのかを付ける', () => {
+  const chip = (title) => polishPage(`<span class="chip amber" title="${title}">中立</span>`);
+  assert.match(chip('業種-1.01%'), />業種の動き 中立</);
+  assert.match(chip('コンセンサス比0%'), />市場予想比 中立</);
+  assert.match(chip('その他'), />中立</);
 });
