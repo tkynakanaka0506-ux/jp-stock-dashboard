@@ -32,7 +32,7 @@ export function heroHtml(kind, { pick, watchCount, header = '', foot = '' }) {
     const go = kind === 'pc' ? '' : ` onclick="return mobileShowDesktopCard('${esc(pick.code)}')"`;
     lead = `<a class="hero-lead" href="#card-${esc(pick.code)}"${go}>
         <span class="hero-note"><span>${esc(pick.place)}</span>${Number.isFinite(pick.daysLeft) ? `<span>決算まであと${pick.daysLeft}日</span>` : ''}</span>
-        <span class="hero-title" data-size="${pick.name.length <= 10 ? 'l' : pick.name.length <= 18 ? 'm' : 's'}">${esc(pick.name)}</span>
+        <span class="hero-title" data-size="name" style="--n:${Math.max(pick.name.length, 4)}">${esc(pick.name)}</span>
         <span class="hero-impact"><b class="tone-${TONE[pick.verdict?.level] ?? 'lit'}">${esc(stripIcon(pick.verdict?.label ?? ''))}</b><span>${pick.currency ?? '¥'}${pick.price?.toLocaleString() ?? '--'}</span> <span class="${pct >= 0 ? 'up' : 'down'}">${pct >= 0 ? '+' : ''}${pct}%</span></span>
       </a>`;
   } else {

@@ -54,9 +54,11 @@ details[open]>summary::before{rotate:225deg;translate:0 1px}
   box-shadow:0 0 22px color-mix(in srgb,var(--tone) 38%,transparent),inset 0 0 34px color-mix(in srgb,var(--tone) 13%,transparent)}
 .hero-door::after{opacity:var(--lit,1);content:"";position:absolute;left:-8%;right:-8%;top:103%;height:62%;pointer-events:none;mix-blend-mode:screen;filter:blur(6px);
   background:radial-gradient(50% 100% at 50% 0,color-mix(in srgb,var(--tone) 32%,transparent),color-mix(in srgb,var(--tone) 10%,transparent) 55%,transparent)}
-.hero-lead{display:flex;flex-direction:column;justify-content:center;gap:4cqh;padding:5cqh 7cqw;text-decoration:none}
+.hero-lead{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:4cqh;padding:5cqh 7cqw;text-decoration:none}
 .hero-title{font-weight:700;line-height:1.38;font-size:clamp(19px,10cqw,58px);text-wrap:balance;word-break:auto-phrase;text-shadow:0 0 28px rgba(1,2,4,.9)}
-.hero-title[data-size="m"]{font-size:clamp(17px,7.4cqw,44px)} .hero-title[data-size="s"]{font-size:clamp(15px,5.8cqw,34px)}
+.hero-title[data-size="m"]{font-size:clamp(17px,7.4cqw,44px)}
+/* 銘柄名は1語で改行できないことが多いので、文字数(--n)で割って1行に収める。それでも長い名前だけ折り返す */
+.hero-title[data-size="name"]{font-size:clamp(17px,calc(84cqw/var(--n)),46px);overflow-wrap:anywhere}
 .hero-lead:hover .hero-title{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em}
 .hero-note{display:flex;flex-wrap:wrap;gap:2px 1.2em;font-size:clamp(12px,3cqw,16px);color:#c3c9ce}
 .hero-impact{font-size:clamp(13px,3.4cqw,18px);font-weight:700}
@@ -185,7 +187,7 @@ h1{font-size:17px;font-weight:700;letter-spacing:.03em;margin-right:auto}
 /* ---- スマホ版 ---- */
 #mobile-app,#m-top-btn,#m-back-btn,#m-card-modal{display:none}
 .hero-sp{height:calc(100vw*1.42);--stage-ratio:.61538;--stage-w:100vw;--stage-top:52%;--door-l:21.05%;--door-t:22.7%;--door-w:57.9%;--door-h:47.91%;margin:0 -16px}
-.hero-sp .hero-lead{padding:4cqh 9cqw} .hero-sp .hero-title{font-size:clamp(22px,14cqw,54px)} .hero-sp .hero-title[data-size="m"]{font-size:clamp(20px,11cqw,42px)} .hero-sp .hero-title[data-size="s"]{font-size:clamp(17px,8.8cqw,34px)}
+.hero-sp .hero-lead{padding:4cqh 9cqw} .hero-sp .hero-title{font-size:clamp(22px,14cqw,54px)} .hero-sp .hero-title[data-size="m"]{font-size:clamp(20px,11cqw,42px)} .hero-sp .hero-title[data-size="name"]{font-size:clamp(19px,calc(80cqw/var(--n)),46px)}
 .hero-sp :is(.hero-note,.hero-impact){font-size:clamp(13px,6.2cqw,20px)}
 .m-topbar{position:absolute;z-index:3;inset:0 0 auto;display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 16px 30px;background:linear-gradient(to bottom,rgba(1,2,4,.95),rgba(1,2,4,.75) 55%,transparent)}
 .m-brand{font-size:15px;font-weight:700;white-space:nowrap} .m-topbar .fresh-ago{font-size:12px;font-weight:400;color:#c3c9ce}

@@ -83,6 +83,17 @@ test('最初の画面は、候補があれば1位を、無ければ「無い」�
   assert.match(html, /決算まであと12日/);
 });
 
+// 実測バグ（2026-12-26、公開前の確認で発見）: 「ブックオフグループホールディングス」の
+// ような改行できない長い銘柄名が、最初の画面の枠を突き抜けた → 再発防止テスト
+test('最初の画面の銘柄名は、長さに合わせて文字を小さくし、枠からはみ出さない', () => {
+  const name = 'ブックオフグループホールディングス';
+  const html = heroHtml('pc', { pick: heroPick([{ ...stock, name }], []), watchCount: 0 });
+  assert.match(html, new RegExp(`--n:${name.length}"`));
+  const css = read('style.css');
+  assert.match(css, /\.hero-lead\{min-width:0;/);
+  assert.match(css, /\.hero-title\[data-size="name"\]\{font-size:clamp\([^;]*var\(--n\)[^;]*;overflow-wrap:anywhere\}/);
+});
+
 test('スマホ: 今日の候補が無い日は、監視中の銘柄を出す', () => {
   const base = { smart: { results: [], universe: 1 }, tenbaggerCandidates: [], macro: {}, amb: { results: [], universe: 1 } };
   assert.match(buildMobileApp({ ...base, now: [], later: [stock] }), /<h2 class="m-h2">監視中の銘柄<\/h2>/);
