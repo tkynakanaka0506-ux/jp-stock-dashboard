@@ -158,7 +158,7 @@ test('動きの部品が読めなくても、動きを減らす設定でも、�
   assert.match(read('style.css'), /var\(--pass,-70%\)/);
   assert.match(read('style.css'), /var\(--glow,0\)/);
   // 「*」は::beforeや::afterに効かないので、灯りの明滅だけ止まらずに残っていた
-  assert.match(read('style.css'), /prefers-reduced-motion:reduce\)\{:is\(\*,::before,::after\)\{transition:none!important;animation:none!important\}/);
+  assert.match(read('style.css'), /prefers-reduced-motion:reduce\)\{\*,::before,::after\{transition:none!important;animation:none!important\}/);
 });
 
 test('60秒ごとの再読み込みで、通り過ぎた分の動きを再生しない', () => {
@@ -212,4 +212,10 @@ test('「中立」の札には、何が中立なのかを付ける', () => {
   assert.match(chip('業種-1.01%'), />業種の動き 中立</);
   assert.match(chip('コンセンサス比0%'), />市場予想比 中立</);
   assert.match(chip('その他'), />中立</);
+});
+
+// 実測バグ（「動きを減らす」設定でも、最初の画面の枠の光が明滅し続けた。:is()の中に::beforeを
+// 書くとその部分だけ無視されるのに、テストもその書き方を正しいとしていた）→再発防止テスト
+test(':is()の中に疑似要素を書かない（書いても効かない）', () => {
+  for (const f of ['style.css', 'index.html']) assert.doesNotMatch(read(f), /:(?:is|where)\([^)]*::/, f);
 });
