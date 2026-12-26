@@ -687,7 +687,7 @@ export function ceilingPriceNote(r) {
 // entryTimingNote/exitPlanBlock（v7.4）共通の決算日ラベル算出。
 function earningsDateLabel(r) {
   if (r.earningsDate) {
-    return new Date(`${r.earningsDate}T00:00:00+09:00`).toLocaleDateString('ja-JP', { month: 'long', day: 'numeric' });
+    return new Date(`${r.earningsDate}T00:00:00+09:00`).toLocaleDateString('ja-JP', { timeZone: 'Asia/Tokyo', month: 'long', day: 'numeric' });
   }
   if (r.earningsDateRaw) {
     return `${r.earningsDateRaw}ごろ（前年同期からの参考値・未確定）`;

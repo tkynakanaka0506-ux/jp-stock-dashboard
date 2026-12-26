@@ -7,6 +7,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { computeHealthCheck, HEALTH_STATUS } from '../health_check.mjs';
 import { creditSupplyTags } from '../indicators.mjs';
 
@@ -312,7 +313,7 @@ test('latestPriorHealth: 履歴が無ければnull（新規判定を推測しな
 // （main()を実際に呼ぶには実ネットワークアクセスを伴うため）。
 // ==================================================================
 
-const root = path.dirname(new URL(import.meta.url).pathname).replace(/\/test$/, '');
+const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 test('screener.mjs: SUPPLY_QUALITY_SHADOW_KEYSを使ってbuyScoreをもう一度計算し、scoreInvariantOkとしてresults.pushに含めている', () => {
   const src = fs.readFileSync(path.join(root, 'screener.mjs'), 'utf-8');

@@ -21,10 +21,9 @@ jobs:
           node-version: '24'
       - name: テスト
         shell: bash
-        env:
-          TZ: Asia/Tokyo
         run: node --test --test-reporter=dot test/*.test.mjs
       - name: 定期実行の登録と、タスクスケジューラ経由の動作確認
+        if: always()
         shell: powershell
         run: |
           Set-TimeZone -Id 'Tokyo Standard Time'

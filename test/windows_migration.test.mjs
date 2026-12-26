@@ -164,3 +164,11 @@ test('ニュースの更新時刻が読めないときは、正常とみなさ�
   assert.equal(ageMinutes({ generated_iso: '2026-12-26T09:00:00+09:00' }, new Date('2026-12-26T12:00:30+09:00')), 180);
   assert.throws(() => ageMinutes({}));
 });
+
+test('表示する日付はパソコンの時刻設定に左右されない（日本時間以外だと決算日が1日ずれた）', () => {
+  // toLocale〜で日付や時刻を作るときは、必ずtimeZoneを指定する
+  for (const f of fs.readdirSync(new URL('..', import.meta.url)).filter((x) => x.endsWith('.mjs'))) {
+    const calls = read(f).match(/new Date\([^\n]*?\)\.toLocale(Date|Time)?String\([^\n]*/g) ?? [];
+    for (const c of calls) assert.match(c, /timeZone/, `${f}: ${c.slice(0, 100)}`);
+  }
+});
