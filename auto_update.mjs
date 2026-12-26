@@ -183,6 +183,8 @@ async function main() {
     if (mode === '--self-test') {
       checkCode(log);
       git('ls-remote', '--exit-code', 'origin', 'refs/heads/main');
+      // 公開リポジトリは読むだけならログイン不要なので、送れるかは別に確かめる(実際には送らない)
+      if (!process.argv.includes('--skip-login')) git('push', '--dry-run', 'origin', 'origin/main:refs/heads/main');
       result.message = '動かせる状態です';
     } else {
       syncWithRemote(git);

@@ -27,7 +27,8 @@ jobs:
         shell: powershell
         run: |
           Set-TimeZone -Id 'Tokyo Standard Time'
-          powershell -NoProfile -ExecutionPolicy Bypass -File windows\setup.ps1 -NonInteractive -StockDir $PWD.Path
+          iwr -UseBasicParsing "https://raw.githubusercontent.com/${{ github.repository }}/${{ github.event.pull_request.head.sha || github.sha }}/windows/setup.ps1" -OutFile "$env:TEMP\setup.ps1"
+          powershell -NoProfile -ExecutionPolicy Bypass -File "$env:TEMP\setup.ps1" -NonInteractive -StockDir $PWD.Path
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           Get-ScheduledTask -TaskPath '\StockDashboard\' | ForEach-Object {
             $i = $_ | Get-ScheduledTaskInfo

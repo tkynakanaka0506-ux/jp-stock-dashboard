@@ -125,6 +125,10 @@ test('送るのは生成物だけ', () => {
   for (const f of ['.env', 'scraper.mjs', 'package.json', 'test/x_cache.json', 'stock_results.json']) assert.equal(isGenerated(f), false, f);
 });
 
+test('動作確認では、読めるだけでなく送れるかも確かめる（公開リポジトリはログインが無くても読める）', () => {
+  assert.match(read('auto_update.mjs'), /git\('push', '--dry-run'/);
+});
+
 // ---- 公開ページ ----
 test('公開ページ(/jp-stock-dashboard/)でもアイコン等が読める', () => {
   const src = read('scraper.mjs');

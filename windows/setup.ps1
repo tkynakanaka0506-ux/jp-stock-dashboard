@@ -133,7 +133,9 @@ Step '5/5 動かせる状態か確かめます'
 # 定期実行ではgitやログイン情報が見つからないことがあるため
 $resultFile = Join-Path $env:LOCALAPPDATA 'stock-dashboard\logs\last_run.json'
 $before = if (Test-Path $resultFile) { (Get-Item $resultFile).LastWriteTimeUtc } else { [datetime]::MinValue }
-Register 'SelfTest' 'auto_update.mjs --self-test' (New-ScheduledTaskTrigger -Once -At (Get-Date).AddYears(1)) '動作確認(終わったら消します)'
+# 自動テストの環境には、送信用のログインが無い
+$selfTest = 'auto_update.mjs --self-test' + $(if ($NonInteractive) { ' --skip-login' })
+Register 'SelfTest' $selfTest (New-ScheduledTaskTrigger -Once -At (Get-Date).AddYears(1)) '動作確認(終わったら消します)'
 try {
   Start-ScheduledTask -TaskPath $taskPath -TaskName 'SelfTest'
   $deadline = (Get-Date).AddMinutes(4)
@@ -146,7 +148,7 @@ try {
   }
   Start-Sleep -Milliseconds 500
   $result = Get-Content $resultFile -Raw -Encoding UTF8 | ConvertFrom-Json
-  if (-not $result.ok) { throw "動作確認に失敗しました: $($result.message)" }
+  if (-not $result.ok) { throw "動作確認に失敗しました: $($result.message)`nソフトを入れた直後なら、Windowsを再起動してから、もう一度実行してください。" }
   Write-Host "  $($result.message)"
 } finally {
   Unregister-ScheduledTask -TaskPath $taskPath -TaskName 'SelfTest' -Confirm:$false
