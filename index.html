@@ -16,6 +16,8 @@
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.json">
 <title>日本株 仕込み候補ダッシュボード</title>
+<script src="assets/vendor/gsap.min.js" defer></script>
+<script src="assets/vendor/ScrollTrigger.min.js" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700;800&display=swap" rel="stylesheet">
@@ -45,7 +47,7 @@ details[open]>summary::before{rotate:225deg;translate:0 1px}
 
 /* ---- 最初の画面 ---- */
 .hero{position:relative;overflow:hidden;background:#010204;isolation:isolate}
-.hero-stage{position:absolute;left:50%;top:var(--stage-top);width:var(--stage-w);aspect-ratio:var(--stage-ratio);transform:translate(-50%,-50%)}
+.hero-stage{position:absolute;left:50%;top:var(--stage-top);width:var(--stage-w);aspect-ratio:var(--stage-ratio);transform:translate(-50%,calc(-50% + 14%*var(--walk,0))) scale(calc(1 + .55*var(--walk,0)))}
 .hero-stage img,.hero-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .hero::after{content:"";position:absolute;inset:auto 0 0;height:19%;z-index:1;pointer-events:none;background:linear-gradient(to bottom,transparent,rgba(1,2,4,.6) 55%,#010204)}
 .hero-door{position:absolute;z-index:2;left:var(--door-l);top:var(--door-t);width:var(--door-w);height:var(--door-h);container-type:size;display:grid;--tone:#e9edf0}
@@ -84,6 +86,7 @@ h1{font-size:17px;font-weight:700;letter-spacing:.03em;margin-right:auto}
 .sec-nav{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;gap:0 24px;padding:14px 0 10px;background:var(--bg);box-shadow:0 14px 20px -14px var(--bg)}
 .sec-nav a{padding:6px 0;text-decoration:none;white-space:nowrap;font-weight:700;border-bottom:2px solid transparent}
 .sec-nav a:hover{border-color:var(--lamp);box-shadow:0 10px 12px -10px color-mix(in srgb,var(--lamp) 55%,transparent)}
+.sec-nav a[aria-current]{color:var(--txt);border-color:var(--lamp);box-shadow:0 10px 12px -10px color-mix(in srgb,var(--lamp) 55%,transparent)}
 .sec-nav span{margin-left:.45em;font-size:12px;font-weight:400;color:var(--dim)}
 .sec-nav .is-zero{color:var(--faint);font-weight:400} .sec-nav .is-zero span{color:var(--faint)}
 .credit-filter-bar{display:flex;flex-wrap:wrap;align-items:center;gap:0 20px;margin:6px 0 4px;font-size:13px;color:var(--dim)}
@@ -100,7 +103,8 @@ h1{font-size:17px;font-weight:700;letter-spacing:.03em;margin-right:auto}
 
 /* ---- 一覧 ---- */
 .sec{margin-bottom:46px;scroll-margin-top:72px}
-.sec-head{display:flex;align-items:baseline;gap:4px 0;padding:6px 0}
+.sec-head{position:relative;display:flex;align-items:baseline;gap:4px 0;padding:20px 0 6px}
+.sec-head::after{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,var(--lamp),var(--edge) 26%,var(--line));box-shadow:0 0 12px color-mix(in srgb,var(--lamp) 22%,transparent);transform:scaleX(var(--run,1));transform-origin:0 50%}
 .sec-head h2{font-size:21px;font-weight:700;line-height:1.5} .ico{display:none}
 .sec-badge{margin-left:auto;font-size:12px;color:var(--faint);white-space:nowrap}
 .empty{padding:18px 0 6px;color:var(--dim);max-width:78ch}
@@ -119,7 +123,7 @@ h1{font-size:17px;font-weight:700;letter-spacing:.03em;margin-right:auto}
 .c-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
 .ident{min-width:0} .rankpos,.code,.rank{font-size:12px;color:var(--dim);margin-right:.9em} .rankpos{color:var(--txt);font-weight:700}
 .rank::before{content:"ランク "} .rank.r-S,.rank.r-A{color:var(--txt);font-weight:700}
-.name{font-size:19px;font-weight:700;line-height:1.45;overflow-wrap:anywhere}
+.name{text-wrap:balance;font-size:19px;font-weight:700;line-height:1.45;overflow-wrap:anywhere}
 .score-col,.smart-score{flex:none;text-align:right}
 .gauge{display:block;line-height:1.1} .gauge-v,.smart-score-v{font-size:26px;font-weight:700;line-height:1.1} .gauge-u,.smart-score-u{display:block;font-size:11px;color:var(--dim)}
 .gauge-lamp{display:flex;gap:3px;justify-content:flex-end;margin-top:5px} .gauge-lamp i{width:9px;height:3px;background:var(--line)}
@@ -199,7 +203,7 @@ h1{font-size:17px;font-weight:700;letter-spacing:.03em;margin-right:auto}
 :is(.m-k,.m-stat-l){display:block;font-size:12px;color:var(--dim)} :is(.m-v,.m-stat-n){display:block;font-size:21px;font-weight:700;line-height:1.35}
 .m-row{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;padding:13px 14px;margin-bottom:3px;text-decoration:none;background:linear-gradient(178deg,var(--slab-2),var(--slab) 60%);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--edge) 55%,transparent)}
 .m-row:active{background:var(--line)} .m-row-main{flex:1;min-width:0} .m-row-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 9px}
-.m-rank{font-size:12px;color:var(--dim);min-width:1.1em} .m-rank:not([data-top="0"]){color:var(--txt);font-weight:700} .m-code{order:3;font-size:12px;color:var(--faint)} .m-name{max-width:calc(100% - 2em);font-size:15px;font-weight:700;line-height:1.5;overflow-wrap:anywhere}
+.m-rank{font-size:12px;color:var(--dim);min-width:1.1em} .m-rank:not([data-top="0"]){color:var(--txt);font-weight:700} .m-code{order:3;font-size:12px;color:var(--faint)} .m-name{text-wrap:balance;max-width:calc(100% - 2em);font-size:15px;font-weight:700;line-height:1.5;overflow-wrap:anywhere}
 .m-row-side{flex:none;text-align:right;display:grid} .m-price{font-weight:700;font-size:15px} .m-chg{font-size:13px;font-weight:700}
 .m-score-row{display:flex;align-items:center;gap:9px;margin-top:4px} .m-score-bar{flex:0 1 96px;height:3px;background:var(--line)} .m-score-fill{height:100%;background:var(--lamp);box-shadow:0 0 8px color-mix(in srgb,var(--lamp) 45%,transparent)} .m-score-n{font-size:12px;color:var(--dim)}
 .m-tier-badge{font-size:13px;font-weight:700} .m-growth{font-size:12px;color:var(--dim)} .m-empty{padding:14px 0;color:var(--dim)}
@@ -754,7 +758,7 @@ h1{font-size:17px;font-weight:700;letter-spacing:.03em;margin-right:auto}
 
 <footer class="c-foot">
           <span class="chip gray">プライム</span>
-          <span class="chip mint" title="現在3%は過去5年の最高（2026年12月・3.01%）の99.7%まで接近しています">配当利回り高水準</span><span class="chip amber" title="配当利回り3%（3%超）。株価下落や増配で今後さらに上がる可能性がある水準というだけで、下値を保証するものではありません">配当利回り上昇中</span><span class="chip amber" title="業種-1.49%">中立</span><span class="chip amber" title="売上高+14.8%に対し売上債権+26.1%（売上の1.8倍のペース）。決算での運転資本の動きは確認しておきたいところです">売掛金やや増加</span><span class="chip amber" title="コンセンサス比-0.2%">中立</span>
+          <span class="chip mint" title="現在3%は過去5年の最高（2026年12月・3.01%）の99.7%まで接近しています">配当利回り高水準</span><span class="chip amber" title="配当利回り3%（3%超）。株価下落や増配で今後さらに上がる可能性がある水準というだけで、下値を保証するものではありません">配当利回り上昇中</span><span class="chip amber" title="業種-1.49%">業種の動き 中立</span><span class="chip amber" title="売上高+14.8%に対し売上債権+26.1%（売上の1.8倍のペース）。決算での運転資本の動きは確認しておきたいところです">売掛金やや増加</span><span class="chip amber" title="コンセンサス比-0.2%">市場予想比 中立</span>
           <span class="chip mint" title="2026-12-04 株式会社パルコとの資本業務提携に向けた包括的協業に関する基本合意書締結に関するお知らせ">資本業務提携</span>
           <span class="chip cyan" title="取引所発表の確定日 (sbi_exchange)">決算 T-29d · 確定</span>
           
@@ -880,7 +884,7 @@ h1{font-size:17px;font-weight:700;letter-spacing:.03em;margin-right:auto}
 
 <footer class="c-foot">
           <span class="chip gray">プライム</span>
-          <span class="chip amber" title="PBR1.84倍・業種平均2.34倍の78.6%">業種平均並み</span><span class="chip amber" title="業種-2.16%">中立</span><span class="chip amber" title="売上高+9.2%に対し売上債権+16.8%（売上の1.8倍のペース）。決算での運転資本の動きは確認しておきたいところです">売掛金やや増加</span><span class="chip amber" title="コンセンサス比0%">中立</span>
+          <span class="chip amber" title="PBR1.84倍・業種平均2.34倍の78.6%">業種平均並み</span><span class="chip amber" title="業種-2.16%">業種の動き 中立</span><span class="chip amber" title="売上高+9.2%に対し売上債権+16.8%（売上の1.8倍のペース）。決算での運転資本の動きは確認しておきたいところです">売掛金やや増加</span><span class="chip amber" title="コンセンサス比0%">市場予想比 中立</span>
           
           <span class="chip cyan" title="取引所発表の確定日 (sbi_exchange)">決算 T-27d · 確定</span>
           
@@ -1006,7 +1010,7 @@ h1{font-size:17px;font-weight:700;letter-spacing:.03em;margin-right:auto}
 
 <footer class="c-foot">
           <span class="chip gray">プライム</span>
-          <span class="chip mint" title="現在0.55%は過去5年の最高（2026年2月・0.58%）の94.8%まで接近しています">配当利回り高水準</span><span class="chip mint" title="機関投資家の空売り残高1.1%（直近90日で-1.26pt減少）。大口の買い戻しが進んでおり、踏み上げ的な反発の余地があります">機関の空売り縮小</span><span class="chip amber" title="業種-2.16%">中立</span>
+          <span class="chip mint" title="現在0.55%は過去5年の最高（2026年2月・0.58%）の94.8%まで接近しています">配当利回り高水準</span><span class="chip mint" title="機関投資家の空売り残高1.1%（直近90日で-1.26pt減少）。大口の買い戻しが進んでおり、踏み上げ的な反発の余地があります">機関の空売り縮小</span><span class="chip amber" title="業種-2.16%">業種の動き 中立</span>
           
           <span class="chip cyan" title="取引所発表の確定日 (sbi_exchange)">決算 T-29d · 確定</span>
           
@@ -1139,7 +1143,7 @@ h1{font-size:17px;font-weight:700;letter-spacing:.03em;margin-right:auto}
 
 <footer class="c-foot">
           <span class="chip gray">プライム</span>
-          <span class="chip mint" title="アナリスト未カバー（コンセンサスN/A）ながら業種内で割安なPBRかつ2期連続増配中。機関投資家にまだ見つかっていない可能性があり、注目された際の反応が大きくなりやすい銘柄です">お宝候補</span><span class="chip mint" title="PBR0.68倍・業種平均2.34倍の29.1%。業種内で相対的に割安な水準です">業種内で割安</span><span class="chip mint" title="14営業日前に平均5.2倍の出来高を伴う長い下ヒゲ（セリングクライマックスの可能性。歩み値の大口約定ではなく四本値からの近似判定）">底打ち観測</span><span class="chip amber" title="配当利回り3.28%（3%超）。株価下落や増配で今後さらに上がる可能性がある水準というだけで、下値を保証するものではありません">配当利回り上昇中</span><span class="chip amber" title="業種-2.16%">中立</span><span class="chip mint" title="同じ時期（対通期進捗率）の進捗率が2年連続で上昇しています（23.12-08:70.7%→24.12-08:73.2%→25.12-08:102.1%）。業績の上振れ基調が続いており、次の決算でも好材料が出る可能性があります（経常利益は前年同期比+32.1%）">進捗率が加速中</span>
+          <span class="chip mint" title="アナリスト未カバー（コンセンサスN/A）ながら業種内で割安なPBRかつ2期連続増配中。機関投資家にまだ見つかっていない可能性があり、注目された際の反応が大きくなりやすい銘柄です">お宝候補</span><span class="chip mint" title="PBR0.68倍・業種平均2.34倍の29.1%。業種内で相対的に割安な水準です">業種内で割安</span><span class="chip mint" title="14営業日前に平均5.2倍の出来高を伴う長い下ヒゲ（セリングクライマックスの可能性。歩み値の大口約定ではなく四本値からの近似判定）">底打ち観測</span><span class="chip amber" title="配当利回り3.28%（3%超）。株価下落や増配で今後さらに上がる可能性がある水準というだけで、下値を保証するものではありません">配当利回り上昇中</span><span class="chip amber" title="業種-2.16%">業種の動き 中立</span><span class="chip mint" title="同じ時期（対通期進捗率）の進捗率が2年連続で上昇しています（23.12-08:70.7%→24.12-08:73.2%→25.12-08:102.1%）。業績の上振れ基調が続いており、次の決算でも好材料が出る可能性があります（経常利益は前年同期比+32.1%）">進捗率が加速中</span>
           
           <span class="chip cyan" title="取引所発表の確定日 (sbi_exchange)">決算 T-28d · 確定</span>
           
@@ -1269,7 +1273,7 @@ h1{font-size:17px;font-weight:700;letter-spacing:.03em;margin-right:auto}
 
 <footer class="c-foot">
           <span class="chip gray">グロース</span>
-          <span class="chip amber" title="PBR1.72倍・業種平均2.34倍の73.5%">業種平均並み</span><span class="chip mint" title="現在PBR1.72倍は過去最低（2023年2月時点1.9倍）に並ぶか下回る水準です">PBR歴史的最低水準</span><span class="chip mint" title="機関投資家の空売り残高2.92%（直近90日で-2.86pt減少）。大口の買い戻しが進んでおり、踏み上げ的な反発の余地があります">機関の空売り縮小</span><span class="chip amber" title="業種-2.16%">中立</span><span class="chip mint" title="同じ時期（対通期進捗率）の進捗率が2年連続で上昇しています（24.03-08:32.9%→25.03-08:42.7%→26.03-08:61.5%）。業績の上振れ基調が続いており、次の決算でも好材料が出る可能性があります（経常利益は前年同期比+46.2%）">進捗率が加速中</span>
+          <span class="chip amber" title="PBR1.72倍・業種平均2.34倍の73.5%">業種平均並み</span><span class="chip mint" title="現在PBR1.72倍は過去最低（2023年2月時点1.9倍）に並ぶか下回る水準です">PBR歴史的最低水準</span><span class="chip mint" title="機関投資家の空売り残高2.92%（直近90日で-2.86pt減少）。大口の買い戻しが進んでおり、踏み上げ的な反発の余地があります">機関の空売り縮小</span><span class="chip amber" title="業種-2.16%">業種の動き 中立</span><span class="chip mint" title="同じ時期（対通期進捗率）の進捗率が2年連続で上昇しています（24.03-08:32.9%→25.03-08:42.7%→26.03-08:61.5%）。業績の上振れ基調が続いており、次の決算でも好材料が出る可能性があります（経常利益は前年同期比+46.2%）">進捗率が加速中</span>
           
           <span class="chip cyan" title="取引所発表の確定日 (sbi_exchange)">決算 T-29d · 確定</span>
           
@@ -1399,7 +1403,7 @@ h1{font-size:17px;font-weight:700;letter-spacing:.03em;margin-right:auto}
 
 <footer class="c-foot">
           <span class="chip gray">グロース</span>
-          <span class="chip mint" title="PBR1.86倍・業種平均3.01倍の61.8%。業種内で相対的に割安な水準です">業種内で割安</span><span class="chip mint" title="現在PBR1.86倍は過去最低（2026年5月時点7.16倍）に並ぶか下回る水準です">PBR歴史的最低水準</span><span class="chip amber" title="業種+0.13%">中立</span><span class="chip red" title="信用倍率33.59倍・買い方の含み益が積み上がっており、上昇時に利益確定売りに押されて上値が重くなりやすい状態です">信用過多</span><span class="chip mint" title="会社予想がコンセンサス比+7.4%・ちょっと良い数字が出るだけで跳ねる可能性">期待薄</span>
+          <span class="chip mint" title="PBR1.86倍・業種平均3.01倍の61.8%。業種内で相対的に割安な水準です">業種内で割安</span><span class="chip mint" title="現在PBR1.86倍は過去最低（2026年5月時点7.16倍）に並ぶか下回る水準です">PBR歴史的最低水準</span><span class="chip amber" title="業種+0.13%">業種の動き 中立</span><span class="chip red" title="信用倍率33.59倍・買い方の含み益が積み上がっており、上昇時に利益確定売りに押されて上値が重くなりやすい状態です">信用過多</span><span class="chip mint" title="会社予想がコンセンサス比+7.4%・ちょっと良い数字が出るだけで跳ねる可能性">期待薄</span>
           
           <span class="chip cyan" title="取引所発表の確定日 (sbi_exchange)">決算 T-29d · 確定</span>
           
@@ -1507,7 +1511,7 @@ h1{font-size:17px;font-weight:700;letter-spacing:.03em;margin-right:auto}
 
 <footer class="c-foot">
           <span class="chip gray">スタンダード</span>
-          <span class="chip amber" title="業種+0.21%">中立</span><span class="chip red" title="信用倍率3465倍・買い方の含み益が積み上がっており、上昇時に利益確定売りに押されて上値が重くなりやすい状態です">信用過多</span><span class="chip mint" title="同じ時期（対通期進捗率）の進捗率が2年連続で上昇しています（24.03-08:21.3%→25.03-08:55%→26.03-08:62.7%）。業績の上振れ基調が続いており、次の決算でも好材料が出る可能性があります（経常利益は前年同期比+88.4%）">進捗率が加速中</span><span class="chip amber" title="コンセンサス比-2%">中立</span>
+          <span class="chip amber" title="業種+0.21%">業種の動き 中立</span><span class="chip red" title="信用倍率3465倍・買い方の含み益が積み上がっており、上昇時に利益確定売りに押されて上値が重くなりやすい状態です">信用過多</span><span class="chip mint" title="同じ時期（対通期進捗率）の進捗率が2年連続で上昇しています（24.03-08:21.3%→25.03-08:55%→26.03-08:62.7%）。業績の上振れ基調が続いており、次の決算でも好材料が出る可能性があります（経常利益は前年同期比+88.4%）">進捗率が加速中</span><span class="chip amber" title="コンセンサス比-2%">市場予想比 中立</span>
           
           <span class="chip cyan" title="取引所発表の確定日 (sbi_exchange)">決算 T-27d · 確定</span>
           
@@ -1633,7 +1637,7 @@ h1{font-size:17px;font-weight:700;letter-spacing:.03em;margin-right:auto}
 
 <footer class="c-foot">
           <span class="chip gray">プライム</span>
-          <span class="chip mint" title="アナリスト未カバー（コンセンサスN/A）ながら業種内で割安なPBRかつ1期連続増配中。機関投資家にまだ見つかっていない可能性があり、注目された際の反応が大きくなりやすい銘柄です">お宝候補</span><span class="chip mint" title="PBR0.55倍・業種平均1.41倍の39%。業種内で相対的に割安な水準です">業種内で割安</span><span class="chip mint" title="現在PBR0.55倍は過去最低（2025年5月時点0.56倍）に並ぶか下回る水準です">PBR歴史的最低水準</span><span class="chip mint" title="現在5.05%は過去5年の最高（2026年12月時点5%）に並ぶか上回る水準です">配当利回り最高水準</span><span class="chip mint" title="配当利回り5.05%（4%超は相対的に高水準です）。減配リスクや株価変動により変わりうる目安で、下値を保証するものではありません">高配当利回り</span><span class="chip amber" title="業種-1.01%">中立</span><span class="chip red" title="信用倍率42.25倍・買い方の含み益が積み上がっており、上昇時に利益確定売りに押されて上値が重くなりやすい状態です">信用過多</span>
+          <span class="chip mint" title="アナリスト未カバー（コンセンサスN/A）ながら業種内で割安なPBRかつ1期連続増配中。機関投資家にまだ見つかっていない可能性があり、注目された際の反応が大きくなりやすい銘柄です">お宝候補</span><span class="chip mint" title="PBR0.55倍・業種平均1.41倍の39%。業種内で相対的に割安な水準です">業種内で割安</span><span class="chip mint" title="現在PBR0.55倍は過去最低（2025年5月時点0.56倍）に並ぶか下回る水準です">PBR歴史的最低水準</span><span class="chip mint" title="現在5.05%は過去5年の最高（2026年12月時点5%）に並ぶか上回る水準です">配当利回り最高水準</span><span class="chip mint" title="配当利回り5.05%（4%超は相対的に高水準です）。減配リスクや株価変動により変わりうる目安で、下値を保証するものではありません">高配当利回り</span><span class="chip amber" title="業種-1.01%">業種の動き 中立</span><span class="chip red" title="信用倍率42.25倍・買い方の含み益が積み上がっており、上昇時に利益確定売りに押されて上値が重くなりやすい状態です">信用過多</span>
           
           <span class="chip cyan" title="取引所発表の確定日 (sbi_exchange)">決算 T-29d · 確定</span>
           
@@ -1763,7 +1767,7 @@ h1{font-size:17px;font-weight:700;letter-spacing:.03em;margin-right:auto}
 
 <footer class="c-foot">
           <span class="chip gray">プライム</span>
-          <span class="chip mint" title="PBR0.97倍・業種平均1.57倍の61.8%。業種内で相対的に割安な水準です">業種内で割安</span><span class="chip mint" title="現在PBR0.97倍は過去最低（2023年11月・0.88倍）の90.7%まで接近しています">PBR歴史的低水準</span><span class="chip mint" title="現在4.83%は過去5年の最高（2024年11月時点3.39%）に並ぶか上回る水準です">配当利回り最高水準</span><span class="chip mint" title="配当利回り4.83%（4%超は相対的に高水準です）。減配リスクや株価変動により変わりうる目安で、下値を保証するものではありません">高配当利回り</span><span class="chip amber" title="業種-2.15%">中立</span><span class="chip red" title="信用倍率16.79倍・買い方の含み益が積み上がっており、上昇時に利益確定売りに押されて上値が重くなりやすい状態です">信用過多</span><span class="chip red" title="会社予想がコンセンサス比-13.6%・上方修正しても予想に届かず暴落する危険地帯">期待過剰</span>
+          <span class="chip mint" title="PBR0.97倍・業種平均1.57倍の61.8%。業種内で相対的に割安な水準です">業種内で割安</span><span class="chip mint" title="現在PBR0.97倍は過去最低（2023年11月・0.88倍）の90.7%まで接近しています">PBR歴史的低水準</span><span class="chip mint" title="現在4.83%は過去5年の最高（2024年11月時点3.39%）に並ぶか上回る水準です">配当利回り最高水準</span><span class="chip mint" title="配当利回り4.83%（4%超は相対的に高水準です）。減配リスクや株価変動により変わりうる目安で、下値を保証するものではありません">高配当利回り</span><span class="chip amber" title="業種-2.15%">業種の動き 中立</span><span class="chip red" title="信用倍率16.79倍・買い方の含み益が積み上がっており、上昇時に利益確定売りに押されて上値が重くなりやすい状態です">信用過多</span><span class="chip red" title="会社予想がコンセンサス比-13.6%・上方修正しても予想に届かず暴落する危険地帯">期待過剰</span>
           
           <span class="chip cyan" title="取引所発表の確定日 (sbi_exchange)">決算 T-27d · 確定</span>
           
@@ -1889,7 +1893,7 @@ h1{font-size:17px;font-weight:700;letter-spacing:.03em;margin-right:auto}
 
 <footer class="c-foot">
           <span class="chip gray">プライム</span>
-          <span class="chip mint" title="現在3.61%は過去5年の最高（2026年12月・3.7%）の97.6%まで接近しています">配当利回り高水準</span><span class="chip amber" title="配当利回り3.61%（3%超）。株価下落や増配で今後さらに上がる可能性がある水準というだけで、下値を保証するものではありません">配当利回り上昇中</span><span class="chip amber" title="業種+0.21%">中立</span><span class="chip red" title="信用倍率39.29倍・買い方の含み益が積み上がっており、上昇時に利益確定売りに押されて上値が重くなりやすい状態です">信用過多</span>
+          <span class="chip mint" title="現在3.61%は過去5年の最高（2026年12月・3.7%）の97.6%まで接近しています">配当利回り高水準</span><span class="chip amber" title="配当利回り3.61%（3%超）。株価下落や増配で今後さらに上がる可能性がある水準というだけで、下値を保証するものではありません">配当利回り上昇中</span><span class="chip amber" title="業種+0.21%">業種の動き 中立</span><span class="chip red" title="信用倍率39.29倍・買い方の含み益が積み上がっており、上昇時に利益確定売りに押されて上値が重くなりやすい状態です">信用過多</span>
           
           <span class="chip cyan" title="取引所発表の確定日 (sbi_exchange)">決算 T-9d · 確定</span>
           
@@ -3036,6 +3040,69 @@ function heroLights(t){
     });
   });
 })();
+// スクロールに合わせた動き(GSAP ScrollTrigger)。飾りではなく、4つの役目だけに使う。
+//   1. 最初の画面 … 進むほど回廊の奥へ近づく
+//   2. 見出しの線 … 一覧に差しかかったことを知らせる
+//   3. SCOREの灯り … 何段点くかで高さを見せる
+//   4. 上のメニュー … いま見ている一覧に印を付ける
+// GSAPが読めなくても、動きを減らす設定でも、完成した状態がそのまま見えるように書く
+// (先に隠しておいて後から出す、という作りにしない)。
+document.addEventListener('DOMContentLoaded', function(){
+  if(!window.gsap || !window.ScrollTrigger){ return; }
+  gsap.registerPlugin(ScrollTrigger);
+
+  // 60秒ごとの再読み込みで元の位置へ戻るときに、通り過ぎた分の動きをまとめて再生しない
+  var quiet = true;
+  window.addEventListener('load', function(){ setTimeout(function(){ quiet = false; }, 400); });
+
+  function walk(hero){
+    gsap.timeline({scrollTrigger: {trigger: hero, start: 'top top', end: 'bottom top', scrub: 0.4}})
+      .fromTo(hero.querySelector('.hero-stage'), {'--walk': 0}, {'--walk': 1, duration: 1, ease: 'none'}, 0)
+      .fromTo(hero.querySelector('.hero-lead'), {opacity: 1}, {opacity: 0, duration: 0.3, ease: 'none'}, 0.6);
+  }
+  function once(targets, play){
+    ScrollTrigger.batch(targets, {start: 'top bottom', once: true, onEnter: function(els){ if(!quiet){ els.forEach(play); } }});
+  }
+
+  var mm = gsap.matchMedia();
+  mm.add('(min-width: 521px)', function(){
+    var links = document.querySelectorAll('.sec-nav a');
+    function current(link){
+      links.forEach(function(a){ if(a === link){ a.setAttribute('aria-current', 'true'); }else{ a.removeAttribute('aria-current'); } });
+    }
+    links.forEach(function(link, i){
+      var sec = document.querySelector(link.getAttribute('href'));
+      if(!sec){ return; }
+      ScrollTrigger.create({trigger: sec, start: 'top 35%', end: 'bottom 35%',
+        onEnter: function(){ current(link); }, onEnterBack: function(){ current(link); },
+        onLeaveBack: function(){ if(i === 0){ current(null); } }});
+    });
+    return function(){ current(null); };
+  });
+  mm.add('(min-width: 521px) and (prefers-reduced-motion: no-preference)', function(){
+    walk(document.querySelector('.hero-pc'));
+    once('#desktop-view .sec-head', function(el){
+      gsap.fromTo(el, {'--run': 0}, {'--run': 1, duration: 0.9, delay: 0.1, ease: 'power3.out', clearProps: '--run'});
+    });
+    once('#desktop-view .card', function(el){
+      var on = el.querySelectorAll('.gauge-lamp .on');
+      if(on.length){ gsap.fromTo(on, {opacity: 0}, {opacity: 1, duration: 0.2, delay: 0.25, stagger: 0.08, clearProps: 'opacity'}); }
+    });
+  });
+  mm.add('(max-width: 520px) and (prefers-reduced-motion: no-preference)', function(){
+    walk(document.querySelector('.hero-sp'));
+    once('[data-screen="home"] .m-row', function(el){
+      var fill = el.querySelector('.m-score-fill');
+      if(fill){ gsap.fromTo(fill, {scaleX: 0}, {scaleX: 1, transformOrigin: '0 50%', duration: 0.6, delay: 0.15, ease: 'power3.out', clearProps: 'transform,transformOrigin'}); }
+    });
+  });
+
+  // 開閉や絞り込みで長さが変わったら、位置を測り直す
+  var timer;
+  function remeasure(){ clearTimeout(timer); timer = setTimeout(function(){ ScrollTrigger.refresh(); }, 120); }
+  document.addEventListener('toggle', remeasure, true);
+  document.querySelectorAll('.credit-filter-bar button').forEach(function(b){ b.addEventListener('click', remeasure); });
+});
 </script>
 </body>
 </html>
