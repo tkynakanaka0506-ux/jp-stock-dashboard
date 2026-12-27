@@ -11,6 +11,8 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { isMarketHoliday } from './holidays.mjs';
 import { logDir } from './platform.mjs';
+import { isUpdating } from './auto_update.mjs';
+import { retryDaily } from './daily_retry.mjs';
 
 const NEWS_URL = 'https://tkynakanaka0506-ux.github.io/jp-news-dashboard/news.json';
 const REPO = 'tkynakanaka0506-ux/jp-news-dashboard';
@@ -42,6 +44,8 @@ async function main() {
     fs.appendFileSync(path.join(dir, 'jp-news-watchdog.log'), `${stamp} ${s}\n`);
     console.log(s);
   };
+  // 朝の全銘柄更新が終わっていなければ、やり直す(ニュースの確認とは別。どちらかが失敗しても続ける)
+  if (!process.argv.includes('--dry-run')) retryDaily({ dir, running: isUpdating(dir), log });
   let age;
   try {
     const res = await fetch(`${NEWS_URL}?t=${Date.now()}`, { signal: AbortSignal.timeout(20000) });

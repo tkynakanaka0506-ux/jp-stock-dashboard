@@ -19,6 +19,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { loadHolidays, isMarketHoliday } from './holidays.mjs';
 import { logDir, nodeScriptAlive } from './platform.mjs';
+import { finishDaily, isRefused, startDaily } from './daily_retry.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const NEWS_REPO = path.join(ROOT, '..', '..', 'jp-news-dashboard'); // scraper.mjsのPOLICY_CATALYST_PATHと同じ場所
@@ -127,6 +128,12 @@ export function acquire(lockFile, alive = (pid) => nodeScriptAlive(pid, 'auto_up
   return false;
 }
 
+// ほかの更新が動いているか。印は取らない（news_watchdog.mjsが、やり直してよいかを見るのに使う）
+export function isUpdating(dir, alive = (pid) => nodeScriptAlive(pid, 'auto_update.mjs')) {
+  const lockFile = path.join(dir, 'auto_update.lock');
+  return fs.existsSync(lockFile) && alive(Number(fs.readFileSync(lockFile, 'utf-8')));
+}
+
 function runNode(args, log) {
   // 出力はそのままログへ流す（終わるまで溜めると、途中で止まった場所が分からない）
   const fd = fs.openSync(log.file, 'a');
@@ -178,6 +185,8 @@ async function main() {
   const started = new Date();
   const result = { mode: mode.slice(2), started: jstStamp(started), ok: false, message: '' };
   log.write(`${result.started.slice(0, 19)} ▶ 開始(${result.mode})\n`);
+  const daily = mode === '--daily' ? startDaily(dir, started) : null;
+  const logStart = fs.statSync(log.file).size;
   try {
     const git = createGit(ROOT);
     if (mode === '--self-test') {
@@ -199,6 +208,7 @@ async function main() {
   } finally {
     result.finished = jstStamp();
     fs.writeFileSync(resultFile, JSON.stringify(result, null, 2));
+    if (daily) finishDaily(dir, daily, { ...result, refused: !result.ok && isRefused(fs.readFileSync(log.file).subarray(logStart).toString('utf8')) });
     log.write(`${result.finished.slice(0, 19)} ${result.ok ? '✅' : '❌'} ${result.message}\n`);
     try { fs.unlinkSync(lockFile); } catch { /* 既に無い */ }
   }
