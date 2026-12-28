@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-28",
-  "universe": 3097,
-  "stage2": 287,
+  "date": "2026-12-29",
+  "universe": 3071,
+  "stage2": 285,
   "matched": 0,
   "dropped": 0,
   "results": [],
@@ -1497,70 +1497,70 @@
       }
     },
     {
-      "code": "656A",
-      "name": "Ｇ－オルガナイズ",
-      "price": 1367,
-      "changePct": 5.72,
+      "code": "325A",
+      "name": "ＴＥＮＴＩＡＬ",
+      "price": 992,
+      "changePct": 0.3,
       "closes": [
-        1195,
-        1191,
-        1172,
-        1045,
+        979,
+        972,
+        984,
+        964,
+        989,
         992,
-        951,
-        906,
-        995,
-        1027,
-        1049,
-        1042,
-        1006,
-        1034,
-        1056,
-        1200,
-        1282,
-        1316,
-        1303,
-        1293,
-        1367
+        991,
+        984,
+        928,
+        948,
+        949,
+        944,
+        958,
+        956,
+        966,
+        968,
+        950,
+        989,
+        989,
+        992
       ],
       "market": "東証Ｇ",
-      "marketCap": 26300,
-      "revenueGrowthPct": 51.6,
+      "marketCap": 23200,
+      "revenueGrowthPct": 158.8,
       "tier": "A",
       "tenbagger": {
         "level": "good",
         "label": "テンバガー候補",
         "checked": true,
-        "note": "時価総額が26,300百万円（上限30,000百万円以下）と小さく、売上高成長率が前年同期比+51.6%と高水準です。小型のうちに成長を捉えられれば大きなリターンが狙えますが、その分値動きも荒く、成長の失速リスクも大きい点に注意してください"
+        "note": "時価総額が23,200百万円（上限30,000百万円以下）と小さく、売上高成長率が前年同期比+158.8%と高水準です。小型のうちに成長を捉えられれば大きなリターンが狙えますが、その分値動きも荒く、成長の失速リスクも大きい点に注意してください"
       },
       "repricingLag": {
-        "score": 20,
-        "zone": null,
+        "score": 58.7,
+        "zone": "pre_move",
         "breakdown": {
-          "untapped": 0,
+          "untapped": 23.7,
           "improvement": 12.5,
-          "valuation": 0,
+          "valuation": 15,
           "growth": 7.5,
           "catalyst": 0,
           "event": 0
         },
-        "checked": false,
+        "checked": true,
         "alreadyMovedStrict": false,
-        "repricingGap": 22.9
+        "repricingGap": 74
       },
       "hasCatalyst": false,
       "growthAcceleration": {
-        "level": null,
-        "label": null,
-        "note": null,
+        "level": "good",
+        "label": "成長が加速",
         "checked": true,
-        "score": 0
+        "score": 43,
+        "note": "売上高成長率が前期の+137.3%から今期は+158.8%に加速しています"
       },
       "breakoutVolume": {
         "level": null,
         "label": null,
         "note": null,
-        "checked": false
+        "checked": true
       },
       "floatSqueeze": {
         "level": null,
@@ -1575,10 +1575,10 @@
         "checked": false
       },
       "themeMatch": {
-        "level": null,
-        "label": null,
-        "note": null,
-        "checked": true
+        "level": "good",
+        "label": "テーマ性あり（医療機器）",
+        "checked": true,
+        "note": "手動で選定したテーマページ一覧（医療機器）に掲載されている銘柄です。自動発見ではなく決め打ちのテーマ一覧との照合のため、このリストに無いテーマは拾えません"
       },
       "diamond": {
         "level": null,
@@ -1586,7 +1586,7 @@
         "note": null,
         "checked": true
       },
-      "realizability": 12,
+      "realizability": 23,
       "growthPotential": 100,
       "deficitGrowth": {
         "level": null,
@@ -1702,121 +1702,6 @@
         "checked": true
       },
       "realizability": 40,
-      "growthPotential": 100,
-      "deficitGrowth": {
-        "level": null,
-        "label": null,
-        "note": null,
-        "checked": false
-      },
-      "operatingCf": null,
-      "cash": null,
-      "interestBearingDebt": null,
-      "majorShareholder": {
-        "level": null,
-        "label": null,
-        "note": null,
-        "checked": true
-      },
-      "growthAnomalyCaution": {
-        "level": null,
-        "label": null,
-        "note": null,
-        "checked": false,
-        "reasonCodes": []
-      }
-    },
-    {
-      "code": "325A",
-      "name": "ＴＥＮＴＩＡＬ",
-      "price": 992,
-      "changePct": 0.3,
-      "closes": [
-        979,
-        972,
-        984,
-        964,
-        989,
-        992,
-        991,
-        984,
-        928,
-        948,
-        949,
-        944,
-        958,
-        956,
-        966,
-        968,
-        950,
-        989,
-        989,
-        992
-      ],
-      "market": "東証Ｇ",
-      "marketCap": 23200,
-      "revenueGrowthPct": 158.8,
-      "tier": "A",
-      "tenbagger": {
-        "level": "good",
-        "label": "テンバガー候補",
-        "checked": true,
-        "note": "時価総額が23,200百万円（上限30,000百万円以下）と小さく、売上高成長率が前年同期比+158.8%と高水準です。小型のうちに成長を捉えられれば大きなリターンが狙えますが、その分値動きも荒く、成長の失速リスクも大きい点に注意してください"
-      },
-      "repricingLag": {
-        "score": 58.7,
-        "zone": "pre_move",
-        "breakdown": {
-          "untapped": 23.7,
-          "improvement": 12.5,
-          "valuation": 15,
-          "growth": 7.5,
-          "catalyst": 0,
-          "event": 0
-        },
-        "checked": true,
-        "alreadyMovedStrict": false,
-        "repricingGap": 74
-      },
-      "hasCatalyst": false,
-      "growthAcceleration": {
-        "level": "good",
-        "label": "成長が加速",
-        "checked": true,
-        "score": 43,
-        "note": "売上高成長率が前期の+137.3%から今期は+158.8%に加速しています"
-      },
-      "breakoutVolume": {
-        "level": null,
-        "label": null,
-        "note": null,
-        "checked": true
-      },
-      "floatSqueeze": {
-        "level": null,
-        "label": null,
-        "note": null,
-        "checked": true
-      },
-      "aggressiveInvestment": {
-        "level": null,
-        "label": null,
-        "note": null,
-        "checked": false
-      },
-      "themeMatch": {
-        "level": "good",
-        "label": "テーマ性あり（医療機器）",
-        "checked": true,
-        "note": "手動で選定したテーマページ一覧（医療機器）に掲載されている銘柄です。自動発見ではなく決め打ちのテーマ一覧との照合のため、このリストに無いテーマは拾えません"
-      },
-      "diamond": {
-        "level": null,
-        "label": null,
-        "note": null,
-        "checked": true
-      },
-      "realizability": 23,
       "growthPotential": 100,
       "deficitGrowth": {
         "level": null,

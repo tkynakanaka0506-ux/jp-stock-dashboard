@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "universe": 400,
   "passed": 63,
   "stage1": {
@@ -13,9 +13,9 @@
       "index": 2627.69,
       "changePct": 1.46,
       "count": 5,
-      "per": 9.5,
-      "pbr": 1.02,
-      "dividendYield": 3.69
+      "per": 12.8,
+      "pbr": 1.34,
+      "dividendYield": 3.21
     },
     "銀行業": {
       "sectorCode": "0278",
@@ -58,9 +58,9 @@
       "index": 4543.4,
       "changePct": 0.82,
       "count": 9,
-      "per": 15.5,
-      "pbr": 1.24,
-      "dividendYield": 3.36
+      "per": 16.6,
+      "pbr": 1.31,
+      "dividendYield": 3.19
     },
     "保険業": {
       "sectorCode": "0280",
@@ -76,9 +76,9 @@
       "index": 4356.02,
       "changePct": 0.65,
       "count": 109,
-      "per": 15.1,
-      "pbr": 1.52,
-      "dividendYield": 3.09
+      "per": 15.8,
+      "pbr": 1.6,
+      "dividendYield": 3.04
     },
     "水産・農林業": {
       "sectorCode": "0251",
@@ -148,17 +148,17 @@
       "index": 2835.48,
       "changePct": 0.26,
       "count": 66,
-      "per": 22.4,
-      "pbr": 1.52,
-      "dividendYield": 2.52
+      "per": 22.5,
+      "pbr": 1.53,
+      "dividendYield": 2.51
     },
     "不動産業": {
       "sectorCode": "0282",
       "index": 2633.01,
       "changePct": 0.24,
-      "count": 48,
-      "per": 11.7,
-      "pbr": 1.62,
+      "count": 47,
+      "per": 11.6,
+      "pbr": 1.58,
       "dividendYield": 4.12
     },
     "鉱業": {
@@ -202,18 +202,18 @@
       "index": 3118.98,
       "changePct": 0.12,
       "count": 114,
-      "per": 15.3,
-      "pbr": 1.37,
-      "dividendYield": 3.14
+      "per": 15.5,
+      "pbr": 1.41,
+      "dividendYield": 3.13
     },
     "パルプ・紙": {
       "sectorCode": "0256",
       "index": 677.75,
       "changePct": 0.1,
       "count": 10,
-      "per": 15.2,
-      "pbr": 0.65,
-      "dividendYield": 3.28
+      "per": 15.6,
+      "pbr": 0.7,
+      "dividendYield": 3.13
     },
     "金属製品": {
       "sectorCode": "0264",
@@ -256,9 +256,9 @@
       "index": 7460.16,
       "changePct": -0.34,
       "count": 122,
-      "per": 19.8,
-      "pbr": 2.01,
-      "dividendYield": 2.62
+      "per": 20.7,
+      "pbr": 2.14,
+      "dividendYield": 2.58
     },
     "空運業": {
       "sectorCode": "0273",
@@ -292,9 +292,9 @@
       "index": 8296.94,
       "changePct": -0.88,
       "count": 162,
-      "per": 25.1,
-      "pbr": 3.18,
-      "dividendYield": 2.88
+      "per": 25.2,
+      "pbr": 3.19,
+      "dividendYield": 2.87
     },
     "サービス業": {
       "sectorCode": "0283",
@@ -314,8 +314,8 @@
       "earningsDateRaw": "2027/01/07",
       "earningsDateStatus": "confirmed",
       "earningsDateSource": "sbi_exchange",
-      "earningsDateRetrievedAt": "2026-12-28T13:10:23.080Z",
-      "daysLeft": 10,
+      "earningsDateRetrievedAt": "2026-12-28T22:00:11.814Z",
+      "daysLeft": 9,
       "quarter": "3Q",
       "q1Seasonality": {
         "years": [
@@ -416,9 +416,9 @@
       "pbr": 0.8,
       "marketCap": 49800,
       "roe": 9.2,
-      "sectorPer": 22.4,
-      "sectorPbr": 1.52,
-      "sectorDividendYield": 2.52,
+      "sectorPer": 22.5,
+      "sectorPbr": 1.53,
+      "sectorDividendYield": 2.51,
       "balanceSheetSource": null,
       "balanceSheetAsOf": null,
       "climax": {
@@ -436,7 +436,7 @@
         "level": "good",
         "label": "業種内で割安",
         "checked": true,
-        "note": "PBR0.8倍・業種平均1.52倍の52.6%。業種内で相対的に割安な水準です"
+        "note": "PBR0.8倍・業種平均1.53倍の52.3%。業種内で相対的に割安な水準です"
       },
       "pbrHistoricalLow": {
         "level": null,
@@ -545,7 +545,7 @@
         "level": null,
         "label": "未織り込み",
         "checked": true,
-        "note": "1ヶ月+6.8%(1週間+2.9%) / 信用買い残4週比N/A(前週比N/A) / 3ヶ月高値圏位置100% / 決算まで10日。株価・信用買い残ともに大きな動きが無く、好材料への期待はまだ株価に織り込まれていません"
+        "note": "1ヶ月+6.8%(1週間+2.9%) / 信用買い残4週比N/A(前週比N/A) / 3ヶ月高値圏位置100% / 決算まで9日。株価・信用買い残ともに大きな動きが無く、好材料への期待はまだ株価に織り込まれていません"
       },
       "progressStreak": {
         "level": null,
@@ -622,15 +622,15 @@
         "alreadyMovedStrict": false,
         "return1m": 6.8,
         "return3m": 4.5,
-        "sectorReturn1m": -10.8,
+        "sectorReturn1m": -10.9,
         "priceLevelPct": 100,
         "revenueGrowthPct": 5.1,
         "profitGrowthPct": -19.7,
         "per": 14,
-        "sectorPer": 22.4,
+        "sectorPer": 22.5,
         "psr": 0.21297250601925305,
         "hasCatalyst": false,
-        "daysToEarnings": 10,
+        "daysToEarnings": 9,
         "progressStreak": {
           "level": null,
           "label": null,
@@ -657,7 +657,7 @@
           },
           "timing": {
             "value": 40,
-            "note": "決算まで10日"
+            "note": "決算まで9日"
           },
           "quality": {
             "value": 50,
@@ -678,14 +678,394 @@
       "bucket": "NEAR"
     },
     {
+      "code": "6058",
+      "name": "ベクトル",
+      "earningsDate": "2027-01-14",
+      "earningsDateRaw": "2027/01/14",
+      "earningsDateStatus": "confirmed",
+      "earningsDateSource": "sbi_exchange",
+      "earningsDateRetrievedAt": "2026-12-28T22:00:11.814Z",
+      "daysLeft": 16,
+      "quarter": "3Q",
+      "q1Seasonality": {
+        "years": [
+          {
+            "period": "25.09-11",
+            "q1Profit": 3468,
+            "annualProfit": 10687,
+            "sharePct": 32.5
+          },
+          {
+            "period": "24.09-11",
+            "q1Profit": 1939,
+            "annualProfit": 9690,
+            "sharePct": 20
+          }
+        ],
+        "avgSharePct": 26.3
+      },
+      "estimateProfit": 9800,
+      "consensusProfit": 10300,
+      "price": 1994,
+      "changePct": -1.63,
+      "kairi": -4.4,
+      "rsi": 42.3,
+      "volZ": -0.11,
+      "closes": [
+        2209,
+        2263,
+        2289,
+        1967,
+        1970,
+        1954,
+        1937,
+        2091,
+        2053,
+        2040,
+        2008,
+        2010,
+        2047,
+        2033,
+        2022,
+        2020,
+        2043,
+        2069,
+        2027,
+        1994
+      ],
+      "market": "東証Ｐ",
+      "sectorName": "サービス業",
+      "sectorChangePct": -0.94,
+      "loanRatio": 35.54,
+      "per": 17,
+      "progress": 55.4,
+      "progressBasis": 50,
+      "progressLabel": "対通期進捗率",
+      "progressSource": "kabutan",
+      "catalysts": [],
+      "catalystTier": null,
+      "catalystScore100": null,
+      "warnings": [],
+      "ambiguous": 0,
+      "hasMonthly": false,
+      "score": 73,
+      "coverageScore": 29,
+      "rank": "B",
+      "confidence": 40,
+      "confidenceRaw": 40,
+      "evidence": false,
+      "detail": {
+        "monthly": {
+          "value": null,
+          "note": "開示なし"
+        },
+        "pr": {
+          "value": null,
+          "note": "開示なし"
+        },
+        "progress": {
+          "value": 16,
+          "note": "基準50%に対し+5.4%"
+        },
+        "sector": {
+          "value": 3,
+          "note": "業種-0.94%"
+        },
+        "technical": {
+          "value": 10,
+          "note": "乖離-4.4%"
+        }
+      },
+      "dividendYield": 1.81,
+      "evEbitda": {
+        "ev": 93500000000,
+        "ebitda": 2135000000,
+        "ratio": 43.8,
+        "checked": true
+      },
+      "pbr": 3.97,
+      "marketCap": 93500,
+      "roe": 26.84,
+      "sectorPer": 18.8,
+      "sectorPbr": 2.97,
+      "sectorDividendYield": 3.41,
+      "balanceSheetSource": null,
+      "balanceSheetAsOf": null,
+      "climax": {
+        "level": null,
+        "label": null,
+        "note": null
+      },
+      "netNet": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": false
+      },
+      "lowPbr": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": true
+      },
+      "pbrHistoricalLow": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": true
+      },
+      "pbrMin": 2.55,
+      "pbrMinPeriod": "2025年2月",
+      "dividendPeak": {
+        "level": null,
+        "label": null,
+        "note": null
+      },
+      "dividendMaxYield": 3.48,
+      "dividendMaxPeriod": "2025年2月",
+      "dividendYenHistory": [
+        {
+          "period": "2019年2月",
+          "amount": 0
+        },
+        {
+          "period": "2020年2月",
+          "amount": 0
+        },
+        {
+          "period": "2021年2月",
+          "amount": 2
+        },
+        {
+          "period": "2022年2月",
+          "amount": 13
+        },
+        {
+          "period": "2023年2月",
+          "amount": 19
+        },
+        {
+          "period": "2024年2月",
+          "amount": 29
+        },
+        {
+          "period": "2025年2月",
+          "amount": 32
+        },
+        {
+          "period": "2026年2月",
+          "amount": 33
+        }
+      ],
+      "dividendStreakYears": 6,
+      "dividendStreakDirection": "up",
+      "hiddenGem": {
+        "level": null,
+        "label": null,
+        "note": null
+      },
+      "divFloor": {
+        "level": null,
+        "label": null,
+        "note": null
+      },
+      "squeeze": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": false
+      },
+      "institutionalShort": {
+        "level": "good",
+        "label": "機関の空売り縮小",
+        "checked": true,
+        "note": "機関投資家の空売り残高1.23%（直近90日で-1.44pt減少）。大口の買い戻しが進んでおり、踏み上げ的な反発の余地があります"
+      },
+      "institutionalShortPct": 1.23,
+      "institutionalShortAsOf": "2026-12-25",
+      "majorShareholder": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": true
+      },
+      "majorShareholderTop1Pct": 27.94,
+      "majorShareholderAsOf": "2026/08",
+      "sectorLag": {
+        "level": "warn",
+        "label": "中立",
+        "note": "業種-0.94%"
+      },
+      "sectorRotation": {
+        "level": null,
+        "label": null,
+        "note": null
+      },
+      "marginOverhang": {
+        "level": "bad",
+        "label": "信用過多",
+        "checked": true,
+        "note": "信用倍率35.54倍・買い方の含み益が積み上がっており、上昇時に利益確定売りに押されて上値が重くなりやすい状態です"
+      },
+      "buyingDemand": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": false
+      },
+      "receivablesAnomaly": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": false
+      },
+      "retailExpectation": {
+        "level": null,
+        "label": "未織り込み",
+        "checked": true,
+        "note": "1ヶ月-10.3%(1週間-1.4%) / 信用買い残4週比N/A(前週比N/A) / 3ヶ月高値圏位置18% / 決算まで16日。株価・信用買い残ともに大きな動きが無く、好材料への期待はまだ株価に織り込まれていません"
+      },
+      "progressStreak": {
+        "level": "good",
+        "label": "進捗率が加速中",
+        "checked": true,
+        "profitYoyPct": 38.8,
+        "note": "同じ時期（対通期進捗率）の進捗率が2年連続で上昇しています（24.03-08:26.1%→25.03-08:42.8%→26.03-08:55.4%）。業績の上振れ基調が続いており、次の決算でも好材料が出る可能性があります（経常利益は前年同期比+38.8%）"
+      },
+      "dividendPotential": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": false
+      },
+      "hiddenAsset": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": false
+      },
+      "creditFloat": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": false
+      },
+      "creditSupplyQuality": {
+        "level": null,
+        "pattern": null,
+        "buyBalance": null,
+        "buyBalancePrior": null,
+        "buyChangePct": null,
+        "sellBalance": null,
+        "sellBalancePrior": null,
+        "sellChangePct": null,
+        "creditRatio": 35.54,
+        "buyPressureDays": null,
+        "buyPressureValueDays": null,
+        "priceChangePct": -1.4,
+        "avgVolumeRatio": 0.9,
+        "lowBreakBuyBuildUp": false,
+        "bounceQuality": null,
+        "creditAsOf": null,
+        "creditDataAgeDays": null,
+        "isStale": false,
+        "expectedIntervalDays": null,
+        "checked": false,
+        "reasonCodes": []
+      },
+      "creditSupplyTimeline": {
+        "checked": false,
+        "points": [],
+        "latestDate": null,
+        "pending": false,
+        "tags": []
+      },
+      "consensusTrap": {
+        "level": "warn",
+        "label": "中立",
+        "checked": true,
+        "note": "コンセンサス比-4.9%"
+      },
+      "repricingLag": {
+        "score": 62.5,
+        "zone": "pre_move",
+        "breakdown": {
+          "untapped": 20.5,
+          "improvement": 17.5,
+          "valuation": 10,
+          "growth": 7.5,
+          "catalyst": 0,
+          "event": 7
+        },
+        "checked": true,
+        "alreadyMovedStrict": false,
+        "return1m": -10.3,
+        "return3m": 3.3,
+        "sectorReturn1m": -12.7,
+        "priceLevelPct": 18,
+        "revenueGrowthPct": null,
+        "profitGrowthPct": 38.8,
+        "per": 17,
+        "sectorPer": 18.8,
+        "psr": null,
+        "hasCatalyst": false,
+        "daysToEarnings": 16,
+        "progressStreak": {
+          "level": "good",
+          "label": "進捗率が加速中",
+          "checked": true,
+          "profitYoyPct": 38.8,
+          "note": "同じ時期（対通期進捗率）の進捗率が2年連続で上昇しています（24.03-08:26.1%→25.03-08:42.8%→26.03-08:55.4%）。業績の上振れ基調が続いており、次の決算でも好材料が出る可能性があります（経常利益は前年同期比+38.8%）"
+        },
+        "repricingGap": 13.9
+      },
+      "buyScore": {
+        "score": 53,
+        "confidence": 100,
+        "detail": {
+          "expectedReturn": {
+            "value": 73,
+            "note": "既存SCORE(素点)を流用"
+          },
+          "unpriced": {
+            "value": 62.5,
+            "note": "妙味スコア62.5/100（zone:pre_move）"
+          },
+          "surprise": {
+            "value": 50,
+            "note": "コンセンサス比-4.9%"
+          },
+          "timing": {
+            "value": 100,
+            "note": "決算まで16日"
+          },
+          "quality": {
+            "value": 0,
+            "note": "下値・割安系シグナル0/2件該当"
+          }
+        },
+        "coverageScore": 63,
+        "signalScore": 63,
+        "dataCoverage": 100,
+        "ruleCoverage": {
+          "known": 5,
+          "total": 5
+        },
+        "rawScoreBeforeRisk": 63,
+        "riskPenalty": 10
+      },
+      "scoreInvariantOk": true,
+      "bucket": "NEAR"
+    },
+    {
       "code": "2168",
       "name": "パソナグループ",
       "earningsDate": "2027-01-14",
       "earningsDateRaw": "2027/01/14",
       "earningsDateStatus": "confirmed",
       "earningsDateSource": "sbi_exchange",
-      "earningsDateRetrievedAt": "2026-12-28T13:10:23.080Z",
-      "daysLeft": 17,
+      "earningsDateRetrievedAt": "2026-12-28T22:00:11.814Z",
+      "daysLeft": 16,
       "quarter": "中間 決算",
       "q1Seasonality": {
         "years": [
@@ -915,7 +1295,7 @@
         "level": null,
         "label": "未織り込み",
         "checked": true,
-        "note": "1ヶ月+2.8%(1週間+3.1%) / 信用買い残4週比N/A(前週比N/A) / 3ヶ月高値圏位置43.1% / 決算まで17日。株価・信用買い残ともに大きな動きが無く、好材料への期待はまだ株価に織り込まれていません"
+        "note": "1ヶ月+2.8%(1週間+3.1%) / 信用買い残4週比N/A(前週比N/A) / 3ヶ月高値圏位置43.1% / 決算まで16日。株価・信用買い残ともに大きな動きが無く、好材料への期待はまだ株価に織り込まれていません"
       },
       "progressStreak": {
         "level": null,
@@ -992,7 +1372,7 @@
         "alreadyMovedStrict": false,
         "return1m": 2.8,
         "return3m": -4.8,
-        "sectorReturn1m": -11,
+        "sectorReturn1m": -12.7,
         "priceLevelPct": 43.1,
         "revenueGrowthPct": -0.2,
         "profitGrowthPct": null,
@@ -1000,14 +1380,14 @@
         "sectorPer": 18.8,
         "psr": 0.19092630050308593,
         "hasCatalyst": false,
-        "daysToEarnings": 17,
+        "daysToEarnings": 16,
         "progressStreak": {
           "level": null,
           "label": null,
           "note": null,
           "checked": false
         },
-        "repricingGap": -7.9
+        "repricingGap": -8.9
       },
       "buyScore": {
         "score": 57,
@@ -1024,7 +1404,7 @@
           "surprise": null,
           "timing": {
             "value": 100,
-            "note": "決算まで17日"
+            "note": "決算まで16日"
           },
           "quality": {
             "value": 100,
@@ -1051,8 +1431,8 @@
       "earningsDateRaw": "2027/01/14",
       "earningsDateStatus": "confirmed",
       "earningsDateSource": "sbi_exchange",
-      "earningsDateRetrievedAt": "2026-12-28T13:10:23.080Z",
-      "daysLeft": 17,
+      "earningsDateRetrievedAt": "2026-12-28T22:00:11.814Z",
+      "daysLeft": 16,
       "quarter": "3Q",
       "q1Seasonality": {
         "years": [
@@ -1282,7 +1662,7 @@
         "level": null,
         "label": "未織り込み",
         "checked": true,
-        "note": "1ヶ月0%(1週間+0.9%) / 信用買い残4週比N/A(前週比N/A) / 3ヶ月高値圏位置70.2% / 決算まで17日。株価・信用買い残ともに大きな動きが無く、好材料への期待はまだ株価に織り込まれていません"
+        "note": "1ヶ月0%(1週間+0.9%) / 信用買い残4週比N/A(前週比N/A) / 3ヶ月高値圏位置70.2% / 決算まで16日。株価・信用買い残ともに大きな動きが無く、好材料への期待はまだ株価に織り込まれていません"
       },
       "progressStreak": {
         "level": null,
@@ -1359,7 +1739,7 @@
         "alreadyMovedStrict": false,
         "return1m": 0,
         "return3m": 12.9,
-        "sectorReturn1m": 0,
+        "sectorReturn1m": -0.4,
         "priceLevelPct": 70.2,
         "revenueGrowthPct": 2.9,
         "profitGrowthPct": 18.8,
@@ -1367,14 +1747,14 @@
         "sectorPer": 66.3,
         "psr": 1.481678644308402,
         "hasCatalyst": false,
-        "daysToEarnings": 17,
+        "daysToEarnings": 16,
         "progressStreak": {
           "level": null,
           "label": null,
           "note": null,
           "checked": true
         },
-        "repricingGap": 3.2
+        "repricingGap": 3.1
       },
       "buyScore": {
         "score": 52,
@@ -1391,7 +1771,7 @@
           "surprise": null,
           "timing": {
             "value": 100,
-            "note": "決算まで17日"
+            "note": "決算まで16日"
           },
           "quality": {
             "value": 0,
@@ -1416,8 +1796,8 @@
       "earningsDateRaw": "2027/01/12",
       "earningsDateStatus": "confirmed",
       "earningsDateSource": "sbi_exchange",
-      "earningsDateRetrievedAt": "2026-12-28T13:10:23.080Z",
-      "daysLeft": 15,
+      "earningsDateRetrievedAt": "2026-12-28T22:00:11.814Z",
+      "daysLeft": 14,
       "quarter": "本決算",
       "q1Seasonality": {
         "years": [
@@ -1518,8 +1898,8 @@
       "pbr": 0.94,
       "marketCap": 39300,
       "roe": 15.2,
-      "sectorPer": 11.7,
-      "sectorPbr": 1.62,
+      "sectorPer": 11.6,
+      "sectorPbr": 1.58,
       "sectorDividendYield": 4.12,
       "balanceSheetSource": null,
       "balanceSheetAsOf": null,
@@ -1538,7 +1918,7 @@
         "level": "good",
         "label": "業種内で割安",
         "checked": true,
-        "note": "PBR0.94倍・業種平均1.62倍の58%。業種内で相対的に割安な水準です"
+        "note": "PBR0.94倍・業種平均1.58倍の59.5%。業種内で相対的に割安な水準です"
       },
       "pbrHistoricalLow": {
         "level": "good",
@@ -1651,7 +2031,7 @@
         "level": null,
         "label": "未織り込み",
         "checked": true,
-        "note": "1ヶ月-4.1%(1週間-2.2%) / 信用買い残4週比N/A(前週比N/A) / 3ヶ月高値圏位置11.5% / 決算まで15日。株価・信用買い残ともに大きな動きが無く、好材料への期待はまだ株価に織り込まれていません"
+        "note": "1ヶ月-4.1%(1週間-2.2%) / 信用買い残4週比N/A(前週比N/A) / 3ヶ月高値圏位置11.5% / 決算まで14日。株価・信用買い残ともに大きな動きが無く、好材料への期待はまだ株価に織り込まれていません"
       },
       "progressStreak": {
         "level": null,
@@ -1714,7 +2094,7 @@
         "note": "コンセンサス比+0.2%"
       },
       "repricingLag": {
-        "score": 64.1,
+        "score": 67.1,
         "zone": "pre_move",
         "breakdown": {
           "untapped": 22.1,
@@ -1722,31 +2102,31 @@
           "valuation": 15,
           "growth": 7.5,
           "catalyst": 0,
-          "event": 7
+          "event": 10
         },
         "checked": true,
         "alreadyMovedStrict": false,
         "return1m": -4.1,
         "return3m": -27.1,
-        "sectorReturn1m": 4.9,
+        "sectorReturn1m": 6.3,
         "priceLevelPct": 11.5,
         "revenueGrowthPct": null,
         "profitGrowthPct": 78,
         "per": 5.7,
-        "sectorPer": 11.7,
+        "sectorPer": 11.6,
         "psr": null,
         "hasCatalyst": false,
-        "daysToEarnings": 15,
+        "daysToEarnings": 14,
         "progressStreak": {
           "level": null,
           "label": null,
           "note": null,
           "checked": true
         },
-        "repricingGap": 42.5
+        "repricingGap": 43.7
       },
       "buyScore": {
-        "score": 66,
+        "score": 67,
         "confidence": 100,
         "detail": {
           "expectedReturn": {
@@ -1754,8 +2134,8 @@
             "note": "既存SCORE(素点)を流用"
           },
           "unpriced": {
-            "value": 64.1,
-            "note": "妙味スコア64.1/100（zone:pre_move）"
+            "value": 67.1,
+            "note": "妙味スコア67.1/100（zone:pre_move）"
           },
           "surprise": {
             "value": 50,
@@ -1763,15 +2143,15 @@
           },
           "timing": {
             "value": 100,
-            "note": "決算まで15日"
+            "note": "決算まで14日"
           },
           "quality": {
             "value": 100,
             "note": "下値・割安系シグナル2/2件該当"
           }
         },
-        "coverageScore": 66,
-        "signalScore": 66,
+        "coverageScore": 67,
+        "signalScore": 67,
         "dataCoverage": 100,
         "ruleCoverage": {
           "known": 5,
@@ -1788,8 +2168,8 @@
       "earningsDateRaw": "2027/01/14",
       "earningsDateStatus": "confirmed",
       "earningsDateSource": "sbi_exchange",
-      "earningsDateRetrievedAt": "2026-12-28T13:10:23.080Z",
-      "daysLeft": 17,
+      "earningsDateRetrievedAt": "2026-12-28T22:00:11.814Z",
+      "daysLeft": 16,
       "quarter": "3Q",
       "q1Seasonality": {
         "years": [
@@ -1890,8 +2270,8 @@
       "pbr": 1.51,
       "marketCap": 87100,
       "roe": 26.89,
-      "sectorPer": 11.7,
-      "sectorPbr": 1.62,
+      "sectorPer": 11.6,
+      "sectorPbr": 1.58,
       "sectorDividendYield": 4.12,
       "balanceSheetSource": null,
       "balanceSheetAsOf": null,
@@ -1910,7 +2290,7 @@
         "level": "warn",
         "label": "業種平均並み",
         "checked": true,
-        "note": "PBR1.51倍・業種平均1.62倍の93.2%"
+        "note": "PBR1.51倍・業種平均1.58倍の95.6%"
       },
       "pbrHistoricalLow": {
         "level": "good",
@@ -2019,7 +2399,7 @@
         "level": null,
         "label": "未織り込み",
         "checked": true,
-        "note": "1ヶ月+1.4%(1週間+1.1%) / 信用買い残4週比N/A(前週比N/A) / 3ヶ月高値圏位置66.2% / 決算まで17日。株価・信用買い残ともに大きな動きが無く、好材料への期待はまだ株価に織り込まれていません"
+        "note": "1ヶ月+1.4%(1週間+1.1%) / 信用買い残4週比N/A(前週比N/A) / 3ヶ月高値圏位置66.2% / 決算まで16日。株価・信用買い残ともに大きな動きが無く、好材料への期待はまだ株価に織り込まれていません"
       },
       "progressStreak": {
         "level": null,
@@ -2096,22 +2476,22 @@
         "alreadyMovedStrict": false,
         "return1m": 1.4,
         "return3m": 8.1,
-        "sectorReturn1m": 4.9,
+        "sectorReturn1m": 6.3,
         "priceLevelPct": 66.2,
         "revenueGrowthPct": null,
         "profitGrowthPct": 54.3,
         "per": 18.5,
-        "sectorPer": 11.7,
+        "sectorPer": 11.6,
         "psr": null,
         "hasCatalyst": false,
-        "daysToEarnings": 17,
+        "daysToEarnings": 16,
         "progressStreak": {
           "level": null,
           "label": null,
           "note": null,
           "checked": true
         },
-        "repricingGap": 10.4
+        "repricingGap": 10.8
       },
       "buyScore": {
         "score": 36,
@@ -2131,7 +2511,7 @@
           },
           "timing": {
             "value": 100,
-            "note": "決算まで17日"
+            "note": "決算まで16日"
           },
           "quality": {
             "value": 50,
@@ -2158,8 +2538,8 @@
       "earningsDateRaw": "2027/01/14",
       "earningsDateStatus": "confirmed",
       "earningsDateSource": "sbi_exchange",
-      "earningsDateRetrievedAt": "2026-12-28T13:10:23.080Z",
-      "daysLeft": 17,
+      "earningsDateRetrievedAt": "2026-12-28T22:00:11.814Z",
+      "daysLeft": 16,
       "quarter": "1Q",
       "q1Seasonality": {
         "years": [
@@ -2389,7 +2769,7 @@
         "level": null,
         "label": "未織り込み",
         "checked": true,
-        "note": "1ヶ月+4.3%(1週間+3%) / 信用買い残4週比N/A(前週比N/A) / 3ヶ月高値圏位置25% / 決算まで17日。株価・信用買い残ともに大きな動きが無く、好材料への期待はまだ株価に織り込まれていません"
+        "note": "1ヶ月+4.3%(1週間+3%) / 信用買い残4週比N/A(前週比N/A) / 3ヶ月高値圏位置25% / 決算まで16日。株価・信用買い残ともに大きな動きが無く、好材料への期待はまだ株価に織り込まれていません"
       },
       "progressStreak": {
         "level": null,
@@ -2466,7 +2846,7 @@
         "alreadyMovedStrict": false,
         "return1m": 4.3,
         "return3m": -17.8,
-        "sectorReturn1m": -8.3,
+        "sectorReturn1m": -7.4,
         "priceLevelPct": 25,
         "revenueGrowthPct": 19.9,
         "profitGrowthPct": null,
@@ -2474,14 +2854,14 @@
         "sectorPer": 12.9,
         "psr": 1.4704584370421367,
         "hasCatalyst": false,
-        "daysToEarnings": 17,
+        "daysToEarnings": 16,
         "progressStreak": {
           "level": null,
           "label": null,
           "note": null,
           "checked": false
         },
-        "repricingGap": -2
+        "repricingGap": -1.3
       },
       "buyScore": {
         "score": 42,
@@ -2501,7 +2881,7 @@
           },
           "timing": {
             "value": 100,
-            "note": "決算まで17日"
+            "note": "決算まで16日"
           },
           "quality": {
             "value": 0,
@@ -2528,8 +2908,8 @@
       "earningsDateRaw": "2027/01/13",
       "earningsDateStatus": "confirmed",
       "earningsDateSource": "sbi_exchange",
-      "earningsDateRetrievedAt": "2026-12-28T13:10:23.080Z",
-      "daysLeft": 16,
+      "earningsDateRetrievedAt": "2026-12-28T22:00:11.814Z",
+      "daysLeft": 15,
       "quarter": "3Q",
       "q1Seasonality": {
         "years": [
@@ -2763,7 +3143,7 @@
         "level": null,
         "label": "未織り込み",
         "checked": true,
-        "note": "1ヶ月-4%(1週間-0.2%) / 信用買い残4週比N/A(前週比N/A) / 3ヶ月高値圏位置12.6% / 決算まで16日。株価・信用買い残ともに大きな動きが無く、好材料への期待はまだ株価に織り込まれていません"
+        "note": "1ヶ月-4%(1週間-0.2%) / 信用買い残4週比N/A(前週比N/A) / 3ヶ月高値圏位置12.6% / 決算まで15日。株価・信用買い残ともに大きな動きが無く、好材料への期待はまだ株価に織り込まれていません"
       },
       "progressStreak": {
         "level": null,
@@ -2840,7 +3220,7 @@
         "alreadyMovedStrict": false,
         "return1m": -4,
         "return3m": -10.7,
-        "sectorReturn1m": 0,
+        "sectorReturn1m": -0.4,
         "priceLevelPct": 12.6,
         "revenueGrowthPct": null,
         "profitGrowthPct": 18.5,
@@ -2848,14 +3228,14 @@
         "sectorPer": 66.3,
         "psr": null,
         "hasCatalyst": false,
-        "daysToEarnings": 16,
+        "daysToEarnings": 15,
         "progressStreak": {
           "level": null,
           "label": null,
           "note": null,
           "checked": true
         },
-        "repricingGap": 11.6
+        "repricingGap": 11.2
       },
       "buyScore": {
         "score": 42,
@@ -2875,7 +3255,7 @@
           },
           "timing": {
             "value": 100,
-            "note": "決算まで16日"
+            "note": "決算まで15日"
           },
           "quality": {
             "value": 0,
@@ -2896,394 +3276,14 @@
       "bucket": "NEAR"
     },
     {
-      "code": "6058",
-      "name": "ベクトル",
-      "earningsDate": "2027-01-14",
-      "earningsDateRaw": "2027/01/14",
-      "earningsDateStatus": "confirmed",
-      "earningsDateSource": "sbi_exchange",
-      "earningsDateRetrievedAt": "2026-12-28T13:10:23.080Z",
-      "daysLeft": 17,
-      "quarter": "3Q",
-      "q1Seasonality": {
-        "years": [
-          {
-            "period": "25.09-11",
-            "q1Profit": 3468,
-            "annualProfit": 10687,
-            "sharePct": 32.5
-          },
-          {
-            "period": "24.09-11",
-            "q1Profit": 1939,
-            "annualProfit": 9690,
-            "sharePct": 20
-          }
-        ],
-        "avgSharePct": 26.3
-      },
-      "estimateProfit": 9800,
-      "consensusProfit": 10300,
-      "price": 1994,
-      "changePct": -1.63,
-      "kairi": -4.4,
-      "rsi": 42.3,
-      "volZ": -0.11,
-      "closes": [
-        2209,
-        2263,
-        2289,
-        1967,
-        1970,
-        1954,
-        1937,
-        2091,
-        2053,
-        2040,
-        2008,
-        2010,
-        2047,
-        2033,
-        2022,
-        2020,
-        2043,
-        2069,
-        2027,
-        1994
-      ],
-      "market": "東証Ｐ",
-      "sectorName": "サービス業",
-      "sectorChangePct": -0.94,
-      "loanRatio": 35.54,
-      "per": 17,
-      "progress": 55.4,
-      "progressBasis": 50,
-      "progressLabel": "対通期進捗率",
-      "progressSource": "kabutan",
-      "catalysts": [],
-      "catalystTier": null,
-      "catalystScore100": 0,
-      "warnings": [],
-      "ambiguous": 0,
-      "hasMonthly": false,
-      "score": 41,
-      "coverageScore": 29,
-      "rank": "D",
-      "confidence": 70,
-      "confidenceRaw": 70,
-      "evidence": false,
-      "detail": {
-        "monthly": {
-          "value": null,
-          "note": "月次開示なし"
-        },
-        "pr": {
-          "value": 0,
-          "note": "中立"
-        },
-        "progress": {
-          "value": 16,
-          "note": "基準50%に対し+5.4%"
-        },
-        "sector": {
-          "value": 3,
-          "note": "業種-0.94%"
-        },
-        "technical": {
-          "value": 10,
-          "note": "乖離-4.4%"
-        }
-      },
-      "dividendYield": 1.81,
-      "evEbitda": {
-        "ev": 93500000000,
-        "ebitda": 2135000000,
-        "ratio": 43.8,
-        "checked": true
-      },
-      "pbr": 3.97,
-      "marketCap": 93500,
-      "roe": 26.84,
-      "sectorPer": 18.8,
-      "sectorPbr": 2.97,
-      "sectorDividendYield": 3.41,
-      "balanceSheetSource": null,
-      "balanceSheetAsOf": null,
-      "climax": {
-        "level": null,
-        "label": null,
-        "note": null
-      },
-      "netNet": {
-        "level": null,
-        "label": null,
-        "note": null,
-        "checked": false
-      },
-      "lowPbr": {
-        "level": null,
-        "label": null,
-        "note": null,
-        "checked": true
-      },
-      "pbrHistoricalLow": {
-        "level": null,
-        "label": null,
-        "note": null,
-        "checked": true
-      },
-      "pbrMin": 2.55,
-      "pbrMinPeriod": "2025年2月",
-      "dividendPeak": {
-        "level": null,
-        "label": null,
-        "note": null
-      },
-      "dividendMaxYield": 3.48,
-      "dividendMaxPeriod": "2025年2月",
-      "dividendYenHistory": [
-        {
-          "period": "2019年2月",
-          "amount": 0
-        },
-        {
-          "period": "2020年2月",
-          "amount": 0
-        },
-        {
-          "period": "2021年2月",
-          "amount": 2
-        },
-        {
-          "period": "2022年2月",
-          "amount": 13
-        },
-        {
-          "period": "2023年2月",
-          "amount": 19
-        },
-        {
-          "period": "2024年2月",
-          "amount": 29
-        },
-        {
-          "period": "2025年2月",
-          "amount": 32
-        },
-        {
-          "period": "2026年2月",
-          "amount": 33
-        }
-      ],
-      "dividendStreakYears": 6,
-      "dividendStreakDirection": "up",
-      "hiddenGem": {
-        "level": null,
-        "label": null,
-        "note": null
-      },
-      "divFloor": {
-        "level": null,
-        "label": null,
-        "note": null
-      },
-      "squeeze": {
-        "level": null,
-        "label": null,
-        "note": null,
-        "checked": false
-      },
-      "institutionalShort": {
-        "level": "good",
-        "label": "機関の空売り縮小",
-        "checked": true,
-        "note": "機関投資家の空売り残高1.23%（直近90日で-1.44pt減少）。大口の買い戻しが進んでおり、踏み上げ的な反発の余地があります"
-      },
-      "institutionalShortPct": 1.23,
-      "institutionalShortAsOf": "2026-12-25",
-      "majorShareholder": {
-        "level": null,
-        "label": null,
-        "note": null,
-        "checked": true
-      },
-      "majorShareholderTop1Pct": 27.94,
-      "majorShareholderAsOf": "2026/08",
-      "sectorLag": {
-        "level": "warn",
-        "label": "中立",
-        "note": "業種-0.94%"
-      },
-      "sectorRotation": {
-        "level": null,
-        "label": null,
-        "note": null
-      },
-      "marginOverhang": {
-        "level": "bad",
-        "label": "信用過多",
-        "checked": true,
-        "note": "信用倍率35.54倍・買い方の含み益が積み上がっており、上昇時に利益確定売りに押されて上値が重くなりやすい状態です"
-      },
-      "buyingDemand": {
-        "level": null,
-        "label": null,
-        "note": null,
-        "checked": false
-      },
-      "receivablesAnomaly": {
-        "level": null,
-        "label": null,
-        "note": null,
-        "checked": false
-      },
-      "retailExpectation": {
-        "level": null,
-        "label": "未織り込み",
-        "checked": true,
-        "note": "1ヶ月-10.3%(1週間-1.4%) / 信用買い残4週比N/A(前週比N/A) / 3ヶ月高値圏位置18% / 決算まで17日。株価・信用買い残ともに大きな動きが無く、好材料への期待はまだ株価に織り込まれていません"
-      },
-      "progressStreak": {
-        "level": "good",
-        "label": "進捗率が加速中",
-        "checked": true,
-        "profitYoyPct": 38.8,
-        "note": "同じ時期（対通期進捗率）の進捗率が2年連続で上昇しています（24.03-08:26.1%→25.03-08:42.8%→26.03-08:55.4%）。業績の上振れ基調が続いており、次の決算でも好材料が出る可能性があります（経常利益は前年同期比+38.8%）"
-      },
-      "dividendPotential": {
-        "level": null,
-        "label": null,
-        "note": null,
-        "checked": false
-      },
-      "hiddenAsset": {
-        "level": null,
-        "label": null,
-        "note": null,
-        "checked": false
-      },
-      "creditFloat": {
-        "level": null,
-        "label": null,
-        "note": null,
-        "checked": false
-      },
-      "creditSupplyQuality": {
-        "level": null,
-        "pattern": null,
-        "buyBalance": null,
-        "buyBalancePrior": null,
-        "buyChangePct": null,
-        "sellBalance": null,
-        "sellBalancePrior": null,
-        "sellChangePct": null,
-        "creditRatio": 35.54,
-        "buyPressureDays": null,
-        "buyPressureValueDays": null,
-        "priceChangePct": -1.4,
-        "avgVolumeRatio": 0.9,
-        "lowBreakBuyBuildUp": false,
-        "bounceQuality": null,
-        "creditAsOf": null,
-        "creditDataAgeDays": null,
-        "isStale": false,
-        "expectedIntervalDays": null,
-        "checked": false,
-        "reasonCodes": []
-      },
-      "creditSupplyTimeline": {
-        "checked": false,
-        "points": [],
-        "latestDate": null,
-        "pending": false,
-        "tags": []
-      },
-      "consensusTrap": {
-        "level": "warn",
-        "label": "中立",
-        "checked": true,
-        "note": "コンセンサス比-4.9%"
-      },
-      "repricingLag": {
-        "score": 62.5,
-        "zone": "pre_move",
-        "breakdown": {
-          "untapped": 20.5,
-          "improvement": 17.5,
-          "valuation": 10,
-          "growth": 7.5,
-          "catalyst": 0,
-          "event": 7
-        },
-        "checked": true,
-        "alreadyMovedStrict": false,
-        "return1m": -10.3,
-        "return3m": 3.3,
-        "sectorReturn1m": -11,
-        "priceLevelPct": 18,
-        "revenueGrowthPct": null,
-        "profitGrowthPct": 38.8,
-        "per": 17,
-        "sectorPer": 18.8,
-        "psr": null,
-        "hasCatalyst": false,
-        "daysToEarnings": 17,
-        "progressStreak": {
-          "level": "good",
-          "label": "進捗率が加速中",
-          "checked": true,
-          "profitYoyPct": 38.8,
-          "note": "同じ時期（対通期進捗率）の進捗率が2年連続で上昇しています（24.03-08:26.1%→25.03-08:42.8%→26.03-08:55.4%）。業績の上振れ基調が続いており、次の決算でも好材料が出る可能性があります（経常利益は前年同期比+38.8%）"
-        },
-        "repricingGap": 15.3
-      },
-      "buyScore": {
-        "score": 43,
-        "confidence": 100,
-        "detail": {
-          "expectedReturn": {
-            "value": 41,
-            "note": "既存SCORE(素点)を流用"
-          },
-          "unpriced": {
-            "value": 62.5,
-            "note": "妙味スコア62.5/100（zone:pre_move）"
-          },
-          "surprise": {
-            "value": 50,
-            "note": "コンセンサス比-4.9%"
-          },
-          "timing": {
-            "value": 100,
-            "note": "決算まで17日"
-          },
-          "quality": {
-            "value": 0,
-            "note": "下値・割安系シグナル0/2件該当"
-          }
-        },
-        "coverageScore": 53,
-        "signalScore": 53,
-        "dataCoverage": 100,
-        "ruleCoverage": {
-          "known": 5,
-          "total": 5
-        },
-        "rawScoreBeforeRisk": 53,
-        "riskPenalty": 10
-      },
-      "scoreInvariantOk": true,
-      "bucket": "NEAR"
-    },
-    {
       "code": "2292",
       "name": "Ｓ Ｆｏｏｄｓ",
       "earningsDate": "2027-01-14",
       "earningsDateRaw": "2027/01/14",
       "earningsDateStatus": "confirmed",
       "earningsDateSource": "sbi_exchange",
-      "earningsDateRetrievedAt": "2026-12-28T13:10:23.080Z",
-      "daysLeft": 17,
+      "earningsDateRetrievedAt": "2026-12-28T22:00:11.814Z",
+      "daysLeft": 16,
       "quarter": "3Q",
       "q1Seasonality": {
         "years": [
@@ -3384,9 +3384,9 @@
       "pbr": 0.68,
       "marketCap": 92100,
       "roe": 7.28,
-      "sectorPer": 22.4,
-      "sectorPbr": 1.52,
-      "sectorDividendYield": 2.52,
+      "sectorPer": 22.5,
+      "sectorPbr": 1.53,
+      "sectorDividendYield": 2.51,
       "balanceSheetSource": null,
       "balanceSheetAsOf": null,
       "climax": {
@@ -3404,7 +3404,7 @@
         "level": "good",
         "label": "業種内で割安",
         "checked": true,
-        "note": "PBR0.68倍・業種平均1.52倍の44.7%。業種内で相対的に割安な水準です"
+        "note": "PBR0.68倍・業種平均1.53倍の44.4%。業種内で相対的に割安な水準です"
       },
       "pbrHistoricalLow": {
         "level": "good",
@@ -3549,7 +3549,7 @@
         "level": null,
         "label": "未織り込み",
         "checked": true,
-        "note": "1ヶ月+5.5%(1週間+3.6%) / 信用買い残4週比N/A(前週比N/A) / 3ヶ月高値圏位置93.5% / 決算まで17日。株価・信用買い残ともに大きな動きが無く、好材料への期待はまだ株価に織り込まれていません"
+        "note": "1ヶ月+5.5%(1週間+3.6%) / 信用買い残4週比N/A(前週比N/A) / 3ヶ月高値圏位置93.5% / 決算まで16日。株価・信用買い残ともに大きな動きが無く、好材料への期待はまだ株価に織り込まれていません"
       },
       "progressStreak": {
         "level": null,
@@ -3626,15 +3626,15 @@
         "alreadyMovedStrict": false,
         "return1m": 5.5,
         "return3m": 6.3,
-        "sectorReturn1m": -10.8,
+        "sectorReturn1m": -10.9,
         "priceLevelPct": 93.5,
         "revenueGrowthPct": 6.2,
         "profitGrowthPct": 24.2,
         "per": 13.9,
-        "sectorPer": 22.4,
+        "sectorPer": 22.5,
         "psr": 0.19499822151459206,
         "hasCatalyst": false,
-        "daysToEarnings": 17,
+        "daysToEarnings": 16,
         "progressStreak": {
           "level": null,
           "label": null,
@@ -3661,7 +3661,7 @@
           },
           "timing": {
             "value": 100,
-            "note": "決算まで17日"
+            "note": "決算まで16日"
           },
           "quality": {
             "value": 100,
@@ -3688,8 +3688,8 @@
       "earningsDateRaw": "2027/01/13",
       "earningsDateStatus": "confirmed",
       "earningsDateSource": "sbi_exchange",
-      "earningsDateRetrievedAt": "2026-12-28T13:10:23.080Z",
-      "daysLeft": 16,
+      "earningsDateRetrievedAt": "2026-12-28T22:00:11.814Z",
+      "daysLeft": 15,
       "quarter": "本決算",
       "q1Seasonality": null,
       "estimateProfit": 1130,
@@ -3774,9 +3774,9 @@
       "pbr": 5.94,
       "marketCap": 48900,
       "roe": 19.46,
-      "sectorPer": 25.1,
-      "sectorPbr": 3.18,
-      "sectorDividendYield": 2.88,
+      "sectorPer": 25.2,
+      "sectorPbr": 3.19,
+      "sectorDividendYield": 2.87,
       "balanceSheetSource": null,
       "balanceSheetAsOf": null,
       "climax": {
@@ -3891,7 +3891,7 @@
         "level": "warn",
         "label": "期待織り込みの兆し",
         "checked": true,
-        "note": "1ヶ月+9.4%(1週間-0.6%) / 信用買い残4週比N/A(前週比N/A) / 3ヶ月高値圏位置14.9% / 決算まで16日。株価は上昇していますが信用買い残は伴っておらず、個人投資家主体の織り込みとは言い切れません（大口・機関投資家主導の値動きの可能性があります）"
+        "note": "1ヶ月+9.4%(1週間-0.6%) / 信用買い残4週比N/A(前週比N/A) / 3ヶ月高値圏位置14.9% / 決算まで15日。株価は上昇していますが信用買い残は伴っておらず、個人投資家主体の織り込みとは言い切れません（大口・機関投資家主導の値動きの可能性があります）"
       },
       "progressStreak": {
         "level": null,
@@ -3968,22 +3968,22 @@
         "alreadyMovedStrict": false,
         "return1m": 9.4,
         "return3m": -29.6,
-        "sectorReturn1m": -12.8,
+        "sectorReturn1m": -13.7,
         "priceLevelPct": 14.9,
         "revenueGrowthPct": null,
         "profitGrowthPct": 517.3,
         "per": 40,
-        "sectorPer": 25.1,
+        "sectorPer": 25.2,
         "psr": null,
         "hasCatalyst": false,
-        "daysToEarnings": 16,
+        "daysToEarnings": 15,
         "progressStreak": {
           "level": null,
           "label": null,
           "note": null,
           "checked": true
         },
-        "repricingGap": 66.2
+        "repricingGap": 65.4
       },
       "buyScore": {
         "score": 46,
@@ -4003,7 +4003,7 @@
           },
           "timing": {
             "value": 100,
-            "note": "決算まで16日"
+            "note": "決算まで15日"
           },
           "quality": {
             "value": 0,
@@ -4030,8 +4030,8 @@
       "earningsDateRaw": "2027/01/13",
       "earningsDateStatus": "confirmed",
       "earningsDateSource": "sbi_exchange",
-      "earningsDateRetrievedAt": "2026-12-28T13:10:23.080Z",
-      "daysLeft": 16,
+      "earningsDateRetrievedAt": "2026-12-28T22:00:11.814Z",
+      "daysLeft": 15,
       "quarter": "中間 決算",
       "q1Seasonality": {
         "years": [
@@ -4261,7 +4261,7 @@
         "level": null,
         "label": "未織り込み",
         "checked": true,
-        "note": "1ヶ月+6%(1週間+3%) / 信用買い残4週比N/A(前週比N/A) / 3ヶ月高値圏位置26.1% / 決算まで16日。株価・信用買い残ともに大きな動きが無く、好材料への期待はまだ株価に織り込まれていません"
+        "note": "1ヶ月+6%(1週間+3%) / 信用買い残4週比N/A(前週比N/A) / 3ヶ月高値圏位置26.1% / 決算まで15日。株価・信用買い残ともに大きな動きが無く、好材料への期待はまだ株価に織り込まれていません"
       },
       "progressStreak": {
         "level": null,
@@ -4338,7 +4338,7 @@
         "alreadyMovedStrict": false,
         "return1m": 6,
         "return3m": -15.1,
-        "sectorReturn1m": 0,
+        "sectorReturn1m": -0.4,
         "priceLevelPct": 26.1,
         "revenueGrowthPct": null,
         "profitGrowthPct": -65.6,
@@ -4346,14 +4346,14 @@
         "sectorPer": 66.3,
         "psr": null,
         "hasCatalyst": false,
-        "daysToEarnings": 16,
+        "daysToEarnings": 15,
         "progressStreak": {
           "level": null,
           "label": null,
           "note": null,
           "checked": true
         },
-        "repricingGap": -28.7
+        "repricingGap": -29
       },
       "buyScore": {
         "score": 62,
@@ -4373,7 +4373,7 @@
           },
           "timing": {
             "value": 100,
-            "note": "決算まで16日"
+            "note": "決算まで15日"
           },
           "quality": {
             "value": 100,
@@ -4398,8 +4398,8 @@
       "earningsDateRaw": "2027/01/08",
       "earningsDateStatus": "confirmed",
       "earningsDateSource": "sbi_exchange",
-      "earningsDateRetrievedAt": "2026-12-28T13:10:23.080Z",
-      "daysLeft": 11,
+      "earningsDateRetrievedAt": "2026-12-28T22:00:11.814Z",
+      "daysLeft": 10,
       "quarter": "1Q",
       "q1Seasonality": {
         "years": [
@@ -4633,7 +4633,7 @@
         "level": null,
         "label": "未織り込み",
         "checked": true,
-        "note": "1ヶ月+2%(1週間+1.1%) / 信用買い残4週比N/A(前週比N/A) / 3ヶ月高値圏位置15.3% / 決算まで11日。株価・信用買い残ともに大きな動きが無く、好材料への期待はまだ株価に織り込まれていません"
+        "note": "1ヶ月+2%(1週間+1.1%) / 信用買い残4週比N/A(前週比N/A) / 3ヶ月高値圏位置15.3% / 決算まで10日。株価・信用買い残ともに大きな動きが無く、好材料への期待はまだ株価に織り込まれていません"
       },
       "progressStreak": {
         "level": null,
@@ -4710,7 +4710,7 @@
         "alreadyMovedStrict": false,
         "return1m": 2,
         "return3m": -7.7,
-        "sectorReturn1m": -11,
+        "sectorReturn1m": -12.7,
         "priceLevelPct": 15.3,
         "revenueGrowthPct": 15.9,
         "profitGrowthPct": null,
@@ -4718,14 +4718,14 @@
         "sectorPer": 18.8,
         "psr": 1.047250656086367,
         "hasCatalyst": false,
-        "daysToEarnings": 11,
+        "daysToEarnings": 10,
         "progressStreak": {
           "level": null,
           "label": null,
           "note": null,
           "checked": false
         },
-        "repricingGap": -4.3
+        "repricingGap": -5.7
       },
       "buyScore": {
         "score": 44,
@@ -4745,7 +4745,7 @@
           },
           "timing": {
             "value": 40,
-            "note": "決算まで11日"
+            "note": "決算まで10日"
           },
           "quality": {
             "value": 50,
@@ -4770,8 +4770,8 @@
       "earningsDateRaw": "2027/01/12",
       "earningsDateStatus": "confirmed",
       "earningsDateSource": "sbi_exchange",
-      "earningsDateRetrievedAt": "2026-12-28T13:10:23.080Z",
-      "daysLeft": 15,
+      "earningsDateRetrievedAt": "2026-12-28T22:00:11.814Z",
+      "daysLeft": 14,
       "quarter": "1Q",
       "q1Seasonality": {
         "years": [
@@ -5005,7 +5005,7 @@
         "level": null,
         "label": "未織り込み",
         "checked": true,
-        "note": "1ヶ月-2.8%(1週間+0.2%) / 信用買い残4週比N/A(前週比N/A) / 3ヶ月高値圏位置62.4% / 決算まで15日。株価・信用買い残ともに大きな動きが無く、好材料への期待はまだ株価に織り込まれていません"
+        "note": "1ヶ月-2.8%(1週間+0.2%) / 信用買い残4週比N/A(前週比N/A) / 3ヶ月高値圏位置62.4% / 決算まで14日。株価・信用買い残ともに大きな動きが無く、好材料への期待はまだ株価に織り込まれていません"
       },
       "progressStreak": {
         "level": null,
@@ -5068,7 +5068,7 @@
         "note": "コンセンサス比-1%"
       },
       "repricingLag": {
-        "score": 39.4,
+        "score": 42.4,
         "zone": "early_move",
         "breakdown": {
           "untapped": 9.4,
@@ -5076,13 +5076,13 @@
           "valuation": 10,
           "growth": 5,
           "catalyst": 0,
-          "event": 7
+          "event": 10
         },
         "checked": true,
         "alreadyMovedStrict": false,
         "return1m": -2.8,
         "return3m": 15.5,
-        "sectorReturn1m": -11,
+        "sectorReturn1m": -12.7,
         "priceLevelPct": 62.4,
         "revenueGrowthPct": 15.5,
         "profitGrowthPct": null,
@@ -5090,14 +5090,14 @@
         "sectorPer": 18.8,
         "psr": 2.2011201511973635,
         "hasCatalyst": false,
-        "daysToEarnings": 15,
+        "daysToEarnings": 14,
         "progressStreak": {
           "level": null,
           "label": null,
           "note": null,
           "checked": false
         },
-        "repricingGap": -0.2
+        "repricingGap": -0.8
       },
       "buyScore": {
         "score": 38,
@@ -5108,8 +5108,8 @@
             "note": "既存SCORE(素点)を流用"
           },
           "unpriced": {
-            "value": 39.4,
-            "note": "妙味スコア39.4/100（zone:early_move）"
+            "value": 42.4,
+            "note": "妙味スコア42.4/100（zone:early_move）"
           },
           "surprise": {
             "value": 50,
@@ -5117,7 +5117,7 @@
           },
           "timing": {
             "value": 100,
-            "note": "決算まで15日"
+            "note": "決算まで14日"
           },
           "quality": {
             "value": 50,
@@ -5144,8 +5144,8 @@
       "earningsDateRaw": "2027/01/14",
       "earningsDateStatus": "confirmed",
       "earningsDateSource": "sbi_exchange",
-      "earningsDateRetrievedAt": "2026-12-28T13:10:23.080Z",
-      "daysLeft": 17,
+      "earningsDateRetrievedAt": "2026-12-28T22:00:11.814Z",
+      "daysLeft": 16,
       "quarter": "1Q",
       "q1Seasonality": null,
       "estimateProfit": 880000,
@@ -5363,7 +5363,7 @@
         "level": null,
         "label": "未織り込み",
         "checked": true,
-        "note": "1ヶ月-11.2%(1週間-2.8%) / 信用買い残4週比N/A(前週比N/A) / 3ヶ月高値圏位置25.3% / 決算まで17日。株価・信用買い残ともに大きな動きが無く、好材料への期待はまだ株価に織り込まれていません"
+        "note": "1ヶ月-11.2%(1週間-2.8%) / 信用買い残4週比N/A(前週比N/A) / 3ヶ月高値圏位置25.3% / 決算まで16日。株価・信用買い残ともに大きな動きが無く、好材料への期待はまだ株価に織り込まれていません"
       },
       "progressStreak": {
         "level": null,
@@ -5440,7 +5440,7 @@
         "alreadyMovedStrict": false,
         "return1m": -11.2,
         "return3m": 6.4,
-        "sectorReturn1m": 0,
+        "sectorReturn1m": -0.4,
         "priceLevelPct": 25.3,
         "revenueGrowthPct": 16.6,
         "profitGrowthPct": null,
@@ -5448,14 +5448,14 @@
         "sectorPer": 66.3,
         "psr": 0.006105885644835771,
         "hasCatalyst": false,
-        "daysToEarnings": 17,
+        "daysToEarnings": 16,
         "progressStreak": {
           "level": null,
           "label": null,
           "note": null,
           "checked": false
         },
-        "repricingGap": 14.6
+        "repricingGap": 14.3
       },
       "buyScore": {
         "score": 46,
@@ -5475,7 +5475,7 @@
           },
           "timing": {
             "value": 100,
-            "note": "決算まで17日"
+            "note": "決算まで16日"
           },
           "quality": {
             "value": 0,
@@ -5500,8 +5500,8 @@
       "earningsDateRaw": "2027/01/14",
       "earningsDateStatus": "confirmed",
       "earningsDateSource": "sbi_exchange",
-      "earningsDateRetrievedAt": "2026-12-28T13:10:23.080Z",
-      "daysLeft": 17,
+      "earningsDateRetrievedAt": "2026-12-28T22:00:11.814Z",
+      "daysLeft": 16,
       "quarter": "中間 決算",
       "q1Seasonality": null,
       "estimateProfit": 4830,
@@ -5695,7 +5695,7 @@
         "level": null,
         "label": "未織り込み",
         "checked": true,
-        "note": "1ヶ月+2.9%(1週間-1.4%) / 信用買い残4週比N/A(前週比N/A) / 3ヶ月高値圏位置23.9% / 決算まで17日。株価・信用買い残ともに大きな動きが無く、好材料への期待はまだ株価に織り込まれていません"
+        "note": "1ヶ月+2.9%(1週間-1.4%) / 信用買い残4週比N/A(前週比N/A) / 3ヶ月高値圏位置23.9% / 決算まで16日。株価・信用買い残ともに大きな動きが無く、好材料への期待はまだ株価に織り込まれていません"
       },
       "progressStreak": {
         "level": null,
@@ -5772,7 +5772,7 @@
         "alreadyMovedStrict": false,
         "return1m": 2.9,
         "return3m": -12.8,
-        "sectorReturn1m": -11,
+        "sectorReturn1m": -12.7,
         "priceLevelPct": 23.9,
         "revenueGrowthPct": null,
         "profitGrowthPct": null,
@@ -5780,7 +5780,7 @@
         "sectorPer": 18.8,
         "psr": null,
         "hasCatalyst": false,
-        "daysToEarnings": 17,
+        "daysToEarnings": 16,
         "progressStreak": {
           "level": null,
           "label": null,
@@ -5804,7 +5804,7 @@
           },
           "timing": {
             "value": 100,
-            "note": "決算まで17日"
+            "note": "決算まで16日"
           },
           "quality": {
             "value": 50,
