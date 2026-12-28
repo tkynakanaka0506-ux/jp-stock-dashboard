@@ -20,8 +20,8 @@ GitHub Actionsでの取得は、データ元の株探がGitHubのサーバーを
 
 - 設定・やり直し: `powershell -ExecutionPolicy Bypass -File windows\setup.ps1`（やめるときは `-Uninstall`）
 - 結果の確認: `node auto_update.mjs --status`、記録は `%LOCALAPPDATA%\stock-dashboard\logs`
-- 朝のDailyが失敗・中断・見送りになったら、`daily_retry.mjs`が30分以上おいてやり直す（1日3回まで。
-  場中は10分おきの更新を優先し、7:30〜9:00と15:50〜21:00だけ）。株探に断られた日はやり直さない
+- 朝のDailyが失敗・中断・見送りになったら、`daily_retry.mjs`が30分以上おいてやり直す（平日1日分につき3回まで）。
+  場中と、7:00の回の直前(5:00〜7:30)は始めない。夜や土日でも、パソコンがついていれば補う。株探に断られた日はやり直さない
 - 平日の正午を過ぎてもその日の更新が届かないと、jp-news-dashboardの`timer.yml`がIssueを作り、
   GitHubからメールが届く。更新が戻ると自動で閉じる
 - 場中は10分おき。GitHub Pagesの公開回数の目安（1時間10回）に収めるため

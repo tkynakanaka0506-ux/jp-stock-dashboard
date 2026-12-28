@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { finishDaily, isRefused, readDaily, retryDaily, retryReason, startDaily } from '../daily_retry.mjs';
+import { finishDaily, isRefused, pageUpdatedAt, readDaily, retryDaily, retryReason, startDaily, targetDate } from '../daily_retry.mjs';
 import { isUpdating } from '../auto_update.mjs';
 
 const at = (s) => new Date(`${s}+09:00`);
@@ -24,12 +24,29 @@ test('途中で電源が切れた・場中の更新と重なって見送られ�
 
 test('終わっている・動いている・3回動かした・取得元に断られたときは、やり直さない', () => {
   const now = at(`${DAY}T16:00:00`);
-  for (const r of [{ ...failed, ok: true }, { ...failed, attempts: 3 }, { ...failed, refused: true }, null]) assert.equal(retryReason(now, r, false), null);
+  for (const r of [{ ...failed, ok: true }, { ...failed, attempts: 3 }, { ...failed, refused: true }]) assert.equal(retryReason(now, r, false), null);
   assert.equal(retryReason(now, failed, true), null);
 });
 
-test('場中・夜中・土日は、全銘柄の更新を始めない', () => {
-  for (const t of [`${DAY}T10:00:00`, `${DAY}T15:30:00`, `${DAY}T22:00:00`, `${DAY}T06:30:00`, '2026-12-27T16:00:00']) assert.equal(retryReason(at(t), failed, false), null, t);
+test('場中と、7:00の回の直前は、全銘柄の更新を始めない', () => {
+  for (const t of [`${DAY}T10:00:00`, `${DAY}T15:30:00`, `${DAY}T06:30:00`]) assert.equal(retryReason(at(t), { ...failed, date: '2026-12-24' }, false), null, t);
+});
+
+// 実測(2026-12-27): 15:39に1600/3111で止まり、翌日の夜にパソコンをつけるまで何も動かなかった
+test('パソコンを夜や土日につけたときも、直近の平日の分を補う', () => {
+  assert.match(retryReason(at(`${DAY}T22:00:00`), { ...failed, ok: null }, false), /途中/);
+  assert.match(retryReason(at(`${DAY}T22:00:00`), { ...failed, date: '2026-12-25', ok: null }, false), /2026-12-28の分/);
+  assert.match(retryReason(at('2026-12-27T16:00:00'), { ...failed, date: '2026-12-24', ok: true }, false), /2026-12-25の分/);
+  assert.equal(retryReason(at('2026-12-27T16:00:00'), { ...failed, date: '2026-12-25', ok: true }, false), null);
+  assert.equal(targetDate(at(`${DAY}T06:59:00`)), '2026-12-25');
+  assert.equal(targetDate(at(`${DAY}T07:00:00`)), DAY);
+});
+
+test('記録がまだ無いときは、ページの更新時刻で判断する。読めなければ動かさない', () => {
+  const now = at(`${DAY}T22:00:00`);
+  assert.match(retryReason(now, null, false, pageUpdatedAt('更新 2026/12/16 21:16:59 ·')), /まだ動いていません/);
+  assert.equal(retryReason(now, null, false, pageUpdatedAt('更新 2026/12/28 9:10:00 ·')), null);
+  assert.equal(retryReason(now, null, false, pageUpdatedAt('壊れたページ')), null);
 });
 
 test('株探に断られたことを記録から読み取る（制限を無視して取りに行かない）', () => {

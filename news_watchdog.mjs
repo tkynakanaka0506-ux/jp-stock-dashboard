@@ -45,7 +45,7 @@ async function main() {
     console.log(s);
   };
   // 朝の全銘柄更新が終わっていなければ、やり直す(ニュースの確認とは別。どちらかが失敗しても続ける)
-  if (!process.argv.includes('--dry-run')) retryDaily({ dir, running: isUpdating(dir), log });
+  if (!process.argv.includes('--dry-run')) retryDaily({ dir, running: isUpdating(dir), log, page: () => fs.readFileSync(new URL('./index.html', import.meta.url), 'utf8') });
   let age;
   try {
     const res = await fetch(`${NEWS_URL}?t=${Date.now()}`, { signal: AbortSignal.timeout(20000) });
