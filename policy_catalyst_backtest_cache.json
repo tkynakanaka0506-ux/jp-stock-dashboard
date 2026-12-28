@@ -25,5 +25,32 @@
         "exposure": null
       }
     }
+  },
+  "2026-12-28": {
+    "9983|yen_weak-20260920-01": {
+      "date": "2026-12-28",
+      "eventId": "yen_weak-20260920-01",
+      "code": "9983",
+      "name": "ファーストリテイリング",
+      "theme": "円安進行",
+      "direction": "negative",
+      "price": 75420,
+      "policyImpactScore": 44,
+      "buyScore": 46,
+      "buyConfidence": 100,
+      "expectationScore": 15,
+      "earningsSurpriseScore": 45,
+      "unpriced": 53.7,
+      "timing": 100,
+      "risk": "LOW",
+      "policyCatalystScore": 48,
+      "policyCatalystConfidence": 70,
+      "policyCatalystParts": {
+        "policy": 44,
+        "unpriced": 53.7,
+        "timing": null,
+        "exposure": null
+      }
+    }
   }
 }

@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-16",
-  "universe": 2883,
-  "stage2": 171,
+  "date": "2026-12-28",
+  "universe": 3097,
+  "stage2": 287,
   "matched": 0,
   "dropped": 0,
   "results": [],
@@ -9,17 +9,9 @@
     {
       "code": "3558",
       "name": "ジェイドグループ",
-      "price": 1359,
-      "changePct": -0.66,
+      "price": 1418,
+      "changePct": 0.07,
       "closes": [
-        1462,
-        1425,
-        1347,
-        1364,
-        1358,
-        1366,
-        1419,
-        1414,
         1411,
         1407,
         1415,
@@ -31,10 +23,18 @@
         1332,
         1378,
         1368,
-        1359
+        1359,
+        1384,
+        1367,
+        1418,
+        1413,
+        1424,
+        1430,
+        1417,
+        1418
       ],
       "market": "東証Ｇ",
-      "marketCap": 15600,
+      "marketCap": 16300,
       "progressStreak": {
         "level": "good",
         "label": "進捗率が加速中",
@@ -52,7 +52,7 @@
         "level": null,
         "label": null,
         "note": null,
-        "checked": true
+        "checked": false
       },
       "receivablesAnomaly": {
         "level": null,
@@ -87,17 +87,9 @@
     {
       "code": "4395",
       "name": "Ｇ－アクリート",
-      "price": 846,
-      "changePct": -2.65,
+      "price": 1412,
+      "changePct": 26.98,
       "closes": [
-        561,
-        576,
-        530,
-        550,
-        522,
-        528,
-        540,
-        561,
         600,
         608,
         708,
@@ -109,10 +101,18 @@
         762,
         769,
         869,
-        846
+        846,
+        840,
+        902,
+        999,
+        985,
+        939,
+        962,
+        1112,
+        1412
       ],
       "market": "東証Ｇ",
-      "marketCap": 6680,
+      "marketCap": 11100,
       "progressStreak": {
         "level": "good",
         "label": "進捗率が加速中",
@@ -124,13 +124,13 @@
         "level": null,
         "label": null,
         "note": null,
-        "checked": true
+        "checked": false
       },
       "hiddenAsset": {
         "level": null,
         "label": null,
         "note": null,
-        "checked": true
+        "checked": false
       },
       "receivablesAnomaly": {
         "level": null,
@@ -165,17 +165,9 @@
     {
       "code": "4498",
       "name": "サイバートラスト",
-      "price": 2034,
-      "changePct": -4.69,
+      "price": 3385,
+      "changePct": -0.44,
       "closes": [
-        1697,
-        1690,
-        1590,
-        1546,
-        1574,
-        1610,
-        1665,
-        1589,
         1572,
         1552,
         1790,
@@ -187,10 +179,18 @@
         2073,
         1979,
         2134,
-        2034
+        2034,
+        2052,
+        2325,
+        2726,
+        3070,
+        2600,
+        2900,
+        3400,
+        3385
       ],
       "market": "東証Ｇ",
-      "marketCap": 34100,
+      "marketCap": 56900,
       "progressStreak": {
         "level": "good",
         "label": "進捗率が加速中",
@@ -202,13 +202,13 @@
         "level": null,
         "label": null,
         "note": null,
-        "checked": true
+        "checked": false
       },
       "hiddenAsset": {
         "level": null,
         "label": null,
         "note": null,
-        "checked": true
+        "checked": false
       },
       "receivablesAnomaly": {
         "level": null,
@@ -241,200 +241,202 @@
       "opMarginImproving": null
     },
     {
-      "code": "5574",
-      "name": "ＡＢＥＪＡ",
-      "price": 1611,
-      "changePct": 1.51,
+      "code": "9204",
+      "name": "Ｇ－スカイマーク",
+      "price": 538,
+      "changePct": -2.36,
       "closes": [
-        1850,
-        1843,
-        1690,
-        1755,
-        1621,
-        1633,
-        1756,
-        1751,
-        1738,
-        1740,
-        1793,
-        1700,
-        1614,
-        1662,
-        1656,
-        1670,
-        1579,
-        1606,
-        1587,
-        1611
-      ],
-      "market": "東証Ｇ",
-      "marketCap": 16500,
-      "progressStreak": {
-        "level": null,
-        "label": null,
-        "note": null,
-        "checked": false
-      },
-      "dividendPotential": {
-        "level": null,
-        "label": null,
-        "note": null,
-        "checked": false
-      },
-      "hiddenAsset": {
-        "level": null,
-        "label": null,
-        "note": null,
-        "checked": true
-      },
-      "receivablesAnomaly": {
-        "level": "bad",
-        "label": "売掛金急増",
-        "checked": true,
-        "note": "売上高+27.7%に対し売上債権+83%（売上の3倍のペース）。回収サイクルの長期化や押し込み販売の懸念があります。"
-      },
-      "revenueGrowthPct": 27.7,
-      "growthAcceleration": {
-        "level": null,
-        "label": null,
-        "note": null,
-        "checked": true,
-        "score": 15
-      },
-      "themeMatch": {
-        "level": null,
-        "label": null,
-        "note": null,
-        "checked": true
-      },
-      "growthAnomalyCaution": {
-        "level": null,
-        "label": null,
-        "note": null,
-        "checked": false,
-        "reasonCodes": []
-      },
-      "grossMarginImproving": false,
-      "opMarginImproving": true
-    },
-    {
-      "code": "6255",
-      "name": "Ｇ－ＮＰＣ",
-      "price": 572,
-      "changePct": 2.14,
-      "closes": [
-        627,
-        618,
+        577,
         584,
-        585,
-        562,
-        591,
-        637,
-        641,
-        630,
-        638,
-        651,
-        624,
-        617,
-        621,
-        603,
-        589,
+        569,
         563,
-        565,
-        560,
-        572
+        581,
+        573,
+        566,
+        578,
+        597,
+        603,
+        614,
+        612,
+        599,
+        508,
+        484,
+        494,
+        484,
+        512,
+        551,
+        538
       ],
       "market": "東証Ｇ",
-      "marketCap": 12600,
-      "progressStreak": {
-        "level": null,
-        "label": null,
-        "note": null,
-        "checked": false
-      },
-      "dividendPotential": {
-        "level": null,
-        "label": null,
-        "note": null,
-        "checked": true
-      },
-      "hiddenAsset": {
-        "level": null,
-        "label": null,
-        "note": null,
-        "checked": true
-      },
-      "receivablesAnomaly": {
-        "level": "warn",
-        "label": "売掛金急増（前受金増加）",
-        "checked": true,
-        "note": "売上高-37.3%に対し売上債権+109.7%。売上が伸びていないのに売掛金だけ膨らんでおり、回収遅延の懸念があります。一方で前受金が前期比+442.4%と増加しており、季節性・大型案件・M&A等による一時的な運転資本の増加や、需要の裏付けがある可能性があり、必ずしも粉飾等の悪材料とは限りません。"
-      },
-      "revenueGrowthPct": -37.3,
-      "growthAcceleration": {
-        "level": null,
-        "label": null,
-        "note": null,
-        "checked": true,
-        "score": 15
-      },
-      "themeMatch": {
-        "level": null,
-        "label": null,
-        "note": null,
-        "checked": true
-      },
-      "growthAnomalyCaution": {
-        "level": null,
-        "label": null,
-        "note": null,
-        "checked": false,
-        "reasonCodes": []
-      },
-      "grossMarginImproving": true,
-      "opMarginImproving": false
-    },
-    {
-      "code": "7685",
-      "name": "Ｇ－ＢＵＹＳＥＬＬ",
-      "price": 1868,
-      "changePct": -1.74,
-      "closes": [
-        2287,
-        2325,
-        2115,
-        2168,
-        2146,
-        2138,
-        2211,
-        2207,
-        2185,
-        2200,
-        2193,
-        2086,
-        2104,
-        2088,
-        2070,
-        2096,
-        1979,
-        2013,
-        1901,
-        1868
-      ],
-      "market": "東証Ｇ",
-      "marketCap": 115700,
+      "marketCap": 32500,
       "progressStreak": {
         "level": "good",
         "label": "進捗率が加速中",
         "checked": true,
-        "profitYoyPct": 81.8,
-        "note": "同じ時期（対通期進捗率）の進捗率が2年連続で上昇しています（24.01-09:78.1%→25.01-09:83.6%→26.01-09:84.8%）。業績の上振れ基調が続いており、次の決算でも好材料が出る可能性があります（経常利益は前年同期比+81.8%）"
+        "profitYoyPct": 140.3,
+        "note": "同じ時期（対通期進捗率）の進捗率が2年連続で上昇しています（24.04-09:12.5%→25.04-09:16.9%→26.04-09:147.5%）。業績の上振れ基調が続いており、次の決算でも好材料が出る可能性があります（経常利益は前年同期比+140.3%）"
       },
       "dividendPotential": {
         "level": null,
         "label": null,
         "note": null,
+        "checked": false
+      },
+      "hiddenAsset": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": false
+      },
+      "receivablesAnomaly": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": false
+      },
+      "revenueGrowthPct": 1.4,
+      "growthAcceleration": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": true,
+        "score": 0
+      },
+      "themeMatch": {
+        "level": null,
+        "label": null,
+        "note": null,
         "checked": true
+      },
+      "growthAnomalyCaution": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": false,
+        "reasonCodes": []
+      },
+      "grossMarginImproving": null,
+      "opMarginImproving": null
+    },
+    {
+      "code": "153A",
+      "name": "Ｇ－カウリス",
+      "price": 2853,
+      "changePct": -2.09,
+      "closes": [
+        2072,
+        2154,
+        2288,
+        2337,
+        2265,
+        2297,
+        2194,
+        2191,
+        2054,
+        2238,
+        2379,
+        2384,
+        2650,
+        2715,
+        3095,
+        3065,
+        2958,
+        2960,
+        2914,
+        2853
+      ],
+      "market": "東証Ｇ",
+      "marketCap": 18600,
+      "progressStreak": {
+        "level": "good",
+        "label": "進捗率が加速中",
+        "checked": true,
+        "profitYoyPct": 34.7,
+        "note": "同じ時期（対通期進捗率）の進捗率が2年連続で上昇しています（24.01-09:70.6%→25.01-09:80.4%→26.01-09:82.5%）。業績の上振れ基調が続いており、次の決算でも好材料が出る可能性があります（経常利益は前年同期比+34.7%）"
+      },
+      "dividendPotential": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": false
+      },
+      "hiddenAsset": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": false
+      },
+      "receivablesAnomaly": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": false
+      },
+      "revenueGrowthPct": 14.3,
+      "growthAcceleration": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": true,
+        "score": 0
+      },
+      "themeMatch": {
+        "level": "good",
+        "label": "テーマ性あり（サイバーセキュリティ・クラウドコンピューティング・SaaS）",
+        "checked": true,
+        "note": "手動で選定したテーマページ一覧（サイバーセキュリティ・クラウドコンピューティング・SaaS）に掲載されている銘柄です。自動発見ではなく決め打ちのテーマ一覧との照合のため、このリストに無いテーマは拾えません"
+      },
+      "growthAnomalyCaution": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": false,
+        "reasonCodes": []
+      },
+      "grossMarginImproving": null,
+      "opMarginImproving": null
+    },
+    {
+      "code": "147A",
+      "name": "Ｇ－ソラコム",
+      "price": 1170,
+      "changePct": -0.93,
+      "closes": [
+        1083,
+        1040,
+        1052,
+        1051,
+        1051,
+        1062,
+        1070,
+        1064,
+        1018,
+        1008,
+        1030,
+        1070,
+        1108,
+        1093,
+        1124,
+        1114,
+        1121,
+        1172,
+        1181,
+        1170
+      ],
+      "market": "東証Ｇ",
+      "marketCap": 53800,
+      "progressStreak": {
+        "level": "good",
+        "label": "進捗率が加速中",
+        "checked": true,
+        "profitYoyPct": 171.7,
+        "note": "同じ時期（対通期進捗率）の進捗率が2年連続で上昇しています（24.04-09:16%→25.04-09:34.7%→26.04-09:68.3%）。業績の上振れ基調が続いており、次の決算でも好材料が出る可能性があります（経常利益は前年同期比+171.7%）"
+      },
+      "dividendPotential": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": false
       },
       "hiddenAsset": {
         "level": null,
@@ -457,10 +459,10 @@
         "score": null
       },
       "themeMatch": {
-        "level": null,
-        "label": null,
-        "note": null,
-        "checked": true
+        "level": "good",
+        "label": "テーマ性あり（サイバーセキュリティ・生成AI・人工知能・AIエージェント・フィジカルAI・5G・クラウドコンピューティング）",
+        "checked": true,
+        "note": "手動で選定したテーマページ一覧（サイバーセキュリティ・生成AI・人工知能・AIエージェント・フィジカルAI・5G・クラウドコンピューティング）に掲載されている銘柄です。自動発見ではなく決め打ちのテーマ一覧との照合のため、このリストに無いテーマは拾えません"
       },
       "growthAnomalyCaution": {
         "level": null,
@@ -475,19 +477,126 @@
   ],
   "tenbaggerCandidatesA": [
     {
+      "code": "3556",
+      "name": "Ｇ－リネットジャパン",
+      "price": 929,
+      "changePct": 2.88,
+      "closes": [
+        855,
+        876,
+        885,
+        900,
+        851,
+        854,
+        844,
+        858,
+        841,
+        854,
+        850,
+        827,
+        817,
+        811,
+        837,
+        840,
+        841,
+        861,
+        903,
+        929
+      ],
+      "market": "東証Ｇ",
+      "marketCap": 16400,
+      "revenueGrowthPct": 46.2,
+      "tier": "A",
+      "tenbagger": {
+        "level": "good",
+        "label": "テンバガー候補",
+        "checked": true,
+        "note": "時価総額が16,400百万円（上限30,000百万円以下）と小さく、売上高成長率が前年同期比+46.2%と高水準です。小型のうちに成長を捉えられれば大きなリターンが狙えますが、その分値動きも荒く、成長の失速リスクも大きい点に注意してください"
+      },
+      "repricingLag": {
+        "score": 37.8,
+        "zone": "early_move",
+        "breakdown": {
+          "untapped": 7.8,
+          "improvement": 12.5,
+          "valuation": 10,
+          "growth": 7.5,
+          "catalyst": 0,
+          "event": 0
+        },
+        "checked": true,
+        "alreadyMovedStrict": false,
+        "repricingGap": 4.3
+      },
+      "hasCatalyst": false,
+      "growthAcceleration": {
+        "level": "good",
+        "label": "成長が加速",
+        "checked": true,
+        "score": 100,
+        "note": "売上高成長率が前期の-10.8%から今期は+46.2%に加速しています"
+      },
+      "breakoutVolume": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": true
+      },
+      "floatSqueeze": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": true
+      },
+      "aggressiveInvestment": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": false
+      },
+      "themeMatch": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": true
+      },
+      "diamond": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": true
+      },
+      "realizability": 45,
+      "growthPotential": 100,
+      "deficitGrowth": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": false
+      },
+      "operatingCf": null,
+      "cash": null,
+      "interestBearingDebt": null,
+      "majorShareholder": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": true
+      },
+      "growthAnomalyCaution": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": false,
+        "reasonCodes": []
+      }
+    },
+    {
       "code": "4884",
       "name": "Ｇ－クリングル",
-      "price": 666,
-      "changePct": 5.55,
+      "price": 656,
+      "changePct": 1.39,
       "closes": [
-        525,
-        575,
-        541,
-        580,
-        579,
-        567,
-        600,
-        562,
         588,
         613,
         623,
@@ -499,23 +608,31 @@
         632,
         640,
         631,
-        666
+        666,
+        694,
+        681,
+        637,
+        673,
+        660,
+        650,
+        647,
+        656
       ],
       "market": "東証Ｇ",
-      "marketCap": 6350,
+      "marketCap": 6260,
       "revenueGrowthPct": 513.9,
       "tier": "A",
       "tenbagger": {
         "level": "good",
         "label": "テンバガー候補",
         "checked": true,
-        "note": "時価総額が6,350百万円（上限30,000百万円以下）と小さく、売上高成長率が前年同期比+513.9%と高水準です。小型のうちに成長を捉えられれば大きなリターンが狙えますが、その分値動きも荒く、成長の失速リスクも大きい点に注意してください"
+        "note": "時価総額が6,260百万円（上限30,000百万円以下）と小さく、売上高成長率が前年同期比+513.9%と高水準です。小型のうちに成長を捉えられれば大きなリターンが狙えますが、その分値動きも荒く、成長の失速リスクも大きい点に注意してください"
       },
       "repricingLag": {
-        "score": 18,
+        "score": 20,
         "zone": "overheated",
         "breakdown": {
-          "untapped": 2.9,
+          "untapped": 4.6,
           "improvement": 12.5,
           "valuation": 0,
           "growth": 7.5,
@@ -524,7 +641,7 @@
         },
         "checked": true,
         "alreadyMovedStrict": true,
-        "repricingGap": 9.7
+        "repricingGap": 15.2
       },
       "hasCatalyst": false,
       "growthAcceleration": {
@@ -544,7 +661,7 @@
         "level": null,
         "label": null,
         "note": null,
-        "checked": false
+        "checked": true
       },
       "aggressiveInvestment": {
         "level": null,
@@ -570,41 +687,146 @@
         "level": null,
         "label": null,
         "note": null,
-        "checked": true
+        "checked": false
       },
-      "operatingCf": -169218000,
-      "cash": 1588275000,
+      "operatingCf": null,
+      "cash": null,
       "interestBearingDebt": null,
       "majorShareholder": {
         "level": null,
         "label": null,
         "note": null,
-        "checked": false
+        "checked": true
       },
       "growthAnomalyCaution": {
-        "level": "warn",
-        "label": "異常成長・要確認",
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": false,
+        "reasonCodes": []
+      }
+    },
+    {
+      "code": "4892",
+      "name": "Ｇ－サイフューズ",
+      "price": 489,
+      "changePct": -2.2,
+      "closes": [
+        499,
+        490,
+        503,
+        485,
+        478,
+        474,
+        460,
+        470,
+        454,
+        464,
+        465,
+        445,
+        451,
+        443,
+        523,
+        485,
+        484,
+        488,
+        500,
+        489
+      ],
+      "market": "東証Ｇ",
+      "marketCap": 4940,
+      "revenueGrowthPct": 325.9,
+      "tier": "A",
+      "tenbagger": {
+        "level": "good",
+        "label": "テンバガー候補",
         "checked": true,
-        "reasonCodes": [
-          "ONE_TIME_ITEM_CURRENT"
-        ],
-        "note": "売上高成長率+513.9%という高い伸びですが、特別損益・減損等の一時的な項目（合計1,797,000円）が計上されており、本業の成長とは別の要因が業績に影響している可能性があります。「異常値だから無条件で高評価」にはせず、決算内容の確認をおすすめします"
+        "note": "時価総額が4,940百万円（上限30,000百万円以下）と小さく、売上高成長率が前年同期比+325.9%と高水準です。小型のうちに成長を捉えられれば大きなリターンが狙えますが、その分値動きも荒く、成長の失速リスクも大きい点に注意してください"
+      },
+      "repricingLag": {
+        "score": 39.6,
+        "zone": "pre_move",
+        "breakdown": {
+          "untapped": 19.6,
+          "improvement": 12.5,
+          "valuation": 0,
+          "growth": 7.5,
+          "catalyst": 0,
+          "event": 0
+        },
+        "checked": true,
+        "alreadyMovedStrict": false,
+        "repricingGap": 79.1
+      },
+      "hasCatalyst": false,
+      "growthAcceleration": {
+        "level": "good",
+        "label": "成長が加速",
+        "checked": true,
+        "score": 100,
+        "note": "売上高成長率が前期の-11.5%から今期は+325.9%に加速しています"
+      },
+      "breakoutVolume": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": true
+      },
+      "floatSqueeze": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": true
+      },
+      "aggressiveInvestment": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": false
+      },
+      "themeMatch": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": true
+      },
+      "diamond": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": true
+      },
+      "realizability": 84,
+      "growthPotential": 100,
+      "deficitGrowth": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": false
+      },
+      "operatingCf": null,
+      "cash": null,
+      "interestBearingDebt": null,
+      "majorShareholder": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": true
+      },
+      "growthAnomalyCaution": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": false,
+        "reasonCodes": []
       }
     },
     {
       "code": "5136",
       "name": "Ｇ－ｔｒｉｐｌａ",
-      "price": 2326,
-      "changePct": -11.86,
+      "price": 2723,
+      "changePct": -2.09,
       "closes": [
-        2663,
-        2663,
-        2542,
-        2531,
-        2526,
-        2537,
-        2541,
-        2440,
         2468,
         2445,
         2551,
@@ -616,23 +838,31 @@
         2525,
         2583,
         2639,
-        2326
+        2326,
+        2445,
+        2592,
+        2694,
+        2810,
+        2860,
+        2903,
+        2781,
+        2723
       ],
       "market": "東証Ｇ",
-      "marketCap": 13800,
+      "marketCap": 16200,
       "revenueGrowthPct": 45.7,
       "tier": "A",
       "tenbagger": {
         "level": "good",
         "label": "テンバガー候補",
         "checked": true,
-        "note": "時価総額が13,800百万円（上限30,000百万円以下）と小さく、売上高成長率が前年同期比+45.7%と高水準です。小型のうちに成長を捉えられれば大きなリターンが狙えますが、その分値動きも荒く、成長の失速リスクも大きい点に注意してください"
+        "note": "時価総額が16,200百万円（上限30,000百万円以下）と小さく、売上高成長率が前年同期比+45.7%と高水準です。小型のうちに成長を捉えられれば大きなリターンが狙えますが、その分値動きも荒く、成長の失速リスクも大きい点に注意してください"
       },
       "repricingLag": {
-        "score": 47.3,
-        "zone": "pre_move",
+        "score": 16,
+        "zone": "re_rating",
         "breakdown": {
-          "untapped": 22.3,
+          "untapped": 7.8,
           "improvement": 12.5,
           "valuation": 5,
           "growth": 7.5,
@@ -640,8 +870,8 @@
           "event": 0
         },
         "checked": true,
-        "alreadyMovedStrict": false,
-        "repricingGap": 33
+        "alreadyMovedStrict": true,
+        "repricingGap": 3.5
       },
       "hasCatalyst": false,
       "growthAcceleration": {
@@ -681,469 +911,7 @@
         "note": null,
         "checked": true
       },
-      "realizability": 54,
-      "growthPotential": 100,
-      "deficitGrowth": {
-        "level": null,
-        "label": null,
-        "note": null,
-        "checked": false
-      },
-      "operatingCf": 1731184000,
-      "cash": 19618138000,
-      "interestBearingDebt": 676426000,
-      "majorShareholder": {
-        "level": null,
-        "label": null,
-        "note": null,
-        "checked": true
-      },
-      "growthAnomalyCaution": {
-        "level": "warn",
-        "label": "異常成長・要確認",
-        "checked": true,
-        "reasonCodes": [
-          "ONE_TIME_ITEM_CURRENT"
-        ],
-        "note": "売上高成長率+45.7%という高い伸びですが、特別損益・減損等の一時的な項目（合計2,933,000円）が計上されており、本業の成長とは別の要因が業績に影響している可能性があります。「異常値だから無条件で高評価」にはせず、決算内容の確認をおすすめします"
-      }
-    },
-    {
-      "code": "5574",
-      "name": "ＡＢＥＪＡ",
-      "price": 1611,
-      "changePct": 1.51,
-      "closes": [
-        1850,
-        1843,
-        1690,
-        1755,
-        1621,
-        1633,
-        1756,
-        1751,
-        1738,
-        1740,
-        1793,
-        1700,
-        1614,
-        1662,
-        1656,
-        1670,
-        1579,
-        1606,
-        1587,
-        1611
-      ],
-      "market": "東証Ｇ",
-      "marketCap": 16500,
-      "revenueGrowthPct": 27.7,
-      "tier": "A",
-      "tenbagger": {
-        "level": "good",
-        "label": "テンバガー候補",
-        "checked": true,
-        "note": "時価総額が16,500百万円（上限30,000百万円以下）と小さく、売上高成長率が前年同期比+27.7%と高水準です。小型のうちに成長を捉えられれば大きなリターンが狙えますが、その分値動きも荒く、成長の失速リスクも大きい点に注意してください"
-      },
-      "repricingLag": {
-        "score": 47.1,
-        "zone": "pre_move",
-        "breakdown": {
-          "untapped": 24.6,
-          "improvement": 12.5,
-          "valuation": 5,
-          "growth": 5,
-          "catalyst": 0,
-          "event": 0
-        },
-        "checked": true,
-        "alreadyMovedStrict": false,
-        "repricingGap": 26.2
-      },
-      "hasCatalyst": false,
-      "growthAcceleration": {
-        "level": null,
-        "label": null,
-        "note": null,
-        "checked": true,
-        "score": 15
-      },
-      "breakoutVolume": {
-        "level": null,
-        "label": null,
-        "note": null,
-        "checked": true
-      },
-      "floatSqueeze": {
-        "level": null,
-        "label": null,
-        "note": null,
-        "checked": true
-      },
-      "aggressiveInvestment": {
-        "level": "good",
-        "label": "攻めの投資（研究開発費が売上を上回る伸び）",
-        "checked": true,
-        "note": "研究開発費が前年（同期）比+95.2%と、売上高成長率+27.7%を上回るペースで増加しています。目先の利益より成長投資を優先しているフェーズと考えられます（研究開発費を開示している銘柄のみ判定できます）"
-      },
-      "themeMatch": {
-        "level": null,
-        "label": null,
-        "note": null,
-        "checked": true
-      },
-      "diamond": {
-        "level": null,
-        "label": null,
-        "note": null,
-        "checked": true
-      },
-      "realizability": 45,
-      "growthPotential": 55,
-      "deficitGrowth": {
-        "level": null,
-        "label": null,
-        "note": null,
-        "checked": false
-      },
-      "operatingCf": 165206000,
-      "cash": 4423458000,
-      "interestBearingDebt": null,
-      "majorShareholder": {
-        "level": null,
-        "label": null,
-        "note": null,
-        "checked": true
-      },
-      "growthAnomalyCaution": {
-        "level": null,
-        "label": null,
-        "note": null,
-        "checked": false,
-        "reasonCodes": []
-      }
-    },
-    {
-      "code": "9270",
-      "name": "バリュエンスホールディングス",
-      "price": 1170,
-      "changePct": -1.35,
-      "closes": [
-        1239,
-        1236,
-        1131,
-        1159,
-        1137,
-        1114,
-        1123,
-        1189,
-        1202,
-        1228,
-        1226,
-        1177,
-        1183,
-        1260,
-        1276,
-        1311,
-        1223,
-        1233,
-        1186,
-        1170
-      ],
-      "market": "東証Ｇ",
-      "marketCap": 16300,
-      "revenueGrowthPct": 25.7,
-      "tier": "A",
-      "tenbagger": {
-        "level": "good",
-        "label": "テンバガー候補",
-        "checked": true,
-        "note": "時価総額が16,300百万円（上限30,000百万円以下）と小さく、売上高成長率が前年同期比+25.7%と高水準です。小型のうちに成長を捉えられれば大きなリターンが狙えますが、その分値動きも荒く、成長の失速リスクも大きい点に注意してください"
-      },
-      "repricingLag": {
-        "score": 55.9,
-        "zone": "pre_move",
-        "breakdown": {
-          "untapped": 23.4,
-          "improvement": 12.5,
-          "valuation": 15,
-          "growth": 5,
-          "catalyst": 0,
-          "event": 0
-        },
-        "checked": true,
-        "alreadyMovedStrict": false,
-        "repricingGap": 18.6
-      },
-      "hasCatalyst": false,
-      "growthAcceleration": {
-        "level": "good",
-        "label": "成長が加速",
-        "checked": true,
-        "score": 73,
-        "note": "売上高成長率が前期の+4.1%から今期は+25.7%に加速しています。粗利率・営業利益率も改善しており、成長の質も伴っています"
-      },
-      "breakoutVolume": {
-        "level": null,
-        "label": null,
-        "note": null,
-        "checked": true
-      },
-      "floatSqueeze": {
-        "level": null,
-        "label": null,
-        "note": null,
-        "checked": true
-      },
-      "aggressiveInvestment": {
-        "level": null,
-        "label": null,
-        "note": null,
-        "checked": false
-      },
-      "themeMatch": {
-        "level": null,
-        "label": null,
-        "note": null,
-        "checked": true
-      },
-      "diamond": {
-        "level": null,
-        "label": null,
-        "note": null,
-        "checked": true
-      },
       "realizability": 46,
-      "growthPotential": 66,
-      "deficitGrowth": {
-        "level": null,
-        "label": null,
-        "note": null,
-        "checked": false
-      },
-      "operatingCf": 2467601000,
-      "cash": 7227051000,
-      "interestBearingDebt": 12260870000,
-      "majorShareholder": {
-        "level": null,
-        "label": null,
-        "note": null,
-        "checked": true
-      },
-      "growthAnomalyCaution": {
-        "level": null,
-        "label": null,
-        "note": null,
-        "checked": false,
-        "reasonCodes": []
-      }
-    },
-    {
-      "code": "460A",
-      "name": "Ｇ－ＢＲＡＮＵ",
-      "price": 1439,
-      "changePct": 13.22,
-      "closes": [
-        1037,
-        1068,
-        1009,
-        1013,
-        1042,
-        1109,
-        1148,
-        1102,
-        1098,
-        1057,
-        1128,
-        1131,
-        1153,
-        1139,
-        1090,
-        1120,
-        1108,
-        1210,
-        1271,
-        1439
-      ],
-      "market": "東証Ｇ",
-      "marketCap": 6500,
-      "revenueGrowthPct": 39.8,
-      "tier": "A",
-      "tenbagger": {
-        "level": "good",
-        "label": "テンバガー候補",
-        "checked": true,
-        "note": "時価総額が6,500百万円（上限30,000百万円以下）と小さく、売上高成長率が前年同期比+39.8%と高水準です。小型のうちに成長を捉えられれば大きなリターンが狙えますが、その分値動きも荒く、成長の失速リスクも大きい点に注意してください"
-      },
-      "repricingLag": {
-        "score": 15,
-        "zone": "priced_in",
-        "breakdown": {
-          "untapped": 0,
-          "improvement": 12.5,
-          "valuation": 10,
-          "growth": 7.5,
-          "catalyst": 0,
-          "event": 0
-        },
-        "checked": true,
-        "alreadyMovedStrict": true,
-        "repricingGap": 0
-      },
-      "hasCatalyst": false,
-      "growthAcceleration": {
-        "level": null,
-        "label": null,
-        "note": null,
-        "checked": true,
-        "score": 0
-      },
-      "breakoutVolume": {
-        "level": "good",
-        "label": "出来高急増のブレイクアウト",
-        "checked": true,
-        "note": "直近レンジ内の位置100%（高値圏）で、出来高が20日平均の5.35倍に急増しています。順張り・高値更新型のシグナルです。上部の仕込みゾーン（妙味スコア）とは別軸の判定で、乖離度が大きいこと自体は妙味スコアでは減点材料になりますが、出来高を伴う高値更新は別の意味でポジティブなシグナルです"
-      },
-      "floatSqueeze": {
-        "level": "good",
-        "label": "浮動株が少なく出来高急増",
-        "checked": true,
-        "note": "推定浮動株比率25.4%と少ない中、出来高が20日平均の5.35倍に急増しています。株主が固定されており市場に出回る株が少ないため、買いが集まった際の値動きが大きくなりやすい状態です"
-      },
-      "aggressiveInvestment": {
-        "level": null,
-        "label": null,
-        "note": null,
-        "checked": false
-      },
-      "themeMatch": {
-        "level": "good",
-        "label": "テーマ性あり（建設DX）",
-        "checked": true,
-        "note": "手動で選定したテーマページ一覧（建設DX）に掲載されている銘柄です。自動発見ではなく決め打ちのテーマ一覧との照合のため、このリストに無いテーマは拾えません"
-      },
-      "diamond": {
-        "level": null,
-        "label": null,
-        "note": null,
-        "checked": true
-      },
-      "realizability": 78,
-      "growthPotential": 80,
-      "deficitGrowth": {
-        "level": null,
-        "label": null,
-        "note": null,
-        "checked": false
-      },
-      "operatingCf": 76318000,
-      "cash": 1234292000,
-      "interestBearingDebt": 338200000,
-      "majorShareholder": {
-        "level": null,
-        "label": null,
-        "note": null,
-        "checked": true
-      },
-      "growthAnomalyCaution": {
-        "level": null,
-        "label": null,
-        "note": null,
-        "checked": false,
-        "reasonCodes": []
-      }
-    },
-    {
-      "code": "656A",
-      "name": "Ｇ－オルガナイズ",
-      "price": 1006,
-      "changePct": -3.45,
-      "closes": [
-        1210,
-        1179,
-        1115,
-        1201,
-        1280,
-        1265,
-        1365,
-        1329,
-        1195,
-        1191,
-        1172,
-        1045,
-        992,
-        951,
-        906,
-        995,
-        1027,
-        1049,
-        1042,
-        1006
-      ],
-      "market": "東証Ｇ",
-      "marketCap": 19400,
-      "revenueGrowthPct": 51.6,
-      "tier": "A",
-      "tenbagger": {
-        "level": "good",
-        "label": "テンバガー候補",
-        "checked": true,
-        "note": "時価総額が19,400百万円（上限30,000百万円以下）と小さく、売上高成長率が前年同期比+51.6%と高水準です。小型のうちに成長を捉えられれば大きなリターンが狙えますが、その分値動きも荒く、成長の失速リスクも大きい点に注意してください"
-      },
-      "repricingLag": {
-        "score": 20,
-        "zone": null,
-        "breakdown": {
-          "untapped": 0,
-          "improvement": 12.5,
-          "valuation": 0,
-          "growth": 7.5,
-          "catalyst": 0,
-          "event": 0
-        },
-        "checked": false,
-        "alreadyMovedStrict": false,
-        "repricingGap": 38.8
-      },
-      "hasCatalyst": false,
-      "growthAcceleration": {
-        "level": null,
-        "label": null,
-        "note": null,
-        "checked": true,
-        "score": 0
-      },
-      "breakoutVolume": {
-        "level": null,
-        "label": null,
-        "note": null,
-        "checked": false
-      },
-      "floatSqueeze": {
-        "level": null,
-        "label": null,
-        "note": null,
-        "checked": false
-      },
-      "aggressiveInvestment": {
-        "level": null,
-        "label": null,
-        "note": null,
-        "checked": false
-      },
-      "themeMatch": {
-        "level": null,
-        "label": null,
-        "note": null,
-        "checked": true
-      },
-      "diamond": {
-        "level": null,
-        "label": null,
-        "note": null,
-        "checked": true
-      },
-      "realizability": 35,
       "growthPotential": 100,
       "deficitGrowth": {
         "level": null,
@@ -1158,7 +926,7 @@
         "level": null,
         "label": null,
         "note": null,
-        "checked": false
+        "checked": true
       },
       "growthAnomalyCaution": {
         "level": null,
@@ -1169,64 +937,64 @@
       }
     },
     {
-      "code": "325A",
-      "name": "Ｇ－ＴＥＮＴＩＡＬ",
-      "price": 944,
-      "changePct": -0.53,
+      "code": "5574",
+      "name": "Ｇ－ＡＢＥＪＡ",
+      "price": 1864,
+      "changePct": -1.01,
       "closes": [
-        1013,
-        1013,
-        930,
-        946,
-        948,
-        980,
-        1000,
-        980,
-        979,
-        972,
-        984,
-        964,
-        989,
-        992,
-        991,
-        984,
-        928,
-        948,
-        949,
-        944
+        1738,
+        1740,
+        1793,
+        1700,
+        1614,
+        1662,
+        1656,
+        1670,
+        1579,
+        1606,
+        1587,
+        1611,
+        1685,
+        1690,
+        1758,
+        1739,
+        1744,
+        1845,
+        1883,
+        1864
       ],
       "market": "東証Ｇ",
-      "marketCap": 22100,
-      "revenueGrowthPct": 158.8,
+      "marketCap": 19100,
+      "revenueGrowthPct": 27.7,
       "tier": "A",
       "tenbagger": {
         "level": "good",
         "label": "テンバガー候補",
         "checked": true,
-        "note": "時価総額が22,100百万円（上限30,000百万円以下）と小さく、売上高成長率が前年同期比+158.8%と高水準です。小型のうちに成長を捉えられれば大きなリターンが狙えますが、その分値動きも荒く、成長の失速リスクも大きい点に注意してください"
+        "note": "時価総額が19,100百万円（上限30,000百万円以下）と小さく、売上高成長率が前年同期比+27.7%と高水準です。小型のうちに成長を捉えられれば大きなリターンが狙えますが、その分値動きも荒く、成長の失速リスクも大きい点に注意してください"
       },
       "repricingLag": {
-        "score": 59.7,
+        "score": 43,
         "zone": "pre_move",
         "breakdown": {
-          "untapped": 24.7,
+          "untapped": 20.5,
           "improvement": 12.5,
-          "valuation": 15,
-          "growth": 7.5,
+          "valuation": 5,
+          "growth": 5,
           "catalyst": 0,
           "event": 0
         },
         "checked": true,
         "alreadyMovedStrict": false,
-        "repricingGap": 88
+        "repricingGap": 6
       },
       "hasCatalyst": false,
       "growthAcceleration": {
-        "level": "good",
-        "label": "成長が加速",
+        "level": null,
+        "label": null,
+        "note": null,
         "checked": true,
-        "score": 73,
-        "note": "売上高成長率が前期の+137.3%から今期は+158.8%に加速しています。粗利率・営業利益率も改善しており、成長の質も伴っています"
+        "score": 0
       },
       "breakoutVolume": {
         "level": null,
@@ -1241,16 +1009,16 @@
         "checked": true
       },
       "aggressiveInvestment": {
-        "level": "good",
-        "label": "攻めの投資（研究開発費が売上を上回る伸び）",
-        "checked": true,
-        "note": "研究開発費が前年（同期）比+335.5%と、売上高成長率+158.8%を上回るペースで増加しています。目先の利益より成長投資を優先しているフェーズと考えられます（研究開発費を開示している銘柄のみ判定できます）"
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": false
       },
       "themeMatch": {
-        "level": "good",
-        "label": "テーマ性あり（医療機器）",
-        "checked": true,
-        "note": "手動で選定したテーマページ一覧（医療機器）に掲載されている銘柄です。自動発見ではなく決め打ちのテーマ一覧との照合のため、このリストに無いテーマは拾えません"
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": true
       },
       "diamond": {
         "level": null,
@@ -1258,17 +1026,17 @@
         "note": null,
         "checked": true
       },
-      "realizability": 26,
-      "growthPotential": 100,
+      "realizability": 36,
+      "growthPotential": 55,
       "deficitGrowth": {
         "level": null,
         "label": null,
         "note": null,
         "checked": false
       },
-      "operatingCf": 315601000,
-      "cash": 1762725000,
-      "interestBearingDebt": 188320000,
+      "operatingCf": null,
+      "cash": null,
+      "interestBearingDebt": null,
       "majorShareholder": {
         "level": null,
         "label": null,
@@ -1276,29 +1044,134 @@
         "checked": true
       },
       "growthAnomalyCaution": {
-        "level": "warn",
-        "label": "異常成長・要確認",
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": false,
+        "reasonCodes": []
+      }
+    },
+    {
+      "code": "338A",
+      "name": "Ｇ－Ｚｅｎｍｕ",
+      "price": 3785,
+      "changePct": -1.56,
+      "closes": [
+        3700,
+        3925,
+        4045,
+        4340,
+        3910,
+        3900,
+        4395,
+        4030,
+        3750,
+        3800,
+        4005,
+        3760,
+        3935,
+        4195,
+        4250,
+        4690,
+        4630,
+        3930,
+        3845,
+        3785
+      ],
+      "market": "東証Ｇ",
+      "marketCap": 10300,
+      "revenueGrowthPct": 31.3,
+      "tier": "A",
+      "tenbagger": {
+        "level": "good",
+        "label": "テンバガー候補",
         "checked": true,
-        "reasonCodes": [
-          "ONE_TIME_ITEM_CURRENT"
-        ],
-        "note": "売上高成長率+158.8%という高い伸びですが、特別損益・減損等の一時的な項目（合計388,724,000円）が計上されており、本業の成長とは別の要因が業績に影響している可能性があります。「異常値だから無条件で高評価」にはせず、決算内容の確認をおすすめします"
+        "note": "時価総額が10,300百万円（上限30,000百万円以下）と小さく、売上高成長率が前年同期比+31.3%と高水準です。小型のうちに成長を捉えられれば大きなリターンが狙えますが、その分値動きも荒く、成長の失速リスクも大きい点に注意してください"
+      },
+      "repricingLag": {
+        "score": 37,
+        "zone": "early_move",
+        "breakdown": {
+          "untapped": 17,
+          "improvement": 12.5,
+          "valuation": 0,
+          "growth": 7.5,
+          "catalyst": 0,
+          "event": 0
+        },
+        "checked": true,
+        "alreadyMovedStrict": false,
+        "repricingGap": 4.4
+      },
+      "hasCatalyst": false,
+      "growthAcceleration": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": true,
+        "score": 0
+      },
+      "breakoutVolume": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": true
+      },
+      "floatSqueeze": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": true
+      },
+      "aggressiveInvestment": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": false
+      },
+      "themeMatch": {
+        "level": "good",
+        "label": "テーマ性あり（量子暗号通信）",
+        "checked": true,
+        "note": "手動で選定したテーマページ一覧（量子暗号通信）に掲載されている銘柄です。自動発見ではなく決め打ちのテーマ一覧との照合のため、このリストに無いテーマは拾えません"
+      },
+      "diamond": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": true
+      },
+      "realizability": 66,
+      "growthPotential": 63,
+      "deficitGrowth": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": false
+      },
+      "operatingCf": null,
+      "cash": null,
+      "interestBearingDebt": null,
+      "majorShareholder": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": true
+      },
+      "growthAnomalyCaution": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": false,
+        "reasonCodes": []
       }
     },
     {
       "code": "276A",
       "name": "Ｇ－ククレブ",
-      "price": 3000,
-      "changePct": -2.91,
+      "price": 3130,
+      "changePct": 6.68,
       "closes": [
-        3265,
-        3300,
-        3120,
-        3025,
-        2958,
-        2998,
-        3095,
-        3120,
         3160,
         3135,
         3245,
@@ -1310,23 +1183,31 @@
         2830,
         3120,
         3090,
-        3000
+        3000,
+        3110,
+        3150,
+        3195,
+        3025,
+        2995,
+        3075,
+        2934,
+        3130
       ],
       "market": "東証Ｇ",
-      "marketCap": 15600,
+      "marketCap": 16200,
       "revenueGrowthPct": 174.8,
       "tier": "A",
       "tenbagger": {
         "level": "good",
         "label": "テンバガー候補",
         "checked": true,
-        "note": "時価総額が15,600百万円（上限30,000百万円以下）と小さく、売上高成長率が前年同期比+174.8%と高水準です。小型のうちに成長を捉えられれば大きなリターンが狙えますが、その分値動きも荒く、成長の失速リスクも大きい点に注意してください"
+        "note": "時価総額が16,200百万円（上限30,000百万円以下）と小さく、売上高成長率が前年同期比+174.8%と高水準です。小型のうちに成長を捉えられれば大きなリターンが狙えますが、その分値動きも荒く、成長の失速リスクも大きい点に注意してください"
       },
       "repricingLag": {
-        "score": 52.6,
+        "score": 50.8,
         "zone": "pre_move",
         "breakdown": {
-          "untapped": 22.6,
+          "untapped": 20.8,
           "improvement": 12.5,
           "valuation": 10,
           "growth": 7.5,
@@ -1335,7 +1216,7 @@
         },
         "checked": true,
         "alreadyMovedStrict": false,
-        "repricingGap": 87.2
+        "repricingGap": 72.3
       },
       "hasCatalyst": false,
       "growthAcceleration": {
@@ -1375,7 +1256,7 @@
         "note": null,
         "checked": true
       },
-      "realizability": 48,
+      "realizability": 46,
       "growthPotential": 100,
       "deficitGrowth": {
         "level": null,
@@ -1383,247 +1264,9 @@
         "note": null,
         "checked": false
       },
-      "operatingCf": 1460169000,
-      "cash": 3035544000,
-      "interestBearingDebt": 1343325000,
-      "majorShareholder": {
-        "level": null,
-        "label": null,
-        "note": null,
-        "checked": true
-      },
-      "growthAnomalyCaution": {
-        "level": "warn",
-        "label": "異常成長・要確認",
-        "checked": true,
-        "reasonCodes": [
-          "ONE_TIME_ITEM_CURRENT",
-          "PRIOR_ONE_TIME_ITEM_REVERSAL"
-        ],
-        "note": "売上高成長率+174.8%という高い伸びですが、特別損益・減損等の一時的な項目（合計1,080,000円）が計上されており、本業の成長とは別の要因が業績に影響している可能性があります。前期に特別損益・減損等の一時的な項目（合計23,736,000円）が計上されていましたが、今期は大幅に縮小・消失しています。前期の一時的な費用が無くなったことによる反動増益の可能性があります。「異常値だから無条件で高評価」にはせず、決算内容の確認をおすすめします"
-      }
-    },
-    {
-      "code": "618A",
-      "name": "ＫＯＭＰＥＩＴＯ",
-      "price": 1618,
-      "changePct": 2.6,
-      "closes": [
-        1708,
-        1694,
-        1555,
-        1418,
-        1513,
-        1479,
-        1580,
-        1517,
-        1509,
-        1541,
-        1579,
-        1530,
-        1623,
-        1650,
-        1567,
-        1571,
-        1580,
-        1640,
-        1577,
-        1618
-      ],
-      "market": "東証Ｇ",
-      "marketCap": 16000,
-      "revenueGrowthPct": 72,
-      "tier": "A",
-      "tenbagger": {
-        "level": "good",
-        "label": "テンバガー候補",
-        "checked": true,
-        "note": "時価総額が16,000百万円（上限30,000百万円以下）と小さく、売上高成長率が前年同期比+72%と高水準です。小型のうちに成長を捉えられれば大きなリターンが狙えますが、その分値動きも荒く、成長の失速リスクも大きい点に注意してください"
-      },
-      "repricingLag": {
-        "score": 48,
-        "zone": "pre_move",
-        "breakdown": {
-          "untapped": 18,
-          "improvement": 12.5,
-          "valuation": 10,
-          "growth": 7.5,
-          "catalyst": 0,
-          "event": 0
-        },
-        "checked": true,
-        "alreadyMovedStrict": false,
-        "repricingGap": 35.4
-      },
-      "hasCatalyst": false,
-      "growthAcceleration": {
-        "level": null,
-        "label": null,
-        "note": null,
-        "checked": true,
-        "score": 15
-      },
-      "breakoutVolume": {
-        "level": null,
-        "label": null,
-        "note": null,
-        "checked": true
-      },
-      "floatSqueeze": {
-        "level": null,
-        "label": null,
-        "note": null,
-        "checked": true
-      },
-      "aggressiveInvestment": {
-        "level": "good",
-        "label": "攻めの投資（研究開発費が売上を上回る伸び）",
-        "checked": true,
-        "note": "研究開発費が前年（同期）比+134.5%と、売上高成長率+72%を上回るペースで増加しています。目先の利益より成長投資を優先しているフェーズと考えられます（研究開発費を開示している銘柄のみ判定できます）"
-      },
-      "themeMatch": {
-        "level": null,
-        "label": null,
-        "note": null,
-        "checked": true
-      },
-      "diamond": {
-        "level": null,
-        "label": null,
-        "note": null,
-        "checked": true
-      },
-      "realizability": 47,
-      "growthPotential": 100,
-      "deficitGrowth": {
-        "level": null,
-        "label": null,
-        "note": null,
-        "checked": false
-      },
-      "operatingCf": 668308000,
-      "cash": 1761058000,
-      "interestBearingDebt": 519672000,
-      "majorShareholder": {
-        "level": null,
-        "label": null,
-        "note": null,
-        "checked": true
-      },
-      "growthAnomalyCaution": {
-        "level": "warn",
-        "label": "異常成長・要確認",
-        "checked": true,
-        "reasonCodes": [
-          "ONE_TIME_ITEM_CURRENT",
-          "PRIOR_ONE_TIME_ITEM_REVERSAL"
-        ],
-        "note": "売上高成長率+72%という高い伸びですが、特別損益・減損等の一時的な項目（合計11,995,000円）が計上されており、本業の成長とは別の要因が業績に影響している可能性があります。前期に特別損益・減損等の一時的な項目（合計97,743,000円）が計上されていましたが、今期は大幅に縮小・消失しています。前期の一時的な費用が無くなったことによる反動増益の可能性があります。「異常値だから無条件で高評価」にはせず、決算内容の確認をおすすめします"
-      }
-    }
-  ],
-  "tenbaggerCandidatesB": [
-    {
-      "code": "593A",
-      "name": "Ｇ－ティアフォー",
-      "price": 1558,
-      "changePct": 0.19,
-      "closes": [
-        1877,
-        1849,
-        1685,
-        1744,
-        1621,
-        1714,
-        1910,
-        1880,
-        1718,
-        1710,
-        1841,
-        1791,
-        1720,
-        1715,
-        1695,
-        1796,
-        1625,
-        1576,
-        1555,
-        1558
-      ],
-      "market": "東証Ｇ",
-      "marketCap": 99000,
-      "revenueGrowthPct": 33.8,
-      "tier": "B",
-      "tenbagger": {
-        "level": "good",
-        "label": "中型成長株候補",
-        "checked": true,
-        "note": "時価総額99,000百万円（上限100,000百万円以下）・売上高成長率は前年同期比+33.8%です。この規模からの10倍（テンバガー）達成は現実的ではありませんが、2〜3倍程度の成長余地は狙える水準です。Tier A（低時価総額のテンバガー候補）とは前提が異なる点にご注意ください"
-      },
-      "repricingLag": {
-        "score": 44.9,
-        "zone": "pre_move",
-        "breakdown": {
-          "untapped": 24.9,
-          "improvement": 12.5,
-          "valuation": 0,
-          "growth": 7.5,
-          "catalyst": 0,
-          "event": 0
-        },
-        "checked": true,
-        "alreadyMovedStrict": false,
-        "repricingGap": 37.4
-      },
-      "hasCatalyst": false,
-      "growthAcceleration": {
-        "level": null,
-        "label": null,
-        "note": null,
-        "checked": true,
-        "score": 30
-      },
-      "breakoutVolume": {
-        "level": null,
-        "label": null,
-        "note": null,
-        "checked": true
-      },
-      "floatSqueeze": {
-        "level": null,
-        "label": null,
-        "note": null,
-        "checked": true
-      },
-      "aggressiveInvestment": {
-        "level": null,
-        "label": null,
-        "note": null,
-        "checked": true
-      },
-      "themeMatch": {
-        "level": null,
-        "label": null,
-        "note": null,
-        "checked": true
-      },
-      "diamond": {
-        "level": null,
-        "label": null,
-        "note": null,
-        "checked": true
-      },
-      "realizability": 1,
-      "growthPotential": 68,
-      "deficitGrowth": {
-        "level": null,
-        "label": null,
-        "note": null,
-        "checked": true
-      },
-      "operatingCf": -2936000000,
-      "cash": 22635000000,
-      "interestBearingDebt": 1208000000,
+      "operatingCf": null,
+      "cash": null,
+      "interestBearingDebt": null,
       "majorShareholder": {
         "level": null,
         "label": null,
@@ -1639,64 +1282,51 @@
       }
     },
     {
-      "code": "652A",
-      "name": "Ｇ－トグルＨＤ",
-      "price": 3510,
-      "changePct": -3.97,
+      "code": "710A",
+      "name": "Ｇ－グロースヴァース",
+      "price": 1943,
+      "changePct": 7.35,
       "closes": [
-        3750,
-        3855,
-        4015,
-        4060,
-        3770,
-        3805,
-        3830,
-        3995,
-        4000,
-        3885,
-        4050,
-        3840,
-        3755,
-        3770,
-        3665,
-        3685,
-        3330,
-        3525,
-        3655,
-        3510
+        1736,
+        1758,
+        1723,
+        1844,
+        2052,
+        1810,
+        1943
       ],
       "market": "東証Ｇ",
-      "marketCap": 52200,
-      "revenueGrowthPct": 120.9,
-      "tier": "B",
+      "marketCap": 11900,
+      "revenueGrowthPct": 100.1,
+      "tier": "A",
       "tenbagger": {
         "level": "good",
-        "label": "中型成長株候補",
+        "label": "テンバガー候補",
         "checked": true,
-        "note": "時価総額52,200百万円（上限100,000百万円以下）・売上高成長率は前年同期比+120.9%です。この規模からの10倍（テンバガー）達成は現実的ではありませんが、2〜3倍程度の成長余地は狙える水準です。Tier A（低時価総額のテンバガー候補）とは前提が異なる点にご注意ください"
+        "note": "時価総額が11,900百万円（上限30,000百万円以下）と小さく、売上高成長率が前年同期比+100.1%と高水準です。小型のうちに成長を捉えられれば大きなリターンが狙えますが、その分値動きも荒く、成長の失速リスクも大きい点に注意してください"
       },
       "repricingLag": {
-        "score": 30,
+        "score": 25,
         "zone": null,
         "breakdown": {
           "untapped": 0,
           "improvement": 12.5,
-          "valuation": 10,
+          "valuation": 5,
           "growth": 7.5,
           "catalyst": 0,
           "event": 0
         },
         "checked": false,
         "alreadyMovedStrict": false,
-        "repricingGap": 68.5
+        "repricingGap": null
       },
       "hasCatalyst": false,
       "growthAcceleration": {
-        "level": "good",
-        "label": "成長が加速",
-        "checked": true,
-        "score": 100,
-        "note": "売上高成長率が前期の+24.6%から今期は+120.9%に加速しています"
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": false,
+        "score": null
       },
       "breakoutVolume": {
         "level": null,
@@ -1728,7 +1358,120 @@
         "note": null,
         "checked": true
       },
-      "realizability": 48,
+      "realizability": 60,
+      "growthPotential": 100,
+      "deficitGrowth": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": false
+      },
+      "operatingCf": null,
+      "cash": null,
+      "interestBearingDebt": null,
+      "majorShareholder": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": true
+      },
+      "growthAnomalyCaution": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": false,
+        "reasonCodes": []
+      }
+    },
+    {
+      "code": "669A",
+      "name": "Ｇ－Ｍ＆Ａロイヤル",
+      "price": 416,
+      "changePct": 2.97,
+      "closes": [
+        238,
+        238,
+        232,
+        221,
+        243,
+        237,
+        252,
+        262,
+        265,
+        251,
+        255,
+        250,
+        279,
+        353,
+        382,
+        374,
+        404,
+        416
+      ],
+      "market": "東証Ｇ",
+      "marketCap": 13900,
+      "revenueGrowthPct": 48.2,
+      "tier": "A",
+      "tenbagger": {
+        "level": "good",
+        "label": "テンバガー候補",
+        "checked": true,
+        "note": "時価総額が13,900百万円（上限30,000百万円以下）と小さく、売上高成長率が前年同期比+48.2%と高水準です。小型のうちに成長を捉えられれば大きなリターンが狙えますが、その分値動きも荒く、成長の失速リスクも大きい点に注意してください"
+      },
+      "repricingLag": {
+        "score": 30,
+        "zone": null,
+        "breakdown": {
+          "untapped": 0,
+          "improvement": 12.5,
+          "valuation": 10,
+          "growth": 7.5,
+          "catalyst": 0,
+          "event": 0
+        },
+        "checked": false,
+        "alreadyMovedStrict": false,
+        "repricingGap": null
+      },
+      "hasCatalyst": false,
+      "growthAcceleration": {
+        "level": "good",
+        "label": "成長が加速",
+        "checked": true,
+        "score": 55,
+        "note": "売上高成長率が前期の+20.8%から今期は+48.2%に加速しています"
+      },
+      "breakoutVolume": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": false
+      },
+      "floatSqueeze": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": false
+      },
+      "aggressiveInvestment": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": false
+      },
+      "themeMatch": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": true
+      },
+      "diamond": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": true
+      },
+      "realizability": 54,
       "growthPotential": 100,
       "deficitGrowth": {
         "level": null,
@@ -1754,19 +1497,588 @@
       }
     },
     {
+      "code": "656A",
+      "name": "Ｇ－オルガナイズ",
+      "price": 1367,
+      "changePct": 5.72,
+      "closes": [
+        1195,
+        1191,
+        1172,
+        1045,
+        992,
+        951,
+        906,
+        995,
+        1027,
+        1049,
+        1042,
+        1006,
+        1034,
+        1056,
+        1200,
+        1282,
+        1316,
+        1303,
+        1293,
+        1367
+      ],
+      "market": "東証Ｇ",
+      "marketCap": 26300,
+      "revenueGrowthPct": 51.6,
+      "tier": "A",
+      "tenbagger": {
+        "level": "good",
+        "label": "テンバガー候補",
+        "checked": true,
+        "note": "時価総額が26,300百万円（上限30,000百万円以下）と小さく、売上高成長率が前年同期比+51.6%と高水準です。小型のうちに成長を捉えられれば大きなリターンが狙えますが、その分値動きも荒く、成長の失速リスクも大きい点に注意してください"
+      },
+      "repricingLag": {
+        "score": 20,
+        "zone": null,
+        "breakdown": {
+          "untapped": 0,
+          "improvement": 12.5,
+          "valuation": 0,
+          "growth": 7.5,
+          "catalyst": 0,
+          "event": 0
+        },
+        "checked": false,
+        "alreadyMovedStrict": false,
+        "repricingGap": 22.9
+      },
+      "hasCatalyst": false,
+      "growthAcceleration": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": true,
+        "score": 0
+      },
+      "breakoutVolume": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": false
+      },
+      "floatSqueeze": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": true
+      },
+      "aggressiveInvestment": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": false
+      },
+      "themeMatch": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": true
+      },
+      "diamond": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": true
+      },
+      "realizability": 12,
+      "growthPotential": 100,
+      "deficitGrowth": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": false
+      },
+      "operatingCf": null,
+      "cash": null,
+      "interestBearingDebt": null,
+      "majorShareholder": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": true
+      },
+      "growthAnomalyCaution": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": false,
+        "reasonCodes": []
+      }
+    },
+    {
+      "code": "618A",
+      "name": "ＫＯＭＰＥＩＴＯ",
+      "price": 1818,
+      "changePct": 9.65,
+      "closes": [
+        1509,
+        1541,
+        1579,
+        1530,
+        1623,
+        1650,
+        1567,
+        1571,
+        1580,
+        1640,
+        1577,
+        1618,
+        1723,
+        1720,
+        1719,
+        1731,
+        1678,
+        1663,
+        1658,
+        1818
+      ],
+      "market": "東証Ｇ",
+      "marketCap": 18000,
+      "revenueGrowthPct": 72,
+      "tier": "A",
+      "tenbagger": {
+        "level": "good",
+        "label": "テンバガー候補",
+        "checked": true,
+        "note": "時価総額が18,000百万円（上限30,000百万円以下）と小さく、売上高成長率が前年同期比+72%と高水準です。小型のうちに成長を捉えられれば大きなリターンが狙えますが、その分値動きも荒く、成長の失速リスクも大きい点に注意してください"
+      },
+      "repricingLag": {
+        "score": 33,
+        "zone": "re_rating",
+        "breakdown": {
+          "untapped": 11.1,
+          "improvement": 12.5,
+          "valuation": 10,
+          "growth": 7.5,
+          "catalyst": 0,
+          "event": 0
+        },
+        "checked": true,
+        "alreadyMovedStrict": true,
+        "repricingGap": 7.2
+      },
+      "hasCatalyst": false,
+      "growthAcceleration": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": true,
+        "score": 0
+      },
+      "breakoutVolume": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": true
+      },
+      "floatSqueeze": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": true
+      },
+      "aggressiveInvestment": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": false
+      },
+      "themeMatch": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": true
+      },
+      "diamond": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": true
+      },
+      "realizability": 40,
+      "growthPotential": 100,
+      "deficitGrowth": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": false
+      },
+      "operatingCf": null,
+      "cash": null,
+      "interestBearingDebt": null,
+      "majorShareholder": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": true
+      },
+      "growthAnomalyCaution": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": false,
+        "reasonCodes": []
+      }
+    },
+    {
+      "code": "325A",
+      "name": "ＴＥＮＴＩＡＬ",
+      "price": 992,
+      "changePct": 0.3,
+      "closes": [
+        979,
+        972,
+        984,
+        964,
+        989,
+        992,
+        991,
+        984,
+        928,
+        948,
+        949,
+        944,
+        958,
+        956,
+        966,
+        968,
+        950,
+        989,
+        989,
+        992
+      ],
+      "market": "東証Ｇ",
+      "marketCap": 23200,
+      "revenueGrowthPct": 158.8,
+      "tier": "A",
+      "tenbagger": {
+        "level": "good",
+        "label": "テンバガー候補",
+        "checked": true,
+        "note": "時価総額が23,200百万円（上限30,000百万円以下）と小さく、売上高成長率が前年同期比+158.8%と高水準です。小型のうちに成長を捉えられれば大きなリターンが狙えますが、その分値動きも荒く、成長の失速リスクも大きい点に注意してください"
+      },
+      "repricingLag": {
+        "score": 58.7,
+        "zone": "pre_move",
+        "breakdown": {
+          "untapped": 23.7,
+          "improvement": 12.5,
+          "valuation": 15,
+          "growth": 7.5,
+          "catalyst": 0,
+          "event": 0
+        },
+        "checked": true,
+        "alreadyMovedStrict": false,
+        "repricingGap": 74
+      },
+      "hasCatalyst": false,
+      "growthAcceleration": {
+        "level": "good",
+        "label": "成長が加速",
+        "checked": true,
+        "score": 43,
+        "note": "売上高成長率が前期の+137.3%から今期は+158.8%に加速しています"
+      },
+      "breakoutVolume": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": true
+      },
+      "floatSqueeze": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": true
+      },
+      "aggressiveInvestment": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": false
+      },
+      "themeMatch": {
+        "level": "good",
+        "label": "テーマ性あり（医療機器）",
+        "checked": true,
+        "note": "手動で選定したテーマページ一覧（医療機器）に掲載されている銘柄です。自動発見ではなく決め打ちのテーマ一覧との照合のため、このリストに無いテーマは拾えません"
+      },
+      "diamond": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": true
+      },
+      "realizability": 23,
+      "growthPotential": 100,
+      "deficitGrowth": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": false
+      },
+      "operatingCf": null,
+      "cash": null,
+      "interestBearingDebt": null,
+      "majorShareholder": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": true
+      },
+      "growthAnomalyCaution": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": false,
+        "reasonCodes": []
+      }
+    }
+  ],
+  "tenbaggerCandidatesB": [
+    {
+      "code": "219A",
+      "name": "Ｇ－ハートシード",
+      "price": 2880,
+      "changePct": 6.9,
+      "closes": [
+        2684,
+        2700,
+        2790,
+        2700,
+        2594,
+        2650,
+        2408,
+        2486,
+        2374,
+        2575,
+        2605,
+        2651,
+        2760,
+        2776,
+        2650,
+        2650,
+        2612,
+        2670,
+        2694,
+        2880
+      ],
+      "market": "東証Ｇ",
+      "marketCap": 66000,
+      "revenueGrowthPct": 153.8,
+      "tier": "B",
+      "tenbagger": {
+        "level": "good",
+        "label": "中型成長株候補",
+        "checked": true,
+        "note": "時価総額66,000百万円（上限100,000百万円以下）・売上高成長率は前年同期比+153.8%です。この規模からの10倍（テンバガー）達成は現実的ではありませんが、2〜3倍程度の成長余地は狙える水準です。Tier A（低時価総額のテンバガー候補）とは前提が異なる点にご注意ください"
+      },
+      "repricingLag": {
+        "score": 27.1,
+        "zone": "re_rating",
+        "breakdown": {
+          "untapped": 7.1,
+          "improvement": 12.5,
+          "valuation": 0,
+          "growth": 7.5,
+          "catalyst": 0,
+          "event": 0
+        },
+        "checked": true,
+        "alreadyMovedStrict": false,
+        "repricingGap": 19.8
+      },
+      "hasCatalyst": false,
+      "growthAcceleration": {
+        "level": "good",
+        "label": "成長が加速",
+        "checked": true,
+        "score": 100,
+        "note": "売上高成長率が前期の-31.1%から今期は+153.8%に加速しています"
+      },
+      "breakoutVolume": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": true
+      },
+      "floatSqueeze": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": true
+      },
+      "aggressiveInvestment": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": false
+      },
+      "themeMatch": {
+        "level": "good",
+        "label": "テーマ性あり（再生医療・創薬）",
+        "checked": true,
+        "note": "手動で選定したテーマページ一覧（再生医療・創薬）に掲載されている銘柄です。自動発見ではなく決め打ちのテーマ一覧との照合のため、このリストに無いテーマは拾えません"
+      },
+      "diamond": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": true
+      },
+      "realizability": 34,
+      "growthPotential": 100,
+      "deficitGrowth": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": false
+      },
+      "operatingCf": null,
+      "cash": null,
+      "interestBearingDebt": null,
+      "majorShareholder": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": true
+      },
+      "growthAnomalyCaution": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": false,
+        "reasonCodes": []
+      }
+    },
+    {
+      "code": "652A",
+      "name": "Ｇ－トグルＨＤ",
+      "price": 3640,
+      "changePct": -2.8,
+      "closes": [
+        4000,
+        3885,
+        4050,
+        3840,
+        3755,
+        3770,
+        3665,
+        3685,
+        3330,
+        3525,
+        3655,
+        3510,
+        3765,
+        3945,
+        3905,
+        3995,
+        3935,
+        3865,
+        3745,
+        3640
+      ],
+      "market": "東証Ｇ",
+      "marketCap": 54200,
+      "revenueGrowthPct": 120.9,
+      "tier": "B",
+      "tenbagger": {
+        "level": "good",
+        "label": "中型成長株候補",
+        "checked": true,
+        "note": "時価総額54,200百万円（上限100,000百万円以下）・売上高成長率は前年同期比+120.9%です。この規模からの10倍（テンバガー）達成は現実的ではありませんが、2〜3倍程度の成長余地は狙える水準です。Tier A（低時価総額のテンバガー候補）とは前提が異なる点にご注意ください"
+      },
+      "repricingLag": {
+        "score": 30,
+        "zone": null,
+        "breakdown": {
+          "untapped": 0,
+          "improvement": 12.5,
+          "valuation": 10,
+          "growth": 7.5,
+          "catalyst": 0,
+          "event": 0
+        },
+        "checked": false,
+        "alreadyMovedStrict": false,
+        "repricingGap": 69.4
+      },
+      "hasCatalyst": false,
+      "growthAcceleration": {
+        "level": "good",
+        "label": "成長が加速",
+        "checked": true,
+        "score": 100,
+        "note": "売上高成長率が前期の+24.6%から今期は+120.9%に加速しています"
+      },
+      "breakoutVolume": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": false
+      },
+      "floatSqueeze": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": true
+      },
+      "aggressiveInvestment": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": false
+      },
+      "themeMatch": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": true
+      },
+      "diamond": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": true
+      },
+      "realizability": 46,
+      "growthPotential": 100,
+      "deficitGrowth": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": false
+      },
+      "operatingCf": null,
+      "cash": null,
+      "interestBearingDebt": null,
+      "majorShareholder": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": true
+      },
+      "growthAnomalyCaution": {
+        "level": null,
+        "label": null,
+        "note": null,
+        "checked": false,
+        "reasonCodes": []
+      }
+    },
+    {
       "code": "135A",
       "name": "Ｇ－ＶＲＡＩＮ",
-      "price": 3295,
-      "changePct": 0.15,
+      "price": 3670,
+      "changePct": 3.23,
       "closes": [
-        3335,
-        3485,
-        3170,
-        3130,
-        2977,
-        3100,
-        3225,
-        3300,
         3275,
         3325,
         3445,
@@ -1778,23 +2090,31 @@
         3115,
         3320,
         3290,
-        3295
+        3295,
+        3475,
+        3450,
+        3635,
+        3640,
+        3535,
+        3605,
+        3555,
+        3670
       ],
       "market": "東証Ｇ",
-      "marketCap": 33800,
+      "marketCap": 37600,
       "revenueGrowthPct": 52.9,
       "tier": "B",
       "tenbagger": {
         "level": "good",
         "label": "中型成長株候補",
         "checked": true,
-        "note": "時価総額33,800百万円（上限100,000百万円以下）・売上高成長率は前年同期比+52.9%です。この規模からの10倍（テンバガー）達成は現実的ではありませんが、2〜3倍程度の成長余地は狙える水準です。Tier A（低時価総額のテンバガー候補）とは前提が異なる点にご注意ください"
+        "note": "時価総額37,600百万円（上限100,000百万円以下）・売上高成長率は前年同期比+52.9%です。この規模からの10倍（テンバガー）達成は現実的ではありませんが、2〜3倍程度の成長余地は狙える水準です。Tier A（低時価総額のテンバガー候補）とは前提が異なる点にご注意ください"
       },
       "repricingLag": {
-        "score": 61.7,
-        "zone": "pre_move",
+        "score": 46,
+        "zone": "re_rating",
         "breakdown": {
-          "untapped": 21.7,
+          "untapped": 17.9,
           "improvement": 25,
           "valuation": 0,
           "growth": 15,
@@ -1802,8 +2122,8 @@
           "event": 0
         },
         "checked": true,
-        "alreadyMovedStrict": false,
-        "repricingGap": 109.2
+        "alreadyMovedStrict": true,
+        "repricingGap": 82.4
       },
       "hasCatalyst": false,
       "growthAcceleration": {
@@ -1843,7 +2163,7 @@
         "note": null,
         "checked": true
       },
-      "realizability": 66,
+      "realizability": 62,
       "growthPotential": 100,
       "deficitGrowth": {
         "level": null,
@@ -1851,8 +2171,8 @@
         "note": null,
         "checked": false
       },
-      "operatingCf": 223000000,
-      "cash": 138000000,
+      "operatingCf": null,
+      "cash": null,
       "interestBearingDebt": null,
       "majorShareholder": {
         "level": null,
@@ -1874,9 +2194,9 @@
       "code": "6315",
       "name": "TOWA",
       "note": "半導体製造装置（樹脂封止装置）大手。信用買い残が直近13週の高値圏に張り付いており、この需給がクリアされたら買いを検討する監視銘柄。",
-      "price": 2385,
-      "changePct": 2.45,
-      "marketCap": 179300,
+      "price": 2548,
+      "changePct": -1.16,
+      "marketCap": 191500,
       "market": "東証Ｐ",
       "marginBuy": null,
       "marginSell": null,
